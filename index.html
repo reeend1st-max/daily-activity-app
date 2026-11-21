@@ -161,13 +161,42 @@
             <input type="text" id="today-search" oninput="renderTodayList()" placeholder="Ketik untuk mencari aktivitas..." class="w-full px-3 py-2 bg-white border border-zinc-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-zinc-900">
           </div>
 
-          <!-- Title: Today — Wednesday, Oct 24 -->
+          <!-- Title: Today — Wednesday, Oct 24 with Quick Date Switcher -->
           <div>
-            <h1 id="page-title-date" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
-              Today — ...
-            </h1>
-            <div class="flex items-center justify-between mt-6 mb-2">
-              <h3 class="text-xs sm:text-sm font-bold text-zinc-700 uppercase tracking-wider">Tasks & Focus</h3>
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex items-center gap-3">
+                <h1 id="page-title-date" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
+                  Today — ...
+                </h1>
+                
+                <!-- Quick Date Switcher: Kemarin, Hari Ini, Besok -->
+                <div class="flex items-center gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-200/60 shadow-sm">
+                  <button onclick="changeViewDate(-1)" title="Hari Sebelumnya (Kemarin)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">
+                    ◀
+                  </button>
+                  <button onclick="resetToToday()" id="btn-quick-today" title="Kembali ke Hari Ini" class="px-2 py-1 rounded-lg text-xs font-semibold hover:bg-white text-zinc-700 transition hidden">
+                    Hari Ini
+                  </button>
+                  <button onclick="changeViewDate(1)" title="Hari Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">
+                    ▶
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Date Picker -->
+              <div class="flex items-center gap-1.5 text-xs text-zinc-500">
+                <span class="text-zinc-400">📅</span>
+                <input type="date" id="quick-date-picker" onchange="onQuickDatePickerChange(this.value)" class="bg-zinc-50 border border-zinc-200 px-2.5 py-1 rounded-xl text-xs font-mono text-zinc-700 focus:bg-white focus:outline-none focus:border-zinc-900 transition" title="Lompat ke tanggal tertentu">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-5 mb-2">
+              <div class="flex items-center gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-zinc-700 uppercase tracking-wider">Tasks & Focus</h3>
+                <span id="badge-view-status" class="hidden text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Hari Lalu (Tugas otomatis Selesai)
+                </span>
+              </div>
               
               <!-- Quick Action: Muat Rutinitas Modal Trigger -->
               <button onclick="openSelectRoutineModal()" class="text-xs font-semibold text-zinc-700 bg-zinc-100 hover:bg-zinc-200 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 border border-zinc-200/60">
@@ -407,7 +436,11 @@
         </div>
         <div>
           <label class="block text-xs font-medium text-zinc-600 mb-1">Tanggal</label>
-          <input type="date" id="modal-tanggal" class="w-full p-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-mono">
+          <input type="date" id="modal-tanggal" onchange="onModalDateChange()" class="w-full p-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-mono">
+        </div>
+        <div id="modal-past-date-hint" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-xl p-2.5 flex items-center gap-2 font-medium">
+          <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
+          <span>Tanggal lampau: status otomatis ditandai <b>Selesai</b></span>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100">
@@ -486,8 +519,84 @@
     const realTimeMonth = now.getMonth();
     const realTimeDateStr = now.toISOString().split('T')[0];
 
-    // Format: "Today — Wednesday, Oct 24"
-    document.getElementById('page-title-date').innerText = `Today — ${daysEN[now.getDay()]}, ${monthsEN[now.getMonth()]} ${now.getDate()}`;
+    // Tanggal yang sedang aktif dilihat di Today / My Day
+    let currentViewDate = realTimeDateStr;
+
+    function updateTitleDate() {
+      const d = new Date(currentViewDate + 'T00:00:00');
+      const dayName = daysEN[d.getDay()];
+      const monthName = monthsEN[d.getMonth()];
+      const dateNum = d.getDate();
+
+      const titleEl = document.getElementById('page-title-date');
+      const btnToday = document.getElementById('btn-quick-today');
+      const badgeStatus = document.getElementById('badge-view-status');
+      const picker = document.getElementById('quick-date-picker');
+      if (picker) picker.value = currentViewDate;
+
+      // Hitung selisih hari dari hari ini
+      const todayObj = new Date(realTimeDateStr + 'T00:00:00');
+      const diffTime = d.getTime() - todayObj.getTime();
+      const diffDays = Math.round(diffTime / (1000 * 3600 * 24));
+
+      if (diffDays === 0) {
+        titleEl.innerText = `Today — ${dayName}, ${monthName} ${dateNum}`;
+        if (btnToday) btnToday.classList.add('hidden');
+        if (badgeStatus) badgeStatus.classList.add('hidden');
+      } else if (diffDays === -1) {
+        titleEl.innerText = `Yesterday — ${dayName}, ${monthName} ${dateNum}`;
+        if (btnToday) btnToday.classList.remove('hidden');
+        if (badgeStatus) {
+          badgeStatus.classList.remove('hidden');
+          badgeStatus.innerText = 'Kemarin (Otomatis Selesai)';
+        }
+      } else if (diffDays < -1) {
+        titleEl.innerText = `${dayName}, ${monthName} ${dateNum}`;
+        if (btnToday) btnToday.classList.remove('hidden');
+        if (badgeStatus) {
+          badgeStatus.classList.remove('hidden');
+          badgeStatus.innerText = 'Tanggal Lampau (Otomatis Selesai)';
+        }
+      } else {
+        titleEl.innerText = `Upcoming — ${dayName}, ${monthName} ${dateNum}`;
+        if (btnToday) btnToday.classList.remove('hidden');
+        if (badgeStatus) badgeStatus.classList.add('hidden');
+      }
+    }
+
+    function changeViewDate(deltaDays) {
+      const d = new Date(currentViewDate + 'T00:00:00');
+      d.setDate(d.getDate() + deltaDays);
+      currentViewDate = d.toISOString().split('T')[0];
+      updateTitleDate();
+      renderTodayList();
+    }
+
+    function resetToToday() {
+      currentViewDate = realTimeDateStr;
+      updateTitleDate();
+      renderTodayList();
+    }
+
+    function onQuickDatePickerChange(val) {
+      if (val) {
+        currentViewDate = val;
+        updateTitleDate();
+        renderTodayList();
+      }
+    }
+
+    function onModalDateChange() {
+      const val = document.getElementById('modal-tanggal').value;
+      const hint = document.getElementById('modal-past-date-hint');
+      if (hint) {
+        if (val && val < realTimeDateStr) {
+          hint.classList.remove('hidden');
+        } else {
+          hint.classList.add('hidden');
+        }
+      }
+    }
 
     // DATA STORAGE
     let activities = JSON.parse(localStorage.getItem('daily_activities_db')) || [];
@@ -572,11 +681,11 @@
       
       container.innerHTML = '';
 
-      // Tampilkan aktivitas untuk hari ini (atau semua jika tidak ada filter)
+      // Tampilkan aktivitas untuk tanggal yang sedang dilihat (currentViewDate)
       const todayTasks = activities.filter(a => {
-        const isToday = !a.tanggal || a.tanggal === realTimeDateStr;
+        const isCurrentDate = (a.tanggal === currentViewDate) || (!a.tanggal && currentViewDate === realTimeDateStr);
         const matchSearch = (a.aktivitas || '').toLowerCase().includes(search);
-        return isToday && matchSearch;
+        return isCurrentDate && matchSearch;
       });
 
       // Urutkan: tugas dengan jam mulai di atas (berurutan), yang belum berjam di bawah
@@ -752,6 +861,9 @@
         return;
       }
 
+      const targetDate = currentViewDate || realTimeDateStr;
+      const isPast = targetDate < realTimeDateStr;
+
       let added = 0;
       checkboxes.forEach(chk => {
         const idx = parseInt(chk.value);
@@ -762,13 +874,13 @@
 
           activities.push({
             id: Date.now().toString() + '_' + Math.random().toString(36).substr(2, 4),
-            tanggal: realTimeDateStr,
+            tanggal: targetDate,
             aktivitas: r.aktivitas,
             jamMulai: customStart, // Kosong by default seperti yang diminta
             jamSelesai: '',
             kategori: r.kategori || 'Focus',
-            status: 'Belum',
-            catatan: 'Rutinitas harian',
+            status: isPast ? 'Selesai' : 'Belum',
+            catatan: isPast ? 'Rutinitas susulan (tanggal lampau)' : 'Rutinitas harian',
             evaluasi: '-'
           });
           added++;
@@ -780,7 +892,7 @@
       renderTodayList();
       renderCalendarTab();
       renderDashboardTab();
-      showToast(`${added} rutinitas ditambahkan ke hari ini!`, '✓');
+      showToast(isPast ? `${added} rutinitas ditambahkan (Otomatis Selesai ✓)` : `${added} rutinitas ditambahkan ke hari ini!`, '✓');
     }
 
     // ========================================================
@@ -836,7 +948,8 @@
       document.getElementById('modal-aktivitas').value = '';
       document.getElementById('modal-jam-mulai').value = '';
       document.getElementById('modal-jam-selesai').value = '';
-      document.getElementById('modal-tanggal').value = realTimeDateStr;
+      document.getElementById('modal-tanggal').value = currentViewDate || realTimeDateStr;
+      onModalDateChange();
       document.getElementById('modal-add').classList.remove('hidden');
       document.getElementById('modal-aktivitas').focus();
     }
@@ -850,12 +963,16 @@
       const start = document.getElementById('modal-jam-mulai').value;
       const end = document.getElementById('modal-jam-selesai').value;
       const kat = document.getElementById('modal-kategori').value;
-      const tgl = document.getElementById('modal-tanggal').value || realTimeDateStr;
+      const tgl = document.getElementById('modal-tanggal').value || currentViewDate || realTimeDateStr;
 
       if (!akt) {
         alert('Nama aktivitas tidak boleh kosong!');
         return;
       }
+
+      // Jika tanggal sebelum hari ini (kemarin / lampau), otomatis status "Selesai"
+      const isPastDate = tgl < realTimeDateStr;
+      const initialStatus = isPastDate ? 'Selesai' : 'Belum';
 
       activities.push({
         id: Date.now().toString(),
@@ -864,17 +981,21 @@
         jamMulai: start || '',
         jamSelesai: end || '',
         kategori: kat || 'Focus',
-        status: 'Belum',
-        catatan: '',
+        status: initialStatus,
+        catatan: isPastDate ? 'Input susulan (tanggal lampau)' : '',
         evaluasi: ''
       });
 
       saveData();
       closeAddModal();
+
+      // Pindahkan tampilan hari ke tanggal yang baru diinput agar langsung terlihat
+      currentViewDate = tgl;
+      updateTitleDate();
       renderTodayList();
       renderCalendarTab();
       renderDashboardTab();
-      showToast('Aktivitas ditambahkan', '✓');
+      showToast(isPastDate ? 'Disimpan (Otomatis Selesai ✓)' : 'Aktivitas ditambahkan', '✓');
     }
 
     function populateCategorySelect(selectId) {
@@ -1175,6 +1296,7 @@
       document.getElementById('cal-year').value = realTimeYear;
       document.getElementById('dash-month').value = realTimeMonth;
       document.getElementById('dash-year').value = realTimeYear;
+      updateTitleDate();
       renderTodayList();
       renderDashboardTab();
     };
