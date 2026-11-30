@@ -125,6 +125,9 @@
             <button id="nav-weekly" onclick="switchTab('weekly')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
               <span class="text-sm sm:text-base">📆</span> <span>Weekly</span>
             </button>
+            <button id="nav-notes" onclick="switchTab('notes')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
+              <span class="text-sm sm:text-base">📝</span> <span>Notes</span>
+            </button>
             <button id="nav-calendar" onclick="switchTab('calendar')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
               <span class="text-sm sm:text-base">🗓️</span> <span>Calendar</span>
             </button>
@@ -311,6 +314,138 @@
           <div id="weekly-columns-container" class="flex overflow-x-auto snap-x lg:grid lg:grid-cols-7 gap-3 pb-4 pt-1 no-scrollbar items-start">
             <!-- Rendered dynamically via renderWeeklyTab() -->
           </div>
+        </div>
+
+        <!-- SECTION: NOTES & KNOWLEDGE BASE (MODERN APPLE NOTES & NOTION STYLE) -->
+        <div id="view-notes" class="h-full flex flex-col hidden min-h-[620px]">
+          
+          <!-- Top Bar for Notes -->
+          <div class="flex items-center justify-between pb-3 border-b border-zinc-100 shrink-0 mb-3">
+            <div class="flex items-center gap-2">
+              <h2 class="text-xs sm:text-sm font-bold text-zinc-500 uppercase tracking-wider">Notes & Insights</h2>
+              <span id="notes-total-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">0 Catatan</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openNewFolderModal()" class="px-2.5 py-1 text-xs font-medium text-zinc-600 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200/80 rounded-xl transition flex items-center gap-1 border border-zinc-200/60 shadow-sm">
+                <span>📁</span> <span class="hidden sm:inline">+ Folder Baru</span>
+              </button>
+              <button onclick="createNewNote()" class="bg-black hover:bg-zinc-800 text-white px-3.5 py-1 rounded-xl text-xs font-medium shadow-sm transition flex items-center gap-1">
+                <span>+</span> Catatan Baru
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Notes Layout: Split View on Desktop, Toggle View on Mobile -->
+          <div class="flex-1 flex flex-col md:flex-row gap-4 overflow-hidden min-h-0">
+            
+            <!-- LEFT PANEL: FOLDERS + NOTE LIST -->
+            <div id="notes-list-panel" class="w-full md:w-80 flex flex-col shrink-0 gap-3 min-h-0 border-b md:border-b-0 md:border-r border-zinc-200/70 md:pr-4">
+              
+              <!-- Folder Chips Bar -->
+              <div class="space-y-1.5 shrink-0">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+                  <span>Folder</span>
+                  <button onclick="openNewFolderModal()" class="text-zinc-600 hover:text-black font-medium hover:underline text-[10px]">+ Tambah</button>
+                </div>
+                <div id="notes-folder-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+
+              <!-- Search Bar inside Notes -->
+              <div class="shrink-0">
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-2.5 flex items-center text-xs text-zinc-400">🔍</span>
+                  <input type="text" id="notes-search" oninput="renderNoteList()" placeholder="Cari catatan atau topik..." class="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-zinc-900 transition">
+                </div>
+              </div>
+
+              <!-- Note Items List -->
+              <div id="notes-cards-container" class="flex-1 overflow-y-auto space-y-2 pr-1 no-scrollbar min-h-[220px]">
+                <!-- Rendered via JS -->
+              </div>
+
+              <!-- Bottom Add Note Button for Mobile/List -->
+              <div class="pt-2 shrink-0 md:hidden">
+                <button onclick="createNewNote()" class="w-full py-2 bg-black text-white rounded-xl text-xs font-semibold shadow-sm flex items-center justify-center gap-1.5">
+                  <span>+</span> Tulis Catatan Baru
+                </button>
+              </div>
+
+            </div>
+
+            <!-- RIGHT PANEL: DISTRACTION-FREE CLEAN EDITOR -->
+            <div id="notes-editor-panel" class="flex-1 hidden md:flex flex-col bg-white rounded-2xl border border-zinc-200/80 p-4 sm:p-6 shadow-sm overflow-hidden min-h-0">
+              
+              <!-- Mobile Back to List Button -->
+              <div class="flex md:hidden items-center justify-between pb-3 border-b border-zinc-100 mb-2 shrink-0">
+                <button onclick="closeNoteEditorMobile()" class="flex items-center gap-1.5 text-xs font-semibold text-zinc-700 hover:text-black">
+                  <span>◀</span> Kembali ke Daftar
+                </button>
+                <span id="mobile-editor-folder-label" class="text-[11px] font-medium text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-full">Folder</span>
+              </div>
+
+              <!-- Editor Active State -->
+              <div id="editor-active-container" class="flex-1 flex flex-col min-h-0 space-y-3">
+                
+                <!-- Editor Meta Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-2.5 shrink-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-zinc-400 font-medium">Folder:</span>
+                    <select id="note-folder-select" onchange="updateActiveNoteFolder(this.value)" class="text-xs bg-zinc-100 border border-zinc-200/80 px-2.5 py-1 rounded-lg text-zinc-800 font-medium focus:outline-none focus:bg-white">
+                      <!-- Rendered via JS -->
+                    </select>
+                    <span id="note-save-indicator" class="text-[11px] text-zinc-400 font-medium flex items-center gap-1">
+                      <span>✓</span> Tersimpan
+                    </span>
+                  </div>
+
+                  <!-- Actions: Copy & Delete -->
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="copyActiveNote()" title="Salin seluruh teks catatan" class="px-2.5 py-1 text-xs text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition border border-zinc-200/60 shadow-xs flex items-center gap-1">
+                      <span>📋</span> <span class="hidden sm:inline">Salin</span>
+                    </button>
+                    <button onclick="deleteActiveNote()" title="Hapus catatan ini" class="px-2.5 py-1 text-xs text-zinc-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition border border-zinc-200/60 shadow-xs flex items-center gap-1">
+                      <span>🗑️</span> <span class="hidden sm:inline">Hapus</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Note Title Input -->
+                <div class="shrink-0 pt-1">
+                  <input type="text" id="note-editor-title" oninput="updateActiveNoteTitle(this.value)" placeholder="Judul Catatan (misal: Intisari Podcast / Belajar)..." class="w-full text-lg sm:text-2xl font-bold text-zinc-900 bg-transparent border-0 focus:outline-none focus:ring-0 placeholder-zinc-300 tracking-tight">
+                  <div class="flex items-center gap-2 text-[10px] text-zinc-400 mt-1 font-mono">
+                    <span id="note-editor-time">Diperbarui: Baru saja</span>
+                    <span>•</span>
+                    <span id="note-editor-wordcount">0 kata</span>
+                  </div>
+                </div>
+
+                <!-- Clean Distraction-Free Textarea Canvas -->
+                <div class="flex-1 min-h-0 pt-2 flex flex-col">
+                  <textarea id="note-editor-content" oninput="updateActiveNoteContent(this.value)" placeholder="Tulis catatan, rangkuman, poin-poin podcast, atau ide bebas Anda di sini...&#10;&#10;Contoh format praktis:&#10;- Poin 1&#10;- Poin 2&#10;- Pelajaran utama" class="w-full flex-1 p-0 text-xs sm:text-sm leading-relaxed text-zinc-800 bg-transparent border-0 focus:outline-none focus:ring-0 resize-none font-sans"></textarea>
+                </div>
+
+              </div>
+
+              <!-- Editor Empty State (When no note selected) -->
+              <div id="editor-empty-container" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 text-zinc-400 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-zinc-100 flex items-center justify-center text-2xl shadow-inner">
+                  📝
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-zinc-700">Belum ada catatan yang dipilih</h3>
+                  <p class="text-xs text-zinc-400 mt-1 max-w-xs">Pilih catatan dari daftar di sebelah kiri atau buat catatan baru untuk mencatat poin-poin penting.</p>
+                </div>
+                <button onclick="createNewNote()" class="bg-black hover:bg-zinc-800 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                  <span>+</span> Tulis Catatan Baru
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
         <!-- SECTION 2: CALENDAR -->
@@ -759,6 +894,34 @@
     </div>
   </div>
 
+  <!-- MODAL: BUAT FOLDER CATATAN BARU -->
+  <div id="modal-new-folder" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-4 hidden z-50">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-zinc-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
+        <h3 class="text-sm font-bold text-zinc-900 flex items-center gap-1.5">
+          <span>📁</span> Buat Folder Baru
+        </h3>
+        <button onclick="closeNewFolderModal()" class="text-zinc-400 hover:text-zinc-700 text-xs font-bold">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-zinc-600 mb-1">Nama Folder</label>
+          <input type="text" id="new-folder-name" placeholder="Contoh: Podcast Bisnis / Jurnal" class="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-zinc-900 transition">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-600 mb-1">Pilih Icon Folder</label>
+          <div id="new-folder-icons" class="flex flex-wrap gap-2 pt-0.5">
+            <!-- Icon choices rendered via JS -->
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-zinc-100">
+        <button onclick="closeNewFolderModal()" class="px-3.5 py-1.5 text-xs text-zinc-600 rounded-lg hover:bg-zinc-100">Batal</button>
+        <button onclick="saveNewFolder()" class="px-4 py-1.5 bg-black text-white text-xs rounded-full font-medium shadow-sm hover:bg-zinc-800">Simpan Folder</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FLOATING MINIMAL TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-zinc-900 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-2">
     <span id="toast-icon">✓</span>
@@ -952,6 +1115,37 @@
       ]
     };
 
+    // Note Folders: Kategori/Folder catatan
+    let noteFolders = JSON.parse(localStorage.getItem('daily_note_folders_db')) || [
+      { id: 'f_podcast', name: 'Podcast Notes', icon: '🎙️' },
+      { id: 'f_study', name: 'Belajar & Buku', icon: '📚' },
+      { id: 'f_ideas', name: 'Ide & Inspirasi', icon: '💡' },
+      { id: 'f_quick', name: 'Quick Notes', icon: '⚡' }
+    ];
+
+    // Notes: Catatan personal
+    let notes = JSON.parse(localStorage.getItem('daily_notes_db')) || [
+      {
+        id: 'n_1',
+        folderId: 'f_podcast',
+        title: 'The Diary Of A CEO - Dopamin & Protokol Fokus',
+        content: `Poin-poin penting dari episode ini:\n- Paparan sinar matahari pagi (10-15 menit) membantu ritme sirkadian dan kestabilan energi harian.\n- Hindari mengecek media sosial atau email di 60 menit pertama setelah bangun tidur.\n- Terapkan teknik deep work 90 menit tanpa notifikasi HP.\n- Jeda istirahat 5-10 menit sebelum lanjut ke sesi berikutnya untuk mereset fokus.`,
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: 'n_2',
+        folderId: 'f_study',
+        title: 'Rangkuman Buku Atomic Habits',
+        content: `4 Kaidah Perubahan Perilaku (James Clear):\n1. Make it obvious (Jadikan jelas dan terlihat di lingkungan Anda)\n2. Make it attractive (Jadikan menarik dan memotivasi)\n3. Make it easy (Jadikan mudah dimulai dengan aturan 2 menit)\n4. Make it satisfying (Beri reward kecil yang memuaskan)\n\nFokus pada pembangunan identitas harian, bukan hanya target hasil akhir.`,
+        updatedAt: new Date(Date.now() - 86400000).toISOString()
+      }
+    ];
+
+    let activeFolderId = 'all';
+    let selectedNoteId = notes.length > 0 ? notes[0].id : null;
+    let selectedFolderIcon = '🎙️';
+    const folderIconChoices = ['🎙️', '📚', '💡', '⚡', '🧠', '💼', '🎯', '✨', '📝', '🔥'];
+
     let selectedCalDate = null;
     let categoryChartInstance = null;
     let selectedTemplateDay = 1; // Default: Senin (1)
@@ -961,6 +1155,8 @@
       localStorage.setItem('daily_categories_db', JSON.stringify(categories));
       localStorage.setItem('daily_routines_db', JSON.stringify(routines));
       localStorage.setItem('daily_weekly_template_db', JSON.stringify(weeklyTemplate));
+      localStorage.setItem('daily_notes_db', JSON.stringify(notes));
+      localStorage.setItem('daily_note_folders_db', JSON.stringify(noteFolders));
     }
 
     function showToast(msg, icon = '✓') {
@@ -975,7 +1171,7 @@
     }
 
     function switchTab(tabId) {
-      ['today', 'weekly', 'calendar', 'habits', 'progress', 'settings'].forEach(t => {
+      ['today', 'weekly', 'notes', 'calendar', 'habits', 'progress', 'settings'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
         const nav = document.getElementById(`nav-${t}`);
         if (view && nav) {
@@ -991,6 +1187,7 @@
 
       if (tabId === 'today') renderTodayList();
       if (tabId === 'weekly') renderWeeklyTab();
+      if (tabId === 'notes') renderNotesTab();
       if (tabId === 'calendar') renderCalendarTab();
       if (tabId === 'habits') renderHabitsTab();
       if (tabId === 'progress') renderDashboardTab();
@@ -1606,6 +1803,390 @@
     }
 
     // ========================================================
+    // TAB: NOTES & KNOWLEDGE BASE (FOLDERS & CLEAN EDITOR)
+    // ========================================================
+    function renderNotesTab() {
+      renderNoteFolders();
+      populateFolderSelect();
+      renderNoteList();
+      loadActiveNoteIntoEditor();
+    }
+
+    function renderNoteFolders() {
+      const container = document.getElementById('notes-folder-chips');
+      if (!container) return;
+      container.innerHTML = '';
+
+      // Total count across all notes
+      const totalAll = notes.length;
+
+      // Chip "Semua Catatan"
+      const allBtn = document.createElement('button');
+      allBtn.className = `px-3 py-1 rounded-xl text-xs font-medium transition shrink-0 flex items-center gap-1.5 ${
+        activeFolderId === 'all'
+          ? 'bg-zinc-900 text-white font-semibold shadow-sm'
+          : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+      }`;
+      allBtn.innerHTML = `<span>🗂️</span> <span>Semua</span> <span class="text-[10px] opacity-70">(${totalAll})</span>`;
+      allBtn.onclick = () => {
+        activeFolderId = 'all';
+        renderNoteFolders();
+        renderNoteList();
+      };
+      container.appendChild(allBtn);
+
+      // Custom/Default folders
+      noteFolders.forEach(f => {
+        const count = notes.filter(n => n.folderId === f.id).length;
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-1 rounded-xl text-xs font-medium transition shrink-0 flex items-center gap-1.5 ${
+          activeFolderId === f.id
+            ? 'bg-zinc-900 text-white font-semibold shadow-sm'
+            : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+        }`;
+        btn.innerHTML = `<span>${f.icon || '📁'}</span> <span>${f.name}</span> <span class="text-[10px] opacity-70">(${count})</span>`;
+        btn.onclick = () => {
+          activeFolderId = f.id;
+          renderNoteFolders();
+          renderNoteList();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function populateFolderSelect() {
+      const select = document.getElementById('note-folder-select');
+      if (!select) return;
+      select.innerHTML = '';
+      noteFolders.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f.id;
+        opt.innerText = `${f.icon || '📁'} ${f.name}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderNoteList() {
+      const container = document.getElementById('notes-cards-container');
+      const badgeTotal = document.getElementById('notes-total-badge');
+      const search = (document.getElementById('notes-search')?.value || '').toLowerCase().trim();
+      if (!container) return;
+      container.innerHTML = '';
+
+      let filtered = notes.filter(n => {
+        const matchFolder = activeFolderId === 'all' || n.folderId === activeFolderId;
+        const matchSearch = !search || 
+                            (n.title || '').toLowerCase().includes(search) || 
+                            (n.content || '').toLowerCase().includes(search);
+        return matchFolder && matchSearch;
+      });
+
+      // Sort by newest updated
+      filtered.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+
+      if (badgeTotal) {
+        badgeTotal.innerText = `${notes.length} Catatan`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-zinc-400 text-xs px-2 space-y-1">
+            <p class="font-medium text-zinc-600">Tidak ada catatan</p>
+            <p class="text-[11px] text-zinc-400">${search ? 'Tidak ada hasil untuk pencarian ini' : 'Klik "+ Catatan Baru" di atas'}</p>
+          </div>
+        `;
+        if (!filtered.some(n => n.id === selectedNoteId)) {
+          showEditorEmptyState();
+        }
+        return;
+      }
+
+      // If no valid selectedNoteId, pick the first one
+      if (!selectedNoteId || !notes.some(n => n.id === selectedNoteId)) {
+        selectedNoteId = filtered[0].id;
+      }
+
+      filtered.forEach(item => {
+        const isSelected = item.id === selectedNoteId;
+        const folder = noteFolders.find(f => f.id === item.folderId) || { name: 'Umum', icon: '📝' };
+        
+        // Date display
+        const d = new Date(item.updatedAt || Date.now());
+        const dateStr = `${d.getDate()} ${monthsEN[d.getMonth()]}`;
+
+        // Snippet (first 75 chars)
+        const snippet = (item.content || '').replace(/\n+/g, ' ').trim() || 'Belum ada isi catatan...';
+
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl cursor-pointer transition border text-left ${
+          isSelected
+            ? 'bg-zinc-100/90 border-zinc-300 shadow-xs ring-1 ring-zinc-300/60'
+            : 'bg-white border-zinc-200/70 hover:bg-zinc-50 hover:border-zinc-300'
+        }`;
+        card.onclick = () => selectNote(item.id);
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-1.5 mb-1">
+            <h4 class="text-xs font-bold ${isSelected ? 'text-zinc-950 font-semibold' : 'text-zinc-800'} truncate flex-1">
+              ${item.title ? item.title : '<span class="italic text-zinc-400">Catatan Tanpa Judul</span>'}
+            </h4>
+            <span class="text-[10px] font-mono text-zinc-400 shrink-0">${dateStr}</span>
+          </div>
+          <p class="text-[11px] text-zinc-500 line-clamp-2 leading-relaxed break-words mb-2">
+            ${snippet}
+          </p>
+          <div class="flex items-center justify-between text-[10px] text-zinc-400 pt-1 border-t border-zinc-100">
+            <span class="bg-white/80 px-2 py-0.5 rounded-md border border-zinc-200/60 font-medium text-zinc-600">
+              ${folder.icon || '📁'} ${folder.name}
+            </span>
+            <span class="font-mono">${(item.content || '').trim().split(/\s+/).filter(Boolean).length} kata</span>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      loadActiveNoteIntoEditor();
+    }
+
+    function selectNote(id) {
+      selectedNoteId = id;
+      renderNoteList();
+      loadActiveNoteIntoEditor();
+      openNoteEditorMobile();
+    }
+
+    function loadActiveNoteIntoEditor() {
+      const activeContainer = document.getElementById('editor-active-container');
+      const emptyContainer = document.getElementById('editor-empty-container');
+      const titleInput = document.getElementById('note-editor-title');
+      const contentInput = document.getElementById('note-editor-content');
+      const folderSelect = document.getElementById('note-folder-select');
+      const timeLabel = document.getElementById('note-editor-time');
+      const mobileFolderLabel = document.getElementById('mobile-editor-folder-label');
+
+      if (!activeContainer || !emptyContainer) return;
+
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (!note) {
+        showEditorEmptyState();
+        return;
+      }
+
+      activeContainer.classList.remove('hidden');
+      emptyContainer.classList.add('hidden');
+
+      if (titleInput) titleInput.value = note.title || '';
+      if (contentInput) contentInput.value = note.content || '';
+      if (folderSelect) folderSelect.value = note.folderId || (noteFolders[0]?.id || 'f_quick');
+
+      // Update folder label on mobile
+      const folder = noteFolders.find(f => f.id === note.folderId) || { name: 'Umum', icon: '📝' };
+      if (mobileFolderLabel) {
+        mobileFolderLabel.innerText = `${folder.icon || '📁'} ${folder.name}`;
+      }
+
+      // Word count & time
+      updateWordCountDisplay(note.content || '');
+      if (timeLabel) {
+        const d = new Date(note.updatedAt || Date.now());
+        timeLabel.innerText = `Diperbarui: ${d.getDate()} ${monthsEN[d.getMonth()]}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+    }
+
+    function showEditorEmptyState() {
+      const activeContainer = document.getElementById('editor-active-container');
+      const emptyContainer = document.getElementById('editor-empty-container');
+      if (activeContainer) activeContainer.classList.add('hidden');
+      if (emptyContainer) emptyContainer.classList.remove('hidden');
+    }
+
+    function createNewNote() {
+      const targetFolder = activeFolderId !== 'all' ? activeFolderId : (noteFolders[0]?.id || 'f_podcast');
+      const newNote = {
+        id: 'n_' + Date.now(),
+        folderId: targetFolder,
+        title: '',
+        content: '',
+        updatedAt: new Date().toISOString()
+      };
+
+      notes.unshift(newNote);
+      selectedNoteId = newNote.id;
+      saveData();
+      renderNoteFolders();
+      renderNoteList();
+      openNoteEditorMobile();
+
+      setTimeout(() => {
+        const titleEl = document.getElementById('note-editor-title');
+        if (titleEl) titleEl.focus();
+      }, 50);
+
+      showToast('Catatan baru dibuat 📝', '📝');
+    }
+
+    function updateActiveNoteTitle(val) {
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (!note) return;
+      note.title = val;
+      note.updatedAt = new Date().toISOString();
+      saveData();
+      
+      const cards = document.getElementById('notes-cards-container');
+      if (cards) {
+        renderNoteList();
+      }
+    }
+
+    function updateActiveNoteContent(val) {
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (!note) return;
+      note.content = val;
+      note.updatedAt = new Date().toISOString();
+      saveData();
+      updateWordCountDisplay(val);
+      
+      const indicator = document.getElementById('note-save-indicator');
+      if (indicator) {
+        indicator.innerHTML = `<span>✓</span> Tersimpan`;
+      }
+    }
+
+    function updateActiveNoteFolder(folderId) {
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (!note) return;
+      note.folderId = folderId;
+      note.updatedAt = new Date().toISOString();
+      saveData();
+      renderNoteFolders();
+      renderNoteList();
+
+      const folder = noteFolders.find(f => f.id === folderId);
+      const mobileFolderLabel = document.getElementById('mobile-editor-folder-label');
+      if (mobileFolderLabel && folder) {
+        mobileFolderLabel.innerText = `${folder.icon || '📁'} ${folder.name}`;
+      }
+      showToast(`Dipindahkan ke ${folder ? folder.name : 'folder'} ✓`, '📁');
+    }
+
+    function deleteActiveNote() {
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (!note) return;
+
+      if (!confirm(`Hapus catatan "${note.title || 'Tanpa Judul'}"?`)) {
+        return;
+      }
+
+      notes = notes.filter(n => n.id !== selectedNoteId);
+      selectedNoteId = notes.length > 0 ? notes[0].id : null;
+      saveData();
+      renderNoteFolders();
+      renderNoteList();
+      closeNoteEditorMobile();
+      showToast('Catatan dihapus', '✓');
+    }
+
+    function copyActiveNote() {
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (!note) return;
+      const fullText = `${note.title || 'Catatan'}\n\n${note.content || ''}`;
+      
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullText).then(() => {
+          showToast('Teks catatan disalin ke clipboard! 📋', '📋');
+        });
+      } else {
+        const dummy = document.createElement('textarea');
+        document.body.appendChild(dummy);
+        dummy.value = fullText;
+        dummy.select();
+        document.execCommand('copy');
+        document.body.removeChild(dummy);
+        showToast('Teks catatan disalin ke clipboard! 📋', '📋');
+      }
+    }
+
+    function updateWordCountDisplay(content) {
+      const wordCountLabel = document.getElementById('note-editor-wordcount');
+      if (!wordCountLabel) return;
+      const words = (content || '').trim().split(/\s+/).filter(Boolean);
+      wordCountLabel.innerText = `${words.length} kata`;
+    }
+
+    // Responsive Mobile Helpers
+    function openNoteEditorMobile() {
+      if (window.innerWidth < 768) {
+        const listPanel = document.getElementById('notes-list-panel');
+        const editorPanel = document.getElementById('notes-editor-panel');
+        if (listPanel) listPanel.classList.add('hidden');
+        if (editorPanel) {
+          editorPanel.classList.remove('hidden');
+          editorPanel.classList.add('flex');
+        }
+      }
+    }
+
+    function closeNoteEditorMobile() {
+      const listPanel = document.getElementById('notes-list-panel');
+      const editorPanel = document.getElementById('notes-editor-panel');
+      if (listPanel) listPanel.classList.remove('hidden');
+      if (editorPanel) {
+        editorPanel.classList.add('hidden');
+        editorPanel.classList.remove('flex');
+      }
+    }
+
+    // Folder Modal Management
+    function openNewFolderModal() {
+      const container = document.getElementById('new-folder-icons');
+      if (container) {
+        container.innerHTML = '';
+        folderIconChoices.forEach(ic => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-8 h-8 rounded-xl flex items-center justify-center text-sm transition border ${
+            selectedFolderIcon === ic ? 'border-zinc-900 bg-zinc-100 font-bold scale-110 shadow-xs' : 'border-zinc-200 hover:bg-zinc-50'
+          }`;
+          btn.innerText = ic;
+          btn.onclick = () => {
+            selectedFolderIcon = ic;
+            openNewFolderModal();
+          };
+          container.appendChild(btn);
+        });
+      }
+      document.getElementById('new-folder-name').value = '';
+      document.getElementById('modal-new-folder').classList.remove('hidden');
+      setTimeout(() => document.getElementById('new-folder-name').focus(), 50);
+    }
+
+    function closeNewFolderModal() {
+      document.getElementById('modal-new-folder').classList.add('hidden');
+    }
+
+    function saveNewFolder() {
+      const name = document.getElementById('new-folder-name').value.trim();
+      if (!name) {
+        alert('Nama folder tidak boleh kosong!');
+        return;
+      }
+
+      const newFolder = {
+        id: 'f_' + Date.now(),
+        name: name,
+        icon: selectedFolderIcon || '📁'
+      };
+
+      noteFolders.push(newFolder);
+      activeFolderId = newFolder.id;
+      saveData();
+      closeNewFolderModal();
+      renderNotesTab();
+      showToast(`Folder "${name}" dibuat! 📁`, '📁');
+    }
+
+    // ========================================================
     // FEATURE: PILIH RUTINITAS UNTUK HARI INI (MODAL SELECT)
     // ========================================================
     function openSelectRoutineModal() {
@@ -2204,12 +2785,14 @@
     function exportBackupData() {
       const backupObj = {
         app: "HabitFlow",
-        version: "2.5",
+        version: "2.6",
         exportDate: new Date().toISOString(),
         activities: activities,
         categories: categories,
         routines: routines,
-        weeklyTemplate: weeklyTemplate
+        weeklyTemplate: weeklyTemplate,
+        notes: notes,
+        noteFolders: noteFolders
       };
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
       const dlAnchor = document.createElement('a');
@@ -2232,13 +2815,16 @@
           if (data.categories && Array.isArray(data.categories)) categories = data.categories;
           if (data.routines && Array.isArray(data.routines)) routines = data.routines;
           if (data.weeklyTemplate && typeof data.weeklyTemplate === 'object') weeklyTemplate = data.weeklyTemplate;
+          if (data.notes && Array.isArray(data.notes)) notes = data.notes;
+          if (data.noteFolders && Array.isArray(data.noteFolders)) noteFolders = data.noteFolders;
           saveData();
           renderTodayList();
           renderWeeklyTab();
+          renderNotesTab();
           renderCalendarTab();
           renderDashboardTab();
           renderSettingsTab();
-          showToast('Data & template berhasil dipulihkan!', '✓');
+          showToast('Data, jadwal & catatan berhasil dipulihkan!', '✓');
         } catch(err) {
           alert('Gagal membaca file cadangan: format file JSON tidak valid.');
         }
@@ -2255,6 +2841,7 @@
       updateTitleDate();
       renderTodayList();
       renderWeeklyTab();
+      renderNotesTab();
       renderDashboardTab();
     };
   </script>
