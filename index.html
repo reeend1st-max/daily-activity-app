@@ -316,59 +316,76 @@
           </div>
         </div>
 
-        <!-- SECTION: NOTES & KNOWLEDGE BASE (MODERN APPLE NOTES & NOTION STYLE) -->
-        <div id="view-notes" class="h-full flex flex-col hidden min-h-[620px]">
+        <!-- SECTION: NOTES & KNOWLEDGE BASE (EXACT MATCH SLIDE 2 LAYOUT) -->
+        <div id="view-notes" class="h-full flex flex-col hidden min-h-[640px]">
           
           <!-- Top Bar for Notes -->
-          <div class="flex items-center justify-between pb-3 border-b border-zinc-100 shrink-0 mb-3">
+          <div class="flex items-center justify-between pb-3 border-b border-zinc-100 shrink-0 mb-4">
             <div class="flex items-center gap-2">
-              <h2 class="text-xs sm:text-sm font-bold text-zinc-500 uppercase tracking-wider">Notes & Insights</h2>
-              <span id="notes-total-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">0 Catatan</span>
+              <h2 class="text-xs sm:text-sm font-bold text-zinc-900 uppercase tracking-wider flex items-center gap-1.5">
+                <span>📝</span> MY NOTES
+              </h2>
+              <span id="notes-total-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">2 Catatan</span>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="openNewFolderModal()" class="px-2.5 py-1 text-xs font-medium text-zinc-600 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200/80 rounded-xl transition flex items-center gap-1 border border-zinc-200/60 shadow-sm">
-                <span>📁</span> <span class="hidden sm:inline">+ Folder Baru</span>
-              </button>
-              <button onclick="createNewNote()" class="bg-black hover:bg-zinc-800 text-white px-3.5 py-1 rounded-xl text-xs font-medium shadow-sm transition flex items-center gap-1">
+              <button onclick="createNewNote()" class="bg-black hover:bg-zinc-800 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1">
                 <span>+</span> Catatan Baru
               </button>
             </div>
           </div>
 
-          <!-- Main Notes Layout: Split View on Desktop, Toggle View on Mobile -->
-          <div class="flex-1 flex flex-col md:flex-row gap-4 overflow-hidden min-h-0">
+          <!-- Main Notes Layout: Slide 2 Panel on Left, Clean Editor on Right -->
+          <div class="flex-1 flex flex-col md:flex-row gap-5 overflow-hidden min-h-0">
             
-            <!-- LEFT PANEL: FOLDERS + NOTE LIST -->
-            <div id="notes-list-panel" class="w-full md:w-80 flex flex-col shrink-0 gap-3 min-h-0 border-b md:border-b-0 md:border-r border-zinc-200/70 md:pr-4">
+            <!-- LEFT PANEL: FOLDERS + DAFTAR CATATAN (LAYOUT SLIDE 2) -->
+            <div id="notes-list-panel" class="w-full md:w-80 lg:w-88 flex flex-col shrink-0 gap-3.5 min-h-0 border-b md:border-b-0 md:border-r border-zinc-200/80 md:pr-5 overflow-y-auto no-scrollbar">
               
-              <!-- Folder Chips Bar -->
-              <div class="space-y-1.5 shrink-0">
-                <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
-                  <span>Folder</span>
-                  <button onclick="openNewFolderModal()" class="text-zinc-600 hover:text-black font-medium hover:underline text-[10px]">+ Tambah</button>
+              <!-- 1. FOLDERS SECTION -->
+              <div class="space-y-2 shrink-0">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-bold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5">
+                    <span>📁</span> FOLDERS
+                  </h3>
+                  <span class="text-[10px] text-zinc-400 font-mono" id="folders-count-label">4 Folder</span>
                 </div>
-                <div id="notes-folder-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+
+                <!-- Vertical Folder List (Slide 2) -->
+                <div id="vertical-folders-list" class="space-y-1">
                   <!-- Rendered via JS -->
                 </div>
+
+                <!-- [+ Buat Folder] button directly under the list -->
+                <button onclick="openNewFolderModal()" class="w-full py-1.5 px-3 rounded-xl border border-dashed border-zinc-300 hover:border-zinc-500 hover:bg-zinc-50 text-zinc-600 hover:text-zinc-900 text-xs font-medium transition flex items-center justify-center gap-1.5">
+                  <span>+</span> Buat Folder
+                </button>
               </div>
 
-              <!-- Search Bar inside Notes -->
-              <div class="shrink-0">
-                <div class="relative">
-                  <span class="absolute inset-y-0 left-2.5 flex items-center text-xs text-zinc-400">🔍</span>
-                  <input type="text" id="notes-search" oninput="renderNoteList()" placeholder="Cari catatan atau topik..." class="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-zinc-900 transition">
+              <!-- DIVIDER LINE (Slide 2) -->
+              <hr class="border-zinc-200/80 shrink-0 my-0.5">
+
+              <!-- 2. DAFTAR CATATAN SECTION -->
+              <div class="flex-1 flex flex-col min-h-0 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-bold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5">
+                    <span>📋</span> DAFTAR CATATAN
+                  </h3>
+                  <span class="text-[10px] text-zinc-400 font-medium" id="current-folder-notes-count">2 Catatan</span>
                 </div>
-              </div>
 
-              <!-- Note Items List -->
-              <div id="notes-cards-container" class="flex-1 overflow-y-auto space-y-2 pr-1 no-scrollbar min-h-[220px]">
-                <!-- Rendered via JS -->
-              </div>
+                <!-- Search Bar -->
+                <div class="relative shrink-0">
+                  <span class="absolute inset-y-0 left-2.5 flex items-center text-xs text-zinc-400">🔍</span>
+                  <input type="text" id="notes-search" oninput="renderNoteList()" placeholder="Cari dalam catatan..." class="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-zinc-900 transition">
+                </div>
 
-              <!-- Bottom Add Note Button for Mobile/List -->
-              <div class="pt-2 shrink-0 md:hidden">
-                <button onclick="createNewNote()" class="w-full py-2 bg-black text-white rounded-xl text-xs font-semibold shadow-sm flex items-center justify-center gap-1.5">
-                  <span>+</span> Tulis Catatan Baru
+                <!-- Vertical Notes List (Bullets • Huberman Ep. 42 as Slide 2) -->
+                <div id="vertical-notes-list" class="flex-1 overflow-y-auto space-y-1 pr-0.5 no-scrollbar min-h-[160px]">
+                  <!-- Rendered via JS -->
+                </div>
+
+                <!-- [+ Catatan Baru] button at bottom of list -->
+                <button onclick="createNewNote()" class="w-full py-2 bg-black hover:bg-zinc-800 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
+                  <span>+</span> Catatan Baru
                 </button>
               </div>
 
@@ -377,10 +394,10 @@
             <!-- RIGHT PANEL: DISTRACTION-FREE CLEAN EDITOR -->
             <div id="notes-editor-panel" class="flex-1 hidden md:flex flex-col bg-white rounded-2xl border border-zinc-200/80 p-4 sm:p-6 shadow-sm overflow-hidden min-h-0">
               
-              <!-- Mobile Back to List Button -->
+              <!-- Mobile Back Button -->
               <div class="flex md:hidden items-center justify-between pb-3 border-b border-zinc-100 mb-2 shrink-0">
                 <button onclick="closeNoteEditorMobile()" class="flex items-center gap-1.5 text-xs font-semibold text-zinc-700 hover:text-black">
-                  <span>◀</span> Kembali ke Daftar
+                  <span>◀</span> Kembali ke Folder & Daftar
                 </button>
                 <span id="mobile-editor-folder-label" class="text-[11px] font-medium text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-full">Folder</span>
               </div>
@@ -388,32 +405,31 @@
               <!-- Editor Active State -->
               <div id="editor-active-container" class="flex-1 flex flex-col min-h-0 space-y-3">
                 
-                <!-- Editor Meta Bar -->
+                <!-- Meta bar -->
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-2.5 shrink-0">
                   <div class="flex items-center gap-2">
                     <span class="text-xs text-zinc-400 font-medium">Folder:</span>
                     <select id="note-folder-select" onchange="updateActiveNoteFolder(this.value)" class="text-xs bg-zinc-100 border border-zinc-200/80 px-2.5 py-1 rounded-lg text-zinc-800 font-medium focus:outline-none focus:bg-white">
-                      <!-- Rendered via JS -->
+                      <!-- Folder options -->
                     </select>
                     <span id="note-save-indicator" class="text-[11px] text-zinc-400 font-medium flex items-center gap-1">
                       <span>✓</span> Tersimpan
                     </span>
                   </div>
 
-                  <!-- Actions: Copy & Delete -->
                   <div class="flex items-center gap-1.5">
-                    <button onclick="copyActiveNote()" title="Salin seluruh teks catatan" class="px-2.5 py-1 text-xs text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition border border-zinc-200/60 shadow-xs flex items-center gap-1">
-                      <span>📋</span> <span class="hidden sm:inline">Salin</span>
+                    <button onclick="copyActiveNote()" title="Salin teks catatan" class="px-2.5 py-1 text-xs text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition border border-zinc-200/60 shadow-xs flex items-center gap-1">
+                      <span>📋</span> Salin
                     </button>
                     <button onclick="deleteActiveNote()" title="Hapus catatan ini" class="px-2.5 py-1 text-xs text-zinc-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition border border-zinc-200/60 shadow-xs flex items-center gap-1">
-                      <span>🗑️</span> <span class="hidden sm:inline">Hapus</span>
+                      <span>🗑️</span> Hapus
                     </button>
                   </div>
                 </div>
 
-                <!-- Note Title Input -->
+                <!-- Title input -->
                 <div class="shrink-0 pt-1">
-                  <input type="text" id="note-editor-title" oninput="updateActiveNoteTitle(this.value)" placeholder="Judul Catatan (misal: Intisari Podcast / Belajar)..." class="w-full text-lg sm:text-2xl font-bold text-zinc-900 bg-transparent border-0 focus:outline-none focus:ring-0 placeholder-zinc-300 tracking-tight">
+                  <input type="text" id="note-editor-title" oninput="updateActiveNoteTitle(this.value)" placeholder="Judul Catatan..." class="w-full text-lg sm:text-2xl font-bold text-zinc-900 bg-transparent border-0 focus:outline-none focus:ring-0 placeholder-zinc-300 tracking-tight">
                   <div class="flex items-center gap-2 text-[10px] text-zinc-400 mt-1 font-mono">
                     <span id="note-editor-time">Diperbarui: Baru saja</span>
                     <span>•</span>
@@ -421,23 +437,32 @@
                   </div>
                 </div>
 
-                <!-- Clean Distraction-Free Textarea Canvas -->
+                <!-- Textarea canvas -->
                 <div class="flex-1 min-h-0 pt-2 flex flex-col">
-                  <textarea id="note-editor-content" oninput="updateActiveNoteContent(this.value)" placeholder="Tulis catatan, rangkuman, poin-poin podcast, atau ide bebas Anda di sini...&#10;&#10;Contoh format praktis:&#10;- Poin 1&#10;- Poin 2&#10;- Pelajaran utama" class="w-full flex-1 p-0 text-xs sm:text-sm leading-relaxed text-zinc-800 bg-transparent border-0 focus:outline-none focus:ring-0 resize-none font-sans"></textarea>
+                  <textarea id="note-editor-content" oninput="updateActiveNoteContent(this.value)" placeholder="Tulis poin-poin podcast, rangkuman belajar, atau ide bebas Anda di sini..." class="w-full flex-1 p-0 text-xs sm:text-sm leading-relaxed text-zinc-800 bg-transparent border-0 focus:outline-none focus:ring-0 resize-none font-sans"></textarea>
                 </div>
 
               </div>
 
-              <!-- Editor Empty State (When no note selected) -->
+              <!-- Editor Empty State -->
               <div id="editor-empty-container" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 text-zinc-400 space-y-3">
                 <div class="w-12 h-12 rounded-2xl bg-zinc-100 flex items-center justify-center text-2xl shadow-inner">
                   📝
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold text-zinc-700">Belum ada catatan yang dipilih</h3>
-                  <p class="text-xs text-zinc-400 mt-1 max-w-xs">Pilih catatan dari daftar di sebelah kiri atau buat catatan baru untuk mencatat poin-poin penting.</p>
+                  <h3 class="text-sm font-bold text-zinc-700">Pilih catatan dari daftar di sebelah kiri</h3>
+                  <p class="text-xs text-zinc-400 mt-1 max-w-xs">Atau klik "+ Catatan Baru" untuk mulai menulis intisari baru.</p>
                 </div>
                 <button onclick="createNewNote()" class="bg-black hover:bg-zinc-800 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                  <span>+</span> Tulis Catatan Baru
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
                   <span>+</span> Tulis Catatan Baru
                 </button>
               </div>
@@ -1115,28 +1140,30 @@
       ]
     };
 
-    // Note Folders: Kategori/Folder catatan
-    let noteFolders = JSON.parse(localStorage.getItem('daily_note_folders_db')) || [
+    // Note Folders: Kategori/Folder catatan (Exact Match to Slide 2)
+    let storedFolders = localStorage.getItem('daily_note_folders_db');
+    let noteFolders = (storedFolders && JSON.parse(storedFolders).length > 0) ? JSON.parse(storedFolders) : [
       { id: 'f_podcast', name: 'Podcast Notes', icon: '🎙️' },
       { id: 'f_study', name: 'Belajar & Buku', icon: '📚' },
-      { id: 'f_ideas', name: 'Ide & Inspirasi', icon: '💡' },
-      { id: 'f_quick', name: 'Quick Notes', icon: '⚡' }
+      { id: 'f_ideas', name: 'Ide & Kreatif', icon: '💡' },
+      { id: 'f_quick', name: 'Quick Scratch', icon: '⚡' }
     ];
 
-    // Notes: Catatan personal
-    let notes = JSON.parse(localStorage.getItem('daily_notes_db')) || [
+    // Notes: Catatan personal (Exact Match to Slide 2)
+    let storedNotes = localStorage.getItem('daily_notes_db');
+    let notes = (storedNotes && JSON.parse(storedNotes).length > 0) ? JSON.parse(storedNotes) : [
       {
         id: 'n_1',
         folderId: 'f_podcast',
-        title: 'The Diary Of A CEO - Dopamin & Protokol Fokus',
+        title: 'Huberman Ep. 42',
         content: `Poin-poin penting dari episode ini:\n- Paparan sinar matahari pagi (10-15 menit) membantu ritme sirkadian dan kestabilan energi harian.\n- Hindari mengecek media sosial atau email di 60 menit pertama setelah bangun tidur.\n- Terapkan teknik deep work 90 menit tanpa notifikasi HP.\n- Jeda istirahat 5-10 menit sebelum lanjut ke sesi berikutnya untuk mereset fokus.`,
         updatedAt: new Date().toISOString()
       },
       {
         id: 'n_2',
         folderId: 'f_study',
-        title: 'Rangkuman Buku Atomic Habits',
-        content: `4 Kaidah Perubahan Perilaku (James Clear):\n1. Make it obvious (Jadikan jelas dan terlihat di lingkungan Anda)\n2. Make it attractive (Jadikan menarik dan memotivasi)\n3. Make it easy (Jadikan mudah dimulai dengan aturan 2 menit)\n4. Make it satisfying (Beri reward kecil yang memuaskan)\n\nFokus pada pembangunan identitas harian, bukan hanya target hasil akhir.`,
+        title: 'Rangkuman Buku',
+        content: `4 Kaidah Perubahan Perilaku (Atomic Habits - James Clear):\n1. Make it obvious (Jadikan jelas dan terlihat di lingkungan Anda)\n2. Make it attractive (Jadikan menarik dan memotivasi)\n3. Make it easy (Jadikan mudah dimulai dengan aturan 2 menit)\n4. Make it satisfying (Beri reward kecil yang memuaskan)\n\nFokus pada pembangunan identitas harian, bukan hanya target hasil akhir.`,
         updatedAt: new Date(Date.now() - 86400000).toISOString()
       }
     ];
@@ -1813,45 +1840,75 @@
     }
 
     function renderNoteFolders() {
-      const container = document.getElementById('notes-folder-chips');
+      const container = document.getElementById('vertical-folders-list');
+      const countLabel = document.getElementById('folders-count-label');
       if (!container) return;
       container.innerHTML = '';
+
+      if (countLabel) {
+        countLabel.innerText = `${noteFolders.length} Folder`;
+      }
 
       // Total count across all notes
       const totalAll = notes.length;
 
-      // Chip "Semua Catatan"
-      const allBtn = document.createElement('button');
-      allBtn.className = `px-3 py-1 rounded-xl text-xs font-medium transition shrink-0 flex items-center gap-1.5 ${
+      // 1. Folder "Semua Catatan" (Exact Slide 2: [ Semua Catatan ])
+      const allDiv = document.createElement('button');
+      allDiv.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition text-left ${
         activeFolderId === 'all'
           ? 'bg-zinc-900 text-white font-semibold shadow-sm'
-          : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+          : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900'
       }`;
-      allBtn.innerHTML = `<span>🗂️</span> <span>Semua</span> <span class="text-[10px] opacity-70">(${totalAll})</span>`;
-      allBtn.onclick = () => {
+      allDiv.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="text-sm">🗂️</span>
+          <span>Semua Catatan</span>
+        </div>
+        <span class="text-[10px] px-2 py-0.5 rounded-full ${
+          activeFolderId === 'all' ? 'bg-zinc-800 text-zinc-200' : 'bg-zinc-100 text-zinc-500'
+        } font-mono">${totalAll}</span>
+      `;
+      allDiv.onclick = () => {
         activeFolderId = 'all';
         renderNoteFolders();
         renderNoteList();
       };
-      container.appendChild(allBtn);
+      container.appendChild(allDiv);
 
-      // Custom/Default folders
+      // 2. Individual Folders (Slide 2: Podcast Notes, Belajar & Buku, Ide & Kreatif, Quick Scratch)
       noteFolders.forEach(f => {
         const count = notes.filter(n => n.folderId === f.id).length;
-        const btn = document.createElement('button');
-        btn.className = `px-3 py-1 rounded-xl text-xs font-medium transition shrink-0 flex items-center gap-1.5 ${
-          activeFolderId === f.id
+        const isSelected = activeFolderId === f.id;
+        const isCustom = !['f_podcast', 'f_study', 'f_ideas', 'f_quick'].includes(f.id);
+
+        const folderDiv = document.createElement('div');
+        folderDiv.className = `group flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition ${
+          isSelected
             ? 'bg-zinc-900 text-white font-semibold shadow-sm'
-            : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+            : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900'
         }`;
-        btn.innerHTML = `<span>${f.icon || '📁'}</span> <span>${f.name}</span> <span class="text-[10px] opacity-70">(${count})</span>`;
-        btn.onclick = () => {
-          activeFolderId = f.id;
-          renderNoteFolders();
-          renderNoteList();
-        };
-        container.appendChild(btn);
+
+        folderDiv.innerHTML = `
+          <button onclick="setActiveFolder('${f.id}')" class="flex items-center gap-2.5 flex-1 min-w-0 text-left">
+            <span class="text-sm shrink-0">${f.icon || '📁'}</span>
+            <span class="truncate">${f.name}</span>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="text-[10px] px-2 py-0.5 rounded-full ${
+              isSelected ? 'bg-zinc-800 text-zinc-200' : 'bg-zinc-100 text-zinc-500'
+            } font-mono">${count}</span>
+            ${isCustom ? `<button onclick="deleteNoteFolder('${f.id}')" title="Hapus folder" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-red-500 p-0.5 text-xs">✕</button>` : ''}
+          </div>
+        `;
+
+        container.appendChild(folderDiv);
       });
+    }
+
+    function setActiveFolder(folderId) {
+      activeFolderId = folderId;
+      renderNoteFolders();
+      renderNoteList();
     }
 
     function populateFolderSelect() {
@@ -1867,8 +1924,9 @@
     }
 
     function renderNoteList() {
-      const container = document.getElementById('notes-cards-container');
+      const container = document.getElementById('vertical-notes-list');
       const badgeTotal = document.getElementById('notes-total-badge');
+      const countLabel = document.getElementById('current-folder-notes-count');
       const search = (document.getElementById('notes-search')?.value || '').toLowerCase().trim();
       if (!container) return;
       container.innerHTML = '';
@@ -1887,12 +1945,15 @@
       if (badgeTotal) {
         badgeTotal.innerText = `${notes.length} Catatan`;
       }
+      if (countLabel) {
+        countLabel.innerText = `${filtered.length} Catatan`;
+      }
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-10 text-zinc-400 text-xs px-2 space-y-1">
-            <p class="font-medium text-zinc-600">Tidak ada catatan</p>
-            <p class="text-[11px] text-zinc-400">${search ? 'Tidak ada hasil untuk pencarian ini' : 'Klik "+ Catatan Baru" di atas'}</p>
+          <div class="text-center py-8 text-zinc-400 text-xs px-2 space-y-1">
+            <p class="font-medium text-zinc-600">Belum ada catatan</p>
+            <p class="text-[11px] text-zinc-400">${search ? 'Tidak ada hasil pencarian' : 'Klik "+ Catatan Baru" di bawah'}</p>
           </div>
         `;
         if (!filtered.some(n => n.id === selectedNoteId)) {
@@ -1908,42 +1969,38 @@
 
       filtered.forEach(item => {
         const isSelected = item.id === selectedNoteId;
-        const folder = noteFolders.find(f => f.id === item.folderId) || { name: 'Umum', icon: '📝' };
         
         // Date display
         const d = new Date(item.updatedAt || Date.now());
         const dateStr = `${d.getDate()} ${monthsEN[d.getMonth()]}`;
 
-        // Snippet (first 75 chars)
+        // Snippet (first 65 chars)
         const snippet = (item.content || '').replace(/\n+/g, ' ').trim() || 'Belum ada isi catatan...';
 
-        const card = document.createElement('div');
-        card.className = `p-3 rounded-2xl cursor-pointer transition border text-left ${
+        const row = document.createElement('div');
+        row.className = `group px-3 py-2.5 rounded-xl cursor-pointer transition border text-left flex items-start gap-2.5 ${
           isSelected
-            ? 'bg-zinc-100/90 border-zinc-300 shadow-xs ring-1 ring-zinc-300/60'
+            ? 'bg-zinc-100 border-zinc-300 shadow-xs ring-1 ring-zinc-300/60 font-semibold'
             : 'bg-white border-zinc-200/70 hover:bg-zinc-50 hover:border-zinc-300'
         }`;
-        card.onclick = () => selectNote(item.id);
+        row.onclick = () => selectNote(item.id);
 
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-1.5 mb-1">
-            <h4 class="text-xs font-bold ${isSelected ? 'text-zinc-950 font-semibold' : 'text-zinc-800'} truncate flex-1">
-              ${item.title ? item.title : '<span class="italic text-zinc-400">Catatan Tanpa Judul</span>'}
-            </h4>
-            <span class="text-[10px] font-mono text-zinc-400 shrink-0">${dateStr}</span>
-          </div>
-          <p class="text-[11px] text-zinc-500 line-clamp-2 leading-relaxed break-words mb-2">
-            ${snippet}
-          </p>
-          <div class="flex items-center justify-between text-[10px] text-zinc-400 pt-1 border-t border-zinc-100">
-            <span class="bg-white/80 px-2 py-0.5 rounded-md border border-zinc-200/60 font-medium text-zinc-600">
-              ${folder.icon || '📁'} ${folder.name}
-            </span>
-            <span class="font-mono">${(item.content || '').trim().split(/\s+/).filter(Boolean).length} kata</span>
+        row.innerHTML = `
+          <span class="text-xs font-bold select-none mt-0.5 shrink-0 ${isSelected ? 'text-zinc-950 font-bold' : 'text-zinc-400'}">•</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <h4 class="text-xs font-bold ${isSelected ? 'text-zinc-950 font-semibold' : 'text-zinc-800'} truncate">
+                ${item.title ? item.title : '<span class="italic text-zinc-400 font-normal">Catatan Tanpa Judul</span>'}
+              </h4>
+              <span class="text-[10px] font-mono text-zinc-400 shrink-0">${dateStr}</span>
+            </div>
+            <p class="text-[11px] text-zinc-500 line-clamp-1 leading-relaxed break-words mt-0.5">
+              ${snippet}
+            </p>
           </div>
         `;
 
-        container.appendChild(card);
+        container.appendChild(row);
       });
 
       loadActiveNoteIntoEditor();
@@ -2033,7 +2090,7 @@
       note.updatedAt = new Date().toISOString();
       saveData();
       
-      const cards = document.getElementById('notes-cards-container');
+      const cards = document.getElementById('vertical-notes-list');
       if (cards) {
         renderNoteList();
       }
@@ -2184,6 +2241,25 @@
       closeNewFolderModal();
       renderNotesTab();
       showToast(`Folder "${name}" dibuat! 📁`, '📁');
+    }
+
+    function deleteNoteFolder(folderId) {
+      const folder = noteFolders.find(f => f.id === folderId);
+      if (!folder) return;
+      if (confirm(`Hapus folder "${folder.name}"? Catatan di dalamnya akan dipindahkan ke folder Quick Scratch.`)) {
+        notes.forEach(n => {
+          if (n.folderId === folderId) {
+            n.folderId = 'f_quick';
+          }
+        });
+        noteFolders = noteFolders.filter(f => f.id !== folderId);
+        if (activeFolderId === folderId) {
+          activeFolderId = 'all';
+        }
+        saveData();
+        renderNotesTab();
+        showToast(`Folder "${folder.name}" dihapus`, '✓');
+      }
     }
 
     // ========================================================
