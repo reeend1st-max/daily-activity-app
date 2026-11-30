@@ -343,17 +343,70 @@
             <p class="text-xs text-zinc-400">Atur kategori dan preferensi aplikasi Anda.</p>
           </div>
 
-          <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 space-y-4 max-w-lg">
-            <h3 class="text-sm font-bold text-zinc-900">Kategori Aktivitas</h3>
-            <div class="flex gap-2">
-              <input type="text" id="setting-new-emoji" placeholder="🎯" maxlength="4" class="w-12 p-2 border border-zinc-200 rounded-xl text-center text-sm">
-              <input type="text" id="setting-new-name" placeholder="Nama Kategori (misal: Health)" class="flex-1 p-2 border border-zinc-200 rounded-xl text-sm">
-              <button onclick="addCategoryFromSettings()" class="bg-black text-white px-4 py-2 rounded-xl text-xs font-medium hover:bg-zinc-800 transition">
-                Tambah
-              </button>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
+            <!-- Box 1: Kelola Kategori -->
+            <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 space-y-4">
+              <div>
+                <h3 class="text-sm font-bold text-zinc-900">Tambah Kategori Manual</h3>
+                <p class="text-[11px] text-zinc-500">Kategori akan otomatis tersimpan permanen di memori aplikasi.</p>
+              </div>
+              <div class="space-y-2.5">
+                <input type="text" id="setting-new-name" placeholder="Nama Kategori (misal: Ibadah, Belanja)" class="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-zinc-900">
+                <div>
+                  <label class="block text-[11px] text-zinc-500 font-medium mb-1.5">Pilih Warna Badge:</label>
+                  <div id="settings-cat-colors" class="flex flex-wrap gap-1.5">
+                    <!-- Render via JS -->
+                  </div>
+                </div>
+                <button onclick="addCategoryFromSettings()" class="w-full bg-black text-white py-2 rounded-xl text-xs font-medium hover:bg-zinc-800 transition shadow-sm">
+                  + Simpan Kategori Permanen
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-zinc-100 space-y-2">
+                <h4 class="text-xs font-bold text-zinc-700 uppercase tracking-wider">Daftar Kategori Tersimpan</h4>
+                <div id="settings-cat-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                  <!-- Render via JS -->
+                </div>
+              </div>
             </div>
-            <div id="settings-cat-list" class="space-y-1.5 pt-2">
-              <!-- Render via JS -->
+
+            <!-- Box 2: Backup & Restore Data Permanen -->
+            <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div>
+                  <h3 class="text-sm font-bold text-zinc-900">Cadangan & Keamanan Data (Backup)</h3>
+                  <p class="text-[11px] text-zinc-500">Data Anda tersimpan permanen di browser ini. Anda juga bisa mengunduh file cadangan agar bisa dipindahkan ke perangkat lain.</p>
+                </div>
+
+                <div class="p-3.5 bg-zinc-50 border border-zinc-200/80 rounded-2xl space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base">📥</span>
+                    <div>
+                      <p class="text-xs font-semibold text-zinc-800">Unduh Cadangan (Backup JSON)</p>
+                      <p class="text-[10px] text-zinc-500">Simpan semua aktivitas, kategori, dan rutinitas ke file komputer.</p>
+                    </div>
+                  </div>
+                  <button onclick="exportBackupData()" class="w-full py-1.5 bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-800 rounded-xl text-xs font-medium transition shadow-sm">
+                    Unduh File Cadangan (.json)
+                  </button>
+                </div>
+
+                <div class="p-3.5 bg-zinc-50 border border-zinc-200/80 rounded-2xl space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base">📤</span>
+                    <div>
+                      <p class="text-xs font-semibold text-zinc-800">Pulihkan Cadangan (Restore JSON)</p>
+                      <p class="text-[10px] text-zinc-500">Muat kembali data dari file cadangan yang pernah Anda unduh.</p>
+                    </div>
+                  </div>
+                  <input type="file" id="restore-file-input" onchange="importBackupData(event)" accept=".json" class="block w-full text-xs text-zinc-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-zinc-900 file:text-white hover:file:bg-zinc-800 cursor-pointer">
+                </div>
+              </div>
+
+              <div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl text-[11px] border border-emerald-200 font-medium">
+                ✓ <b>Auto-Save Aktif:</b> Setiap kali Anda menambah kategori atau tugas, sistem langsung menyimpannya secara otomatis ke penyimpanan browser.
+              </div>
             </div>
           </div>
         </div>
@@ -429,10 +482,33 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-medium text-zinc-600 mb-1">Kategori</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-medium text-zinc-600">Kategori</label>
+            <button type="button" onclick="toggleInlineAddCategory()" class="text-[11px] font-semibold text-zinc-800 hover:text-black flex items-center gap-1 hover:underline">
+              <span>+</span> Buat Kategori Baru
+            </button>
+          </div>
           <select id="modal-kategori" class="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:bg-white">
             <!-- Render via JS -->
           </select>
+
+          <!-- Inline Box: Tambah Kategori Manual -->
+          <div id="inline-category-box" class="hidden mt-2 p-3 bg-zinc-50 border border-zinc-200/90 rounded-2xl space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-800 tracking-tight">Tambah Kategori Manual</span>
+              <button type="button" onclick="toggleInlineAddCategory()" class="text-zinc-400 hover:text-zinc-700 text-xs font-bold">✕</button>
+            </div>
+            <input type="text" id="inline-cat-name" placeholder="Nama kategori baru (misal: Ibadah / Project)" class="w-full p-2 text-xs bg-white border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-900">
+            <div>
+              <label class="block text-[10px] text-zinc-500 font-medium mb-1">Pilih Warna Badge:</label>
+              <div id="inline-cat-colors" class="flex flex-wrap gap-1.5">
+                <!-- Color options rendered via JS -->
+              </div>
+            </div>
+            <button type="button" onclick="saveInlineCategory()" class="w-full py-2 bg-black hover:bg-zinc-800 text-white rounded-xl text-xs font-medium transition shadow-sm">
+              ✓ Simpan & Pilih Kategori Ini
+            </button>
+          </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-zinc-600 mb-1">Tanggal</label>
@@ -941,10 +1017,80 @@
     }
 
     // ========================================================
-    // MODAL: ADD ACTIVITY MANUAL
+    // MODAL: ADD ACTIVITY MANUAL & INLINE CATEGORY
     // ========================================================
+    const categoryColorPresets = [
+      { name: 'Sky Blue', class: 'bg-sky-100 text-sky-700' },
+      { name: 'Emerald', class: 'bg-emerald-100 text-emerald-700' },
+      { name: 'Purple', class: 'bg-purple-100 text-purple-700' },
+      { name: 'Rose', class: 'bg-rose-100 text-rose-700' },
+      { name: 'Amber', class: 'bg-amber-100 text-amber-700' },
+      { name: 'Zinc Gray', class: 'bg-zinc-100 text-zinc-700' },
+      { name: 'Indigo', class: 'bg-indigo-100 text-indigo-700' },
+      { name: 'Teal Mint', class: 'bg-teal-100 text-teal-700' }
+    ];
+
+    let selectedInlineColorIndex = 0;
+    let selectedSettingColorIndex = 0;
+
+    function toggleInlineAddCategory() {
+      const box = document.getElementById('inline-category-box');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        renderInlineColorOptions();
+        document.getElementById('inline-cat-name').value = '';
+        document.getElementById('inline-cat-name').focus();
+      }
+    }
+
+    function renderInlineColorOptions() {
+      const container = document.getElementById('inline-cat-colors');
+      if (!container) return;
+      container.innerHTML = '';
+      categoryColorPresets.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-1 rounded-full text-[10px] font-medium transition ${p.class} ${selectedInlineColorIndex === idx ? 'ring-2 ring-black font-bold scale-105' : 'opacity-70 hover:opacity-100'}`;
+        btn.innerText = p.name;
+        btn.onclick = () => {
+          selectedInlineColorIndex = idx;
+          renderInlineColorOptions();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function saveInlineCategory() {
+      const name = document.getElementById('inline-cat-name').value.trim();
+      if (!name) {
+        alert('Nama kategori tidak boleh kosong!');
+        return;
+      }
+      
+      const existing = categories.find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        populateCategorySelect('modal-kategori');
+        document.getElementById('modal-kategori').value = existing.name;
+        toggleInlineAddCategory();
+        showToast(`Kategori "${existing.name}" sudah ada & langsung dipilih!`, '✓');
+        return;
+      }
+
+      const colorClass = categoryColorPresets[selectedInlineColorIndex].class;
+      categories.push({ name: name, color: colorClass });
+      saveData(); // Tersimpan permanen ke localStorage
+
+      populateCategorySelect('modal-kategori');
+      document.getElementById('modal-kategori').value = name;
+      toggleInlineAddCategory();
+      showToast(`Kategori "${name}" disimpan permanen!`, '✓');
+    }
+
     function openAddModal() {
       populateCategorySelect('modal-kategori');
+      const box = document.getElementById('inline-category-box');
+      if (box) box.classList.add('hidden');
       document.getElementById('modal-aktivitas').value = '';
       document.getElementById('modal-jam-mulai').value = '';
       document.getElementById('modal-jam-selesai').value = '';
@@ -1254,40 +1400,110 @@
     }
 
     // ========================================================
-    // TAB 5: SETTINGS
+    // TAB 5: SETTINGS & BACKUP/RESTORE
     // ========================================================
     function renderSettingsTab() {
       const list = document.getElementById('settings-cat-list');
+      if (!list) return;
       list.innerHTML = '';
       categories.forEach((c, idx) => {
         const row = document.createElement('div');
-        row.className = "flex items-center justify-between p-2 bg-zinc-50 rounded-xl text-xs";
+        row.className = "flex items-center justify-between p-2.5 bg-zinc-50 rounded-xl text-xs";
         row.innerHTML = `
-          <span class="px-2.5 py-1 rounded-full ${c.color} font-medium">${c.name}</span>
-          ${categories.length > 1 ? `<button onclick="deleteCategory(${idx})" class="text-zinc-400 hover:text-red-500 font-bold">✕</button>` : ''}
+          <span class="px-3 py-1 rounded-full ${c.color} font-medium">${c.name}</span>
+          ${categories.length > 1 ? `<button onclick="deleteCategory(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1" title="Hapus">✕</button>` : '<span class="text-[10px] text-zinc-400">Minimal 1</span>'}
         `;
         list.appendChild(row);
+      });
+      renderSettingsColorOptions();
+    }
+
+    function renderSettingsColorOptions() {
+      const container = document.getElementById('settings-cat-colors');
+      if (!container) return;
+      container.innerHTML = '';
+      categoryColorPresets.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-1 rounded-full text-[10px] font-medium transition ${p.class} ${selectedSettingColorIndex === idx ? 'ring-2 ring-black font-bold scale-105' : 'opacity-70 hover:opacity-100'}`;
+        btn.innerText = p.name;
+        btn.onclick = () => {
+          selectedSettingColorIndex = idx;
+          renderSettingsColorOptions();
+        };
+        container.appendChild(btn);
       });
     }
 
     function addCategoryFromSettings() {
       const name = document.getElementById('setting-new-name').value.trim();
-      if (!name) return;
-      const colors = ['bg-sky-100 text-sky-700', 'bg-zinc-100 text-zinc-600', 'bg-purple-100 text-purple-700', 'bg-emerald-100 text-emerald-700', 'bg-rose-100 text-rose-700', 'bg-amber-100 text-amber-700'];
-      const pickColor = colors[categories.length % colors.length];
-      categories.push({ name, color: pickColor });
-      saveData();
+      if (!name) {
+        alert('Nama kategori tidak boleh kosong!');
+        return;
+      }
+      const existing = categories.find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        alert('Kategori dengan nama tersebut sudah ada!');
+        return;
+      }
+      const colorClass = categoryColorPresets[selectedSettingColorIndex].class;
+      categories.push({ name: name, color: colorClass });
+      saveData(); // Tersimpan permanen ke localStorage
       document.getElementById('setting-new-name').value = '';
       renderSettingsTab();
-      showToast('Kategori ditambahkan');
+      showToast(`Kategori "${name}" disimpan permanen!`, '✓');
     }
 
     function deleteCategory(idx) {
       if (confirm(`Hapus kategori "${categories[idx].name}"?`)) {
+        const deletedName = categories[idx].name;
         categories.splice(idx, 1);
         saveData();
         renderSettingsTab();
+        showToast(`Kategori "${deletedName}" dihapus.`, '✓');
       }
+    }
+
+    function exportBackupData() {
+      const backupObj = {
+        app: "HabitFlow",
+        version: "2.4",
+        exportDate: new Date().toISOString(),
+        activities: activities,
+        categories: categories,
+        routines: routines
+      };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", `habitflow_backup_${new Date().toISOString().split('T')[0]}.json`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('Cadangan data berhasil diunduh!', '📥');
+    }
+
+    function importBackupData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.activities && Array.isArray(data.activities)) activities = data.activities;
+          if (data.categories && Array.isArray(data.categories)) categories = data.categories;
+          if (data.routines && Array.isArray(data.routines)) routines = data.routines;
+          saveData();
+          renderTodayList();
+          renderCalendarTab();
+          renderDashboardTab();
+          renderSettingsTab();
+          showToast('Data & kategori berhasil dipulihkan!', '✓');
+        } catch(err) {
+          alert('Gagal membaca file cadangan: format file JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
     }
 
     // INITIALIZATION
