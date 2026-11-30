@@ -59,6 +59,14 @@
       background: #CBD5E1;
     }
 
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     .check-btn-circle {
       transition: all 0.18s ease;
     }
@@ -67,10 +75,10 @@
     }
   </style>
 </head>
-<body class="p-2 sm:p-5 md:p-8 flex items-center justify-center min-h-screen">
+<body class="p-0 sm:p-3 md:p-6 lg:p-8 flex items-center justify-center min-h-screen">
 
   <!-- MAIN MAC-STYLE APP WINDOW -->
-  <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl border border-zinc-200/90 overflow-hidden flex flex-col min-h-[760px]">
+  <div class="w-full max-w-6xl bg-white rounded-none sm:rounded-3xl shadow-none sm:shadow-2xl border-0 sm:border border-zinc-200/90 overflow-hidden flex flex-col h-screen sm:h-auto sm:min-h-[820px] sm:max-h-[95vh]">
     
     <!-- Mac Window Top Bar -->
     <div class="bg-zinc-100/80 px-4 py-2.5 border-b border-zinc-200/70 flex items-center justify-between select-none">
@@ -92,8 +100,8 @@
     <div class="flex-1 flex flex-col md:flex-row">
       
       <!-- LEFT SIDEBAR -->
-      <aside class="w-full md:w-56 bg-[#FAF9F6] border-r border-zinc-200/70 p-4 sm:p-5 flex flex-col justify-between shrink-0">
-        <div class="space-y-6">
+      <aside class="w-full md:w-56 bg-[#FAF9F6] border-b md:border-b-0 md:border-r border-zinc-200/70 p-3 sm:p-5 flex flex-col justify-between shrink-0">
+        <div class="space-y-3 md:space-y-6">
           
           <!-- App Brand -->
           <div class="flex items-center justify-between">
@@ -103,37 +111,44 @@
               </div>
               <span class="font-bold text-lg text-zinc-900 tracking-tight">HabitFlow</span>
             </div>
+            <!-- Mobile Quick Actions -->
+            <div class="flex md:hidden items-center gap-2">
+              <button onclick="openSelectRoutineModal()" class="text-xs bg-white border border-zinc-200/80 px-2.5 py-1 rounded-lg text-zinc-700 font-medium shadow-sm">🔁 Rutinitas</button>
+            </div>
           </div>
 
-          <!-- Navigation Menu -->
-          <nav class="space-y-1">
-            <button id="nav-today" onclick="switchTab('today')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-zinc-200/60 text-zinc-900 shadow-sm">
-              <span class="text-base">📅</span> Today
+          <!-- Navigation Menu: Horizontal scroll on mobile, vertical stack on desktop -->
+          <nav class="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar py-1">
+            <button id="nav-today" onclick="switchTab('today')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-zinc-200/60 text-zinc-900 shadow-sm">
+              <span class="text-sm sm:text-base">📅</span> <span>Today</span>
             </button>
-            <button id="nav-calendar" onclick="switchTab('calendar')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
-              <span class="text-base">🗓️</span> Calendar
+            <button id="nav-weekly" onclick="switchTab('weekly')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
+              <span class="text-sm sm:text-base">📆</span> <span>Weekly</span>
             </button>
-            <button id="nav-habits" onclick="switchTab('habits')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
-              <span class="text-base">☑️</span> Habits
+            <button id="nav-calendar" onclick="switchTab('calendar')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
+              <span class="text-sm sm:text-base">🗓️</span> <span>Calendar</span>
             </button>
-            <button id="nav-progress" onclick="switchTab('progress')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
-              <span class="text-base">📊</span> Progress
+            <button id="nav-habits" onclick="switchTab('habits')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
+              <span class="text-sm sm:text-base">☑️</span> <span>Habits</span>
             </button>
-            <button id="nav-settings" onclick="switchTab('settings')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
-              <span class="text-base">⚙️</span> Settings
+            <button id="nav-progress" onclick="switchTab('progress')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
+              <span class="text-sm sm:text-base">📊</span> <span>Progress</span>
+            </button>
+            <button id="nav-settings" onclick="switchTab('settings')" class="shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40">
+              <span class="text-sm sm:text-base">⚙️</span> <span>Settings</span>
             </button>
           </nav>
         </div>
 
         <!-- Sidebar Footer -->
-        <div class="pt-4 border-t border-zinc-200/60 flex items-center justify-between text-xs text-zinc-400">
-          <span>v2.4 Minimal</span>
+        <div class="hidden md:flex pt-4 border-t border-zinc-200/60 items-center justify-between text-xs text-zinc-400">
+          <span>v2.5 Minimal</span>
           <button onclick="openSelectRoutineModal()" class="text-zinc-600 hover:text-zinc-900 font-medium">🔁 Rutinitas</button>
         </div>
       </aside>
 
       <!-- RIGHT MAIN CONTENT -->
-      <main class="flex-1 bg-[#FCFCFB] p-5 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[85vh]">
+      <main class="flex-1 bg-[#FCFCFB] p-4 sm:p-6 md:p-8 flex flex-col justify-between overflow-y-auto min-h-0">
         
         <!-- SECTION 1: TODAY / MY DAY (DEFAULT) -->
         <div id="view-today" class="space-y-6">
@@ -227,6 +242,75 @@
             </button>
           </div>
 
+        </div>
+
+        <!-- SECTION: WEEKLY PLANNER (PETA MINGGUAN) -->
+        <div id="view-weekly" class="space-y-4 sm:space-y-6 hidden">
+          <!-- Weekly Top Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-100">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xs sm:text-sm font-bold text-zinc-500 uppercase tracking-wider">Weekly Planner</h2>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">7 Hari</span>
+              </div>
+              <h1 id="weekly-range-title" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 mt-0.5">
+                Minggu Ini
+              </h1>
+            </div>
+
+            <!-- Week Switcher & Action Buttons -->
+            <div class="flex items-center flex-wrap gap-2">
+              <div class="flex items-center gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-200/60 shadow-sm">
+                <button onclick="changeWeek(-1)" title="Minggu Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">◀</button>
+                <button onclick="resetToCurrentWeek()" title="Kembali ke Minggu Ini" class="px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-white text-zinc-700 transition">Minggu Ini</button>
+                <button onclick="changeWeek(1)" title="Minggu Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">▶</button>
+              </div>
+
+              <!-- Template Action Buttons -->
+              <button onclick="applyWeeklyTemplateToWeek()" class="bg-black hover:bg-zinc-800 text-white px-3.5 py-1.5 rounded-xl text-xs font-medium shadow-sm transition flex items-center gap-1.5" title="Terapkan kerangka jadwal mingguan ke 7 hari ini">
+                <span>⚡</span> Terapkan Template
+              </button>
+              
+              <button onclick="openWeeklyTemplateModal()" class="bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 px-3 py-1.5 rounded-xl text-xs font-medium shadow-sm transition flex items-center gap-1.5" title="Atur isi template mingguan atau simpan minggu ini">
+                <span>⚙️</span> Atur Template
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekly Overview Stats / Quick Bar -->
+          <div class="bg-zinc-50 p-3 sm:p-4 rounded-2xl border border-zinc-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-sm shadow-sm shrink-0">
+                📊
+              </div>
+              <div>
+                <p class="font-semibold text-zinc-800" id="weekly-stat-text">Memuat jadwal mingguan...</p>
+                <p class="text-[11px] text-zinc-500">Klik "⚡ Terapkan Template" untuk mengisi seluruh hari secara otomatis.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="saveCurrentWeekAsTemplate()" class="px-3 py-1.5 bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 rounded-xl text-xs font-medium transition shadow-sm flex items-center gap-1" title="Simpan jadwal minggu ini sebagai template baku">
+                <span>💾</span> Jadikan Minggu Ini Template
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Day Quick Filter Tabs (Only visible on mobile/tablet) -->
+          <div class="flex lg:hidden overflow-x-auto gap-1.5 pb-1 no-scrollbar text-xs">
+            <button onclick="filterWeeklyMobile('all')" id="w-pill-all" class="weekly-mobile-pill px-3 py-1 rounded-full font-semibold bg-zinc-900 text-white shrink-0">Semua 7 Hari</button>
+            <button onclick="filterWeeklyMobile('1')" id="w-pill-1" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Senin</button>
+            <button onclick="filterWeeklyMobile('2')" id="w-pill-2" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Selasa</button>
+            <button onclick="filterWeeklyMobile('3')" id="w-pill-3" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Rabu</button>
+            <button onclick="filterWeeklyMobile('4')" id="w-pill-4" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Kamis</button>
+            <button onclick="filterWeeklyMobile('5')" id="w-pill-5" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Jumat</button>
+            <button onclick="filterWeeklyMobile('6')" id="w-pill-6" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Sabtu</button>
+            <button onclick="filterWeeklyMobile('0')" id="w-pill-0" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Minggu</button>
+          </div>
+
+          <!-- 7-Day Columns Container -->
+          <div id="weekly-columns-container" class="flex overflow-x-auto snap-x lg:grid lg:grid-cols-7 gap-3 pb-4 pt-1 no-scrollbar items-start">
+            <!-- Rendered dynamically via renderWeeklyTab() -->
+          </div>
         </div>
 
         <!-- SECTION 2: CALENDAR -->
@@ -610,6 +694,71 @@
     </div>
   </div>
 
+  <!-- MODAL: KELOLA TEMPLATE MINGGUAN -->
+  <div id="modal-weekly-template" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-zinc-200 space-y-4 max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-100 pb-3 shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-zinc-900 tracking-tight flex items-center gap-2">
+            <span>⚙️</span> Template Jadwal Mingguan
+          </h3>
+          <p class="text-xs text-zinc-500">Susun kerangka baku Senin s/d Minggu Anda di sini.</p>
+        </div>
+        <button onclick="closeWeeklyTemplateModal()" class="text-zinc-400 hover:text-zinc-700 text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Quick Action: Simpan Minggu Ini -->
+      <div class="p-3 bg-zinc-50 border border-zinc-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs shrink-0">
+        <div>
+          <p class="font-semibold text-zinc-800">Punya jadwal minggu ini yang sudah pas?</p>
+          <p class="text-[11px] text-zinc-500">Salin otomatis seluruh jadwal minggu aktif sebagai template baru.</p>
+        </div>
+        <button onclick="saveCurrentWeekAsTemplate()" class="px-3 py-1.5 bg-zinc-900 text-white rounded-xl font-medium hover:bg-black transition text-xs shrink-0">
+          💾 Salin Minggu Ini
+        </button>
+      </div>
+
+      <!-- Day Selector for Template -->
+      <div class="flex gap-1 overflow-x-auto no-scrollbar border-b border-zinc-100 pb-2 shrink-0">
+        <button onclick="selectTemplateDay(1)" id="tpl-day-btn-1" class="tpl-day-btn px-3 py-1 rounded-xl text-xs font-semibold bg-zinc-900 text-white transition shrink-0">Senin</button>
+        <button onclick="selectTemplateDay(2)" id="tpl-day-btn-2" class="tpl-day-btn px-3 py-1 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition shrink-0">Selasa</button>
+        <button onclick="selectTemplateDay(3)" id="tpl-day-btn-3" class="tpl-day-btn px-3 py-1 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition shrink-0">Rabu</button>
+        <button onclick="selectTemplateDay(4)" id="tpl-day-btn-4" class="tpl-day-btn px-3 py-1 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition shrink-0">Kamis</button>
+        <button onclick="selectTemplateDay(5)" id="tpl-day-btn-5" class="tpl-day-btn px-3 py-1 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition shrink-0">Jumat</button>
+        <button onclick="selectTemplateDay(6)" id="tpl-day-btn-6" class="tpl-day-btn px-3 py-1 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition shrink-0">Sabtu</button>
+        <button onclick="selectTemplateDay(0)" id="tpl-day-btn-0" class="tpl-day-btn px-3 py-1 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition shrink-0">Minggu</button>
+      </div>
+
+      <!-- Items List for Selected Day in Template -->
+      <div class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[140px] divide-y divide-zinc-50" id="template-day-items-list">
+        <!-- Render via JS -->
+      </div>
+
+      <!-- Add New Item to Template Form -->
+      <div class="pt-3 border-t border-zinc-100 space-y-2 shrink-0">
+        <span class="text-[11px] font-bold text-zinc-700 uppercase tracking-wider block" id="tpl-add-header-label">+ Tambah Tugas ke Template Hari Ini</span>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input type="text" id="tpl-new-activity" placeholder="Nama aktivitas (misal: Gym / Podcast)" class="sm:col-span-6 p-2 text-xs bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:bg-white focus:border-zinc-900">
+          <input type="time" id="tpl-new-time" class="sm:col-span-3 p-2 text-xs font-mono bg-zinc-50 border border-zinc-200 rounded-xl" title="Jam Mulai (Opsional)">
+          <select id="tpl-new-cat" class="sm:col-span-3 p-2 text-xs bg-zinc-50 border border-zinc-200 rounded-xl">
+            <!-- Categories -->
+          </select>
+        </div>
+        <button onclick="addTemplateItemForDay()" class="w-full py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 rounded-xl text-xs font-semibold transition">
+          + Tambahkan ke Hari Terpilih
+        </button>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex justify-between items-center pt-3 border-t border-zinc-100 shrink-0">
+        <button onclick="closeWeeklyTemplateModal()" class="px-4 py-2 text-zinc-600 hover:bg-zinc-100 rounded-xl text-xs font-medium">Tutup</button>
+        <button onclick="applyWeeklyTemplateToWeek(); closeWeeklyTemplateModal();" class="bg-black hover:bg-zinc-800 text-white px-5 py-2 rounded-full text-xs font-medium shadow-sm flex items-center gap-1.5">
+          <span>⚡</span> Terapkan ke Minggu Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- FLOATING MINIMAL TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-zinc-900 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-2">
     <span id="toast-icon">✓</span>
@@ -770,13 +919,48 @@
       { id: 'r7', aktivitas: 'Admin Tasks & Wrap Up', kategori: 'Work' }
     ];
 
+    // Weekly Template: Kerangka default Senin - Minggu (0: Minggu, 1: Senin, 2: Selasa, ..., 6: Sabtu)
+    let weeklyTemplate = JSON.parse(localStorage.getItem('daily_weekly_template_db')) || {
+      1: [
+        { aktivitas: 'Stand-up & Weekly Planning', jamMulai: '09:00', jamSelesai: '10:00', kategori: 'Work', catatan: '' },
+        { aktivitas: 'Deep Work: Project Alpha', jamMulai: '10:30', jamSelesai: '12:00', kategori: 'Focus', catatan: '' },
+        { aktivitas: 'Gym Session (Upper Body)', jamMulai: '16:00', jamSelesai: '17:00', kategori: 'Health', catatan: '' }
+      ],
+      2: [
+        { aktivitas: 'Mendengarkan Podcast', jamMulai: '10:00', jamSelesai: '11:00', kategori: 'Focus', catatan: '' },
+        { aktivitas: 'Review Desain & Eksekusi', jamMulai: '13:30', jamSelesai: '15:30', kategori: 'Work', catatan: '' }
+      ],
+      3: [
+        { aktivitas: 'Focus Work & Belajar', jamMulai: '09:00', jamSelesai: '11:30', kategori: 'Learning', catatan: '' },
+        { aktivitas: 'Gym Session (Lower Body)', jamMulai: '16:00', jamSelesai: '17:00', kategori: 'Health', catatan: '' }
+      ],
+      4: [
+        { aktivitas: 'Mendengarkan Podcast', jamMulai: '10:00', jamSelesai: '11:00', kategori: 'Focus', catatan: '' },
+        { aktivitas: 'Sprint Tasks & Follow Up', jamMulai: '13:00', jamSelesai: '15:00', kategori: 'Work', catatan: '' }
+      ],
+      5: [
+        { aktivitas: 'Evaluasi & Wrap Up Mingguan', jamMulai: '10:00', jamSelesai: '11:30', kategori: 'Work', catatan: '' },
+        { aktivitas: 'Olahraga Sore / Jogging', jamMulai: '16:30', jamSelesai: '17:30', kategori: 'Health', catatan: '' }
+      ],
+      6: [
+        { aktivitas: 'Me-Time & Baca Buku', jamMulai: '09:30', jamSelesai: '11:00', kategori: 'Learning', catatan: '' },
+        { aktivitas: 'Podcast / Hobi Santai', jamMulai: '14:00', jamSelesai: '15:30', kategori: 'Focus', catatan: '' }
+      ],
+      0: [
+        { aktivitas: 'Review Mingguan & Persiapan', jamMulai: '19:30', jamSelesai: '20:30', kategori: 'Focus', catatan: '' },
+        { aktivitas: 'Istirahat & Me-Time', jamMulai: '', jamSelesai: '', kategori: 'Health', catatan: '' }
+      ]
+    };
+
     let selectedCalDate = null;
     let categoryChartInstance = null;
+    let selectedTemplateDay = 1; // Default: Senin (1)
 
     function saveData() {
       localStorage.setItem('daily_activities_db', JSON.stringify(activities));
       localStorage.setItem('daily_categories_db', JSON.stringify(categories));
       localStorage.setItem('daily_routines_db', JSON.stringify(routines));
+      localStorage.setItem('daily_weekly_template_db', JSON.stringify(weeklyTemplate));
     }
 
     function showToast(msg, icon = '✓') {
@@ -791,21 +975,22 @@
     }
 
     function switchTab(tabId) {
-      ['today', 'calendar', 'habits', 'progress', 'settings'].forEach(t => {
+      ['today', 'weekly', 'calendar', 'habits', 'progress', 'settings'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
         const nav = document.getElementById(`nav-${t}`);
         if (view && nav) {
           if (t === tabId) {
             view.classList.remove('hidden');
-            nav.className = "w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-zinc-200/60 text-zinc-900 shadow-sm";
+            nav.className = "shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-zinc-200/80 text-zinc-900 shadow-sm";
           } else {
             view.classList.add('hidden');
-            nav.className = "w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40";
+            nav.className = "shrink-0 flex items-center gap-2 px-3 py-1.5 md:py-2 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/40";
           }
         }
       });
 
       if (tabId === 'today') renderTodayList();
+      if (tabId === 'weekly') renderWeeklyTab();
       if (tabId === 'calendar') renderCalendarTab();
       if (tabId === 'habits') renderHabitsTab();
       if (tabId === 'progress') renderDashboardTab();
@@ -927,11 +1112,14 @@
             </div>
           </div>
 
-          <!-- Right: Category Pill & Delete Button -->
-          <div class="flex items-center gap-2 shrink-0 pt-0.5">
-            <span class="px-3 py-1 rounded-full text-xs font-medium ${catObj.color} transition">
+          <!-- Right: Category Pill, Reschedule & Delete Button -->
+          <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+            <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium ${catObj.color} transition">
               ${catObj.name}
             </span>
+            <button onclick="moveTaskToTomorrow('${item.id}')" title="Pindahkan ke Besok ⏩" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-blue-600 transition p-1 text-xs">
+              ⏩
+            </button>
             <button onclick="deleteActivity('${item.id}')" title="Hapus" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-red-500 transition px-1.5 py-0.5 text-xs">
               ✕
             </button>
@@ -1028,6 +1216,393 @@
         renderDashboardTab();
         showToast('Aktivitas dihapus');
       }
+    }
+
+    // ========================================================
+    // TAB: WEEKLY PLANNER & TEMPLATE (7 HARI: SENIN - MINGGU)
+    // ========================================================
+    function getMonday(d) {
+      d = new Date(d);
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      const monday = new Date(d.setDate(diff));
+      monday.setHours(0, 0, 0, 0);
+      return monday;
+    }
+
+    let currentWeekStart = getMonday(new Date(realTimeDateStr + 'T00:00:00'));
+    let activeMobileDayFilter = 'all';
+
+    function changeWeek(delta) {
+      const d = new Date(currentWeekStart);
+      d.setDate(d.getDate() + (delta * 7));
+      currentWeekStart = d;
+      renderWeeklyTab();
+    }
+
+    function resetToCurrentWeek() {
+      currentWeekStart = getMonday(new Date(realTimeDateStr + 'T00:00:00'));
+      renderWeeklyTab();
+    }
+
+    function filterWeeklyMobile(dayKey) {
+      activeMobileDayFilter = dayKey;
+      document.querySelectorAll('.weekly-mobile-pill').forEach(btn => {
+        btn.className = "weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0";
+      });
+      const activeBtn = document.getElementById(`w-pill-${dayKey}`);
+      if (activeBtn) {
+        activeBtn.className = "weekly-mobile-pill px-3 py-1 rounded-full font-semibold bg-zinc-900 text-white shrink-0";
+      }
+
+      document.querySelectorAll('.weekly-day-col').forEach(col => {
+        if (dayKey === 'all') {
+          col.classList.remove('hidden');
+        } else {
+          if (col.dataset.dayNum === dayKey) {
+            col.classList.remove('hidden');
+          } else {
+            col.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    function renderWeeklyTab() {
+      const container = document.getElementById('weekly-columns-container');
+      const titleEl = document.getElementById('weekly-range-title');
+      const statEl = document.getElementById('weekly-stat-text');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      // 7 Hari: Senin (1), Selasa (2), Rabu (3), Kamis (4), Jumat (5), Sabtu (6), Minggu (0)
+      const dayDefs = [
+        { num: 1, name: 'Senin', short: 'Sen' },
+        { num: 2, name: 'Selasa', short: 'Sel' },
+        { num: 3, name: 'Rabu', short: 'Rab' },
+        { num: 4, name: 'Kamis', short: 'Kam' },
+        { num: 5, name: 'Jumat', short: 'Jum' },
+        { num: 6, name: 'Sabtu', short: 'Sab' },
+        { num: 0, name: 'Minggu', short: 'Min' }
+      ];
+
+      // Format Rentang Tanggal Mingguan (Senin - Minggu)
+      const sundayDate = new Date(currentWeekStart.getTime() + 6 * 24 * 60 * 60 * 1000);
+      const startDay = currentWeekStart.getDate();
+      const startMonth = monthsEN[currentWeekStart.getMonth()];
+      const endDay = sundayDate.getDate();
+      const endMonth = monthsEN[sundayDate.getMonth()];
+      const year = currentWeekStart.getFullYear();
+
+      if (titleEl) {
+        titleEl.innerText = `${startDay} ${startMonth} — ${endDay} ${endMonth} ${year}`;
+      }
+
+      let weekTotalTasks = 0;
+      let weekDoneTasks = 0;
+
+      dayDefs.forEach((def, idx) => {
+        const dayDate = new Date(currentWeekStart.getTime() + idx * 24 * 60 * 60 * 1000);
+        const dateStr = dayDate.toISOString().split('T')[0];
+        const isToday = dateStr === realTimeDateStr;
+
+        // Ambil semua aktivitas untuk tanggal ini
+        const dayTasks = activities.filter(a => a.tanggal === dateStr);
+        dayTasks.sort((a, b) => (a.jamMulai || '99:99').localeCompare(b.jamMulai || '99:99'));
+
+        weekTotalTasks += dayTasks.length;
+        weekDoneTasks += dayTasks.filter(t => t.status === 'Selesai').length;
+
+        const col = document.createElement('div');
+        col.dataset.dayNum = def.num.toString();
+        col.className = `weekly-day-col w-[82vw] sm:w-[280px] lg:w-auto shrink-0 snap-start bg-white rounded-2xl border ${isToday ? 'border-zinc-900 shadow-md ring-1 ring-zinc-900/10' : 'border-zinc-200/80 shadow-sm'} p-3.5 flex flex-col justify-between min-h-[380px] transition`;
+
+        // Render Tasks HTML
+        let tasksHtml = '';
+        if (dayTasks.length === 0) {
+          tasksHtml = `
+            <div class="text-center py-8 text-zinc-300 text-xs">
+              Belum ada jadwal
+            </div>
+          `;
+        } else {
+          dayTasks.forEach(task => {
+            const isDone = task.status === 'Selesai';
+            const catObj = categories.find(c => c.name === task.kategori) || { name: task.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
+            tasksHtml += `
+              <div class="group p-2 rounded-xl hover:bg-zinc-50 border border-transparent hover:border-zinc-200/60 transition space-y-1">
+                <div class="flex items-start justify-between gap-1.5">
+                  <div class="flex items-start gap-2 flex-1 min-w-0">
+                    <button onclick="toggleStatus('${task.id}')" title="${isDone ? 'Tandai Belum' : 'Tandai Selesai'}" class="w-4 h-4 rounded-full mt-0.5 shrink-0 flex items-center justify-center ${isDone ? 'bg-zinc-900 text-white' : 'border border-zinc-400 bg-transparent'}">
+                      ${isDone ? '<svg class="w-2.5 h-2.5 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
+                    </button>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-xs font-semibold leading-tight ${isDone ? 'line-through text-zinc-400' : 'text-zinc-800'} break-words">
+                        ${task.aktivitas}
+                      </p>
+                      ${task.jamMulai ? `<span class="text-[10px] font-mono text-zinc-500">${task.jamMulai}</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="moveTaskToTomorrow('${task.id}')" title="Pindah ke Besok ⏩" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-blue-600 text-[10px] p-0.5">⏩</button>
+                    <button onclick="deleteActivity('${task.id}')" title="Hapus" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-red-500 text-[10px] p-0.5">✕</button>
+                  </div>
+                </div>
+
+                ${task.catatan ? `
+                  <div class="pl-6 text-[10px] text-zinc-500 italic truncate" title="${task.catatan}">
+                    ↳ 📝 ${task.catatan}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          });
+        }
+
+        col.innerHTML = `
+          <div>
+            <!-- Header Hari -->
+            <div class="flex items-center justify-between border-b border-zinc-100 pb-2 mb-2.5">
+              <div>
+                <h3 class="text-xs font-bold ${isToday ? 'text-zinc-950' : 'text-zinc-700'}">${def.name}</h3>
+                <span class="text-[11px] font-mono text-zinc-400">${dayDate.getDate()} ${monthsEN[dayDate.getMonth()]}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                ${isToday ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-zinc-900 text-white">Hari Ini</span>` : ''}
+                <span class="text-[10px] font-semibold text-zinc-400 bg-zinc-100 px-1.5 py-0.5 rounded-md">${dayTasks.length}</span>
+              </div>
+            </div>
+
+            <!-- List Tugas -->
+            <div class="space-y-1 overflow-y-auto max-h-[300px] pr-0.5 no-scrollbar">
+              ${tasksHtml}
+            </div>
+          </div>
+
+          <!-- Bottom Action: + Tambah ke hari ini -->
+          <button onclick="openAddModalWithDate('${dateStr}')" class="mt-3 w-full py-1.5 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 rounded-xl text-xs font-medium border border-zinc-200/60 transition flex items-center justify-center gap-1">
+            <span>+</span> Tambah
+          </button>
+        `;
+
+        container.appendChild(col);
+      });
+
+      if (statEl) {
+        const rate = weekTotalTasks > 0 ? Math.round((weekDoneTasks / weekTotalTasks) * 100) : 0;
+        statEl.innerText = `${weekDoneTasks} dari ${weekTotalTasks} tugas selesai minggu ini (${rate}%)`;
+      }
+
+      // Re-apply mobile filter if set
+      if (activeMobileDayFilter !== 'all') {
+        filterWeeklyMobile(activeMobileDayFilter);
+      }
+    }
+
+    function openAddModalWithDate(targetDate) {
+      openAddModal();
+      document.getElementById('modal-tanggal').value = targetDate;
+      onModalDateChange();
+    }
+
+    function moveTaskToTomorrow(id) {
+      const idx = activities.findIndex(a => a.id === id);
+      if (idx === -1) return;
+      const currentTaskDate = activities[idx].tanggal || currentViewDate || realTimeDateStr;
+      const d = new Date(currentTaskDate + 'T00:00:00');
+      d.setDate(d.getDate() + 1);
+      const nextDateStr = d.toISOString().split('T')[0];
+      
+      activities[idx].tanggal = nextDateStr;
+      if (nextDateStr >= realTimeDateStr) {
+        activities[idx].status = 'Belum';
+      }
+      saveData();
+      renderTodayList();
+      renderWeeklyTab();
+      renderCalendarTab();
+      renderDashboardTab();
+      showToast(`Tugas dipindahkan ke ${nextDateStr} ⏩`, '⏩');
+    }
+
+    // ========================================================
+    // MODAL: KELOLA TEMPLATE MINGGUAN (BLUEPRINT MINGGUAN)
+    // ========================================================
+    function openWeeklyTemplateModal() {
+      populateCategorySelect('tpl-new-cat');
+      selectTemplateDay(selectedTemplateDay || 1);
+      document.getElementById('modal-weekly-template').classList.remove('hidden');
+    }
+
+    function closeWeeklyTemplateModal() {
+      document.getElementById('modal-weekly-template').classList.add('hidden');
+    }
+
+    function selectTemplateDay(dayNum) {
+      selectedTemplateDay = dayNum;
+      const dayNames = { 1: 'Senin', 2: 'Selasa', 3: 'Rabu', 4: 'Kamis', 5: 'Jumat', 6: 'Sabtu', 0: 'Minggu' };
+      
+      // Update button active states
+      [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+        const btn = document.getElementById(`tpl-day-btn-${d}`);
+        if (btn) {
+          if (d === dayNum) {
+            btn.className = "tpl-day-btn px-3 py-1 rounded-xl text-xs font-semibold bg-zinc-900 text-white transition shrink-0 shadow-sm";
+          } else {
+            btn.className = "tpl-day-btn px-3 py-1 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition shrink-0";
+          }
+        }
+      });
+
+      const headerLabel = document.getElementById('tpl-add-header-label');
+      if (headerLabel) headerLabel.innerText = `+ Tambah Tugas ke Hari ${dayNames[dayNum]}`;
+
+      renderTemplateDayItems(dayNum);
+    }
+
+    function renderTemplateDayItems(dayNum) {
+      const container = document.getElementById('template-day-items-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const items = weeklyTemplate[dayNum] || [];
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 text-zinc-400 text-xs">
+            Belum ada tugas template untuk hari ini. Tambahkan di bawah!
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const catObj = categories.find(c => c.name === item.kategori) || { name: item.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
+        const row = document.createElement('div');
+        row.className = "flex items-center justify-between py-2 px-2 hover:bg-zinc-50 rounded-xl transition text-xs";
+        row.innerHTML = `
+          <div class="flex items-center gap-2 flex-1 min-w-0 pr-2">
+            <span class="w-2 h-2 rounded-full bg-zinc-800 shrink-0"></span>
+            <div class="min-w-0">
+              <p class="font-semibold text-zinc-800 truncate">${item.aktivitas}</p>
+              ${item.jamMulai ? `<span class="text-[10px] text-zinc-500 font-mono">${item.jamMulai}</span>` : '<span class="text-[10px] text-zinc-400 italic">Waktu fleksibel</span>'}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium ${catObj.color}">${catObj.name}</span>
+            <button onclick="deleteTemplateItem(${dayNum}, ${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1 text-xs" title="Hapus dari template">✕</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addTemplateItemForDay() {
+      const akt = document.getElementById('tpl-new-activity').value.trim();
+      const time = document.getElementById('tpl-new-time').value;
+      const kat = document.getElementById('tpl-new-cat').value;
+
+      if (!akt) {
+        alert('Nama aktivitas tidak boleh kosong!');
+        return;
+      }
+
+      if (!weeklyTemplate[selectedTemplateDay]) {
+        weeklyTemplate[selectedTemplateDay] = [];
+      }
+
+      weeklyTemplate[selectedTemplateDay].push({
+        aktivitas: akt,
+        jamMulai: time || '',
+        jamSelesai: '',
+        kategori: kat || 'Focus',
+        catatan: ''
+      });
+
+      saveData();
+      document.getElementById('tpl-new-activity').value = '';
+      document.getElementById('tpl-new-time').value = '';
+      renderTemplateDayItems(selectedTemplateDay);
+      showToast('Tugas ditambahkan ke template!', '✓');
+    }
+
+    function deleteTemplateItem(dayNum, idx) {
+      if (weeklyTemplate[dayNum]) {
+        weeklyTemplate[dayNum].splice(idx, 1);
+        saveData();
+        renderTemplateDayItems(dayNum);
+        showToast('Tugas dihapus dari template', '✓');
+      }
+    }
+
+    function applyWeeklyTemplateToWeek() {
+      if (!confirm('Terapkan template mingguan ke 7 hari minggu ini? Aktivitas yang sudah ada tidak akan hilang.')) {
+        return;
+      }
+
+      const dayNums = [1, 2, 3, 4, 5, 6, 0];
+      let addedCount = 0;
+
+      dayNums.forEach((dayNum, idx) => {
+        const dayDate = new Date(currentWeekStart.getTime() + idx * 24 * 60 * 60 * 1000);
+        const dateStr = dayDate.toISOString().split('T')[0];
+        const isPast = dateStr < realTimeDateStr;
+        const tplItems = weeklyTemplate[dayNum] || [];
+
+        tplItems.forEach(item => {
+          activities.push({
+            id: Date.now().toString() + '_' + Math.random().toString(36).substr(2, 4),
+            tanggal: dateStr,
+            aktivitas: item.aktivitas,
+            jamMulai: item.jamMulai || '',
+            jamSelesai: item.jamSelesai || '',
+            kategori: item.kategori || 'Focus',
+            status: isPast ? 'Selesai' : 'Belum',
+            catatan: item.catatan || '',
+            evaluasi: ''
+          });
+          addedCount++;
+        });
+      });
+
+      saveData();
+      renderTodayList();
+      renderWeeklyTab();
+      renderCalendarTab();
+      renderDashboardTab();
+      showToast(`${addedCount} aktivitas dari template diterapkan ke minggu ini! ✨`, '⚡');
+    }
+
+    function saveCurrentWeekAsTemplate() {
+      if (!confirm('Jadikan jadwal minggu ini sebagai template mingguan baru Anda?')) {
+        return;
+      }
+
+      const dayNums = [1, 2, 3, 4, 5, 6, 0];
+      const newTemplate = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 0: [] };
+
+      dayNums.forEach((dayNum, idx) => {
+        const dayDate = new Date(currentWeekStart.getTime() + idx * 24 * 60 * 60 * 1000);
+        const dateStr = dayDate.toISOString().split('T')[0];
+        const dayTasks = activities.filter(a => a.tanggal === dateStr);
+
+        dayTasks.forEach(t => {
+          newTemplate[dayNum].push({
+            aktivitas: t.aktivitas,
+            jamMulai: t.jamMulai || '',
+            jamSelesai: t.jamSelesai || '',
+            kategori: t.kategori || 'Focus',
+            catatan: ''
+          });
+        });
+      });
+
+      weeklyTemplate = newTemplate;
+      saveData();
+      if (!document.getElementById('modal-weekly-template').classList.contains('hidden')) {
+        renderTemplateDayItems(selectedTemplateDay);
+      }
+      showToast('Jadwal minggu ini berhasil disimpan sebagai template mingguan! 💾', '💾');
     }
 
     // ========================================================
@@ -1629,11 +2204,12 @@
     function exportBackupData() {
       const backupObj = {
         app: "HabitFlow",
-        version: "2.4",
+        version: "2.5",
         exportDate: new Date().toISOString(),
         activities: activities,
         categories: categories,
-        routines: routines
+        routines: routines,
+        weeklyTemplate: weeklyTemplate
       };
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
       const dlAnchor = document.createElement('a');
@@ -1655,12 +2231,14 @@
           if (data.activities && Array.isArray(data.activities)) activities = data.activities;
           if (data.categories && Array.isArray(data.categories)) categories = data.categories;
           if (data.routines && Array.isArray(data.routines)) routines = data.routines;
+          if (data.weeklyTemplate && typeof data.weeklyTemplate === 'object') weeklyTemplate = data.weeklyTemplate;
           saveData();
           renderTodayList();
+          renderWeeklyTab();
           renderCalendarTab();
           renderDashboardTab();
           renderSettingsTab();
-          showToast('Data & kategori berhasil dipulihkan!', '✓');
+          showToast('Data & template berhasil dipulihkan!', '✓');
         } catch(err) {
           alert('Gagal membaca file cadangan: format file JSON tidak valid.');
         }
@@ -1676,6 +2254,7 @@
       document.getElementById('dash-year').value = realTimeYear;
       updateTitleDate();
       renderTodayList();
+      renderWeeklyTab();
       renderDashboardTab();
     };
   </script>
