@@ -75,12 +75,163 @@
     .check-btn-circle:hover {
       transform: scale(1.1);
     }
+
+    /* ========================================================
+       THEME SYSTEM: Minimal White | Warm Sand | Midnight Dark | Soft Sage
+       ======================================================== */
+    html[data-theme="sand"] body,
+    html[data-theme="sand"] #app-shell,
+    html[data-theme="sand"] main {
+      background-color: #F4EFE6 !important;
+      color: #29231D;
+    }
+    html[data-theme="sand"] header {
+      background-color: rgba(250, 247, 241, 0.94) !important;
+      border-color: #E5DDD0 !important;
+    }
+    html[data-theme="sand"] .bg-white {
+      background-color: #FFFDF9 !important;
+    }
+    html[data-theme="sand"] .bg-zinc-50,
+    html[data-theme="sand"] .bg-zinc-50\/70,
+    html[data-theme="sand"] .bg-zinc-50\/80 {
+      background-color: #EFE9DE !important;
+    }
+    html[data-theme="sand"] .bg-zinc-100,
+    html[data-theme="sand"] .bg-zinc-100\/80,
+    html[data-theme="sand"] .bg-zinc-200\/50 {
+      background-color: #E7DFD2 !important;
+    }
+    html[data-theme="sand"] .border-zinc-200,
+    html[data-theme="sand"] .border-zinc-200\/80,
+    html[data-theme="sand"] .border-zinc-200\/70,
+    html[data-theme="sand"] .border-zinc-100 {
+      border-color: #E4DACB !important;
+    }
+
+    html[data-theme="sage"] body,
+    html[data-theme="sage"] #app-shell,
+    html[data-theme="sage"] main {
+      background-color: #EEF4F2 !important;
+      color: #132523;
+    }
+    html[data-theme="sage"] header {
+      background-color: rgba(244, 248, 247, 0.94) !important;
+      border-color: #D2E1DD !important;
+    }
+    html[data-theme="sage"] .bg-white {
+      background-color: #FFFFFF !important;
+    }
+    html[data-theme="sage"] .bg-zinc-50,
+    html[data-theme="sage"] .bg-zinc-50\/70,
+    html[data-theme="sage"] .bg-zinc-50\/80 {
+      background-color: #E6F0ED !important;
+    }
+    html[data-theme="sage"] .bg-zinc-100,
+    html[data-theme="sage"] .bg-zinc-100\/80,
+    html[data-theme="sage"] .bg-zinc-200\/50 {
+      background-color: #DCE9E5 !important;
+    }
+    html[data-theme="sage"] .border-zinc-200,
+    html[data-theme="sage"] .border-zinc-200\/80,
+    html[data-theme="sage"] .border-zinc-200\/70,
+    html[data-theme="sage"] .border-zinc-100 {
+      border-color: #CEE0DB !important;
+    }
+
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] #app-shell,
+    html[data-theme="dark"] main {
+      background-color: #0F1117 !important;
+      color: #F4F4F5 !important;
+    }
+    html[data-theme="dark"] header {
+      background-color: rgba(20, 23, 32, 0.94) !important;
+      border-color: #252A38 !important;
+    }
+    html[data-theme="dark"] .bg-white {
+      background-color: #171B24 !important;
+    }
+    html[data-theme="dark"] .bg-zinc-50,
+    html[data-theme="dark"] .bg-zinc-50\/70,
+    html[data-theme="dark"] .bg-zinc-50\/80 {
+      background-color: #1E2330 !important;
+    }
+    html[data-theme="dark"] .bg-zinc-100,
+    html[data-theme="dark"] .bg-zinc-100\/80,
+    html[data-theme="dark"] .bg-zinc-200\/50,
+    html[data-theme="dark"] .bg-zinc-200\/80 {
+      background-color: #252B3B !important;
+    }
+    html[data-theme="dark"] .border-zinc-200,
+    html[data-theme="dark"] .border-zinc-200\/80,
+    html[data-theme="dark"] .border-zinc-200\/70,
+    html[data-theme="dark"] .border-zinc-200\/60,
+    html[data-theme="dark"] .border-zinc-300,
+    html[data-theme="dark"] .border-zinc-300\/70,
+    html[data-theme="dark"] .border-zinc-100 {
+      border-color: #2B3245 !important;
+    }
+    html[data-theme="dark"] hr {
+      border-color: #2B3245 !important;
+    }
+    html[data-theme="dark"] .text-zinc-950,
+    html[data-theme="dark"] .text-zinc-900,
+    html[data-theme="dark"] .text-zinc-800 {
+      color: #F4F4F5 !important;
+    }
+    html[data-theme="dark"] .text-zinc-700,
+    html[data-theme="dark"] .text-zinc-600 {
+      color: #CBD5E1 !important;
+    }
+    html[data-theme="dark"] .text-zinc-500,
+    html[data-theme="dark"] .text-zinc-400 {
+      color: #94A3B8 !important;
+    }
+    html[data-theme="dark"] .bg-black,
+    html[data-theme="dark"] button.bg-zinc-900,
+    html[data-theme="dark"] #brand-hf-badge {
+      background-color: #F4F4F5 !important;
+      color: #0F1117 !important;
+    }
+    html[data-theme="dark"] .bg-black:hover,
+    html[data-theme="dark"] button.bg-zinc-900:hover {
+      background-color: #E2E8F0 !important;
+    }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      color: #F4F4F5 !important;
+    }
+    html[data-theme="dark"] #note-editor-content,
+    html[data-theme="dark"] #note-editor-title {
+      background-color: transparent !important;
+      color: #F4F4F5 !important;
+    }
+    html[data-theme="dark"] .hover\:bg-zinc-50:hover,
+    html[data-theme="dark"] .hover\:bg-zinc-100:hover,
+    html[data-theme="dark"] .hover\:bg-white\/60:hover {
+      background-color: #232938 !important;
+    }
+    html[data-theme="dark"] .bg-sky-100 { background-color: rgba(14, 165, 233, 0.18) !important; color: #7DD3FC !important; }
+    html[data-theme="dark"] .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.18) !important; color: #6EE7B7 !important; }
+    html[data-theme="dark"] .bg-purple-100 { background-color: rgba(168, 85, 247, 0.2) !important; color: #D8B4FE !important; }
+    html[data-theme="dark"] .bg-rose-100 { background-color: rgba(244, 63, 94, 0.2) !important; color: #FDA4AF !important; }
+    html[data-theme="dark"] .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2) !important; color: #FCD34D !important; }
+    html[data-theme="dark"] .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.2) !important; color: #A5B4FC !important; }
+    html[data-theme="dark"] .bg-teal-100 { background-color: rgba(20, 184, 166, 0.2) !important; color: #5EEAD4 !important; }
+    html[data-theme="dark"] .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; color: #6EE7B7 !important; border-color: rgba(16, 185, 129, 0.35) !important; }
+    html[data-theme="dark"] .bg-amber-50 { background-color: rgba(245, 158, 11, 0.14) !important; color: #FCD34D !important; border-color: rgba(245, 158, 11, 0.35) !important; }
+    html[data-theme="dark"] .bg-rose-50 { background-color: rgba(244, 63, 94, 0.14) !important; color: #FDA4AF !important; border-color: rgba(244, 63, 94, 0.35) !important; }
+    html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
   </style>
 </head>
 <body class="bg-[#FCFCFB] text-zinc-900 min-h-[100dvh] h-[100dvh] flex flex-col overflow-hidden">
 
   <!-- FULL-SCREEN RESPONSIVE APP SHELL (MOBILE-FIRST ON BOTH PHONE & LAPTOP) -->
-  <div class="w-full h-full flex flex-col overflow-hidden bg-[#FCFCFB]">
+  <div id="app-shell" class="w-full h-full flex flex-col overflow-hidden bg-[#FCFCFB]">
     
     <!-- UNIFIED STICKY TOP BAR (CLEAN NAVIGATION FOR MOBILE & DESKTOP) -->
     <header class="bg-[#FAF9F6]/95 backdrop-blur-md border-b border-zinc-200/80 px-3 sm:px-6 py-2.5 shrink-0 select-none">
@@ -88,14 +239,39 @@
         
         <!-- Brand (Left) -->
         <div class="order-1 flex items-center gap-2.5 shrink-0">
-          <div class="w-7 h-7 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+          <div id="brand-hf-badge" class="w-7 h-7 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-bold text-xs shadow-sm">
             HF
           </div>
           <span class="font-bold text-base sm:text-lg text-zinc-900 tracking-tight">HabitFlow</span>
         </div>
 
-        <!-- Quick Actions & Cloud Account Pill (Right) -->
-        <div class="order-2 lg:order-3 flex items-center gap-2 shrink-0">
+        <!-- Quick Actions, Theme Switcher & Cloud Account Pill (Right) -->
+        <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
+          <!-- Theme Switcher Button + Popover -->
+          <div class="relative">
+            <button id="theme-toggle-btn" onclick="toggleThemePopover(event)" class="text-[11px] sm:text-xs bg-white hover:bg-zinc-100 border border-zinc-200/80 px-2.5 py-1 rounded-full text-zinc-700 font-medium shadow-xs transition flex items-center gap-1 cursor-pointer" title="Ganti Tema Tampilan">
+              <span id="theme-current-icon">🎨</span> <span class="hidden sm:inline" id="theme-current-label">Tema</span>
+            </button>
+            <div id="theme-popover" class="hidden absolute right-0 mt-2 w-48 bg-white border border-zinc-200/80 rounded-2xl shadow-xl p-1.5 z-50 space-y-1">
+              <button onclick="setAppTheme('light')" id="theme-opt-light" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-white border border-zinc-300"></span> Minimal White</span>
+                <span class="theme-check hidden text-[10px]">✓</span>
+              </button>
+              <button onclick="setAppTheme('sand')" id="theme-opt-sand" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#EFE9DE] border border-[#D4C8B4]"></span> Warm Sand</span>
+                <span class="theme-check hidden text-[10px]">✓</span>
+              </button>
+              <button onclick="setAppTheme('sage')" id="theme-opt-sage" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#DCE9E5] border border-[#B2CEC6]"></span> Soft Sage</span>
+                <span class="theme-check hidden text-[10px]">✓</span>
+              </button>
+              <button onclick="setAppTheme('dark')" id="theme-opt-dark" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#171B24] border border-zinc-500"></span> Midnight Dark</span>
+                <span class="theme-check hidden text-[10px]">✓</span>
+              </button>
+            </div>
+          </div>
+
           <button onclick="openSelectRoutineModal()" class="text-[11px] sm:text-xs bg-white hover:bg-zinc-100 border border-zinc-200/80 px-2.5 py-1 rounded-full text-zinc-700 font-medium shadow-xs transition flex items-center gap-1">
             <span>🔁</span> <span class="hidden sm:inline">Rutinitas</span>
           </button>
@@ -207,7 +383,7 @@
           </div>
 
           <!-- Task List Items -->
-          <div id="task-list-container" class="divide-y divide-zinc-100/90 border-t border-b border-zinc-100">
+          <div id="task-list-container" class="space-y-2.5">
             <!-- Render via JS -->
           </div>
 
@@ -2172,7 +2348,96 @@ notify pgrst, 'reload schema';`;
     }
 
     // ========================================================
-    // TAB 1: RENDER TODAY LIST (EXACT DESIGN MATCH)
+    // THEME SYSTEM & CATEGORY ACCENT HELPERS
+    // ========================================================
+    const APP_THEMES = {
+      light: { label: 'White', icon: '☀️' },
+      sand: { label: 'Sand', icon: '🏜️' },
+      sage: { label: 'Sage', icon: '🌿' },
+      dark: { label: 'Dark', icon: '🌙' }
+    };
+    let currentAppTheme = localStorage.getItem('daily_app_theme') || 'light';
+    let showCompletedTasks = true;
+
+    function applyThemeImmediate(themeId) {
+      const valid = APP_THEMES[themeId] ? themeId : 'light';
+      currentAppTheme = valid;
+      if (valid === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', valid);
+      }
+    }
+    applyThemeImmediate(currentAppTheme);
+
+    function setAppTheme(themeId) {
+      applyThemeImmediate(themeId);
+      localStorage.setItem('daily_app_theme', currentAppTheme);
+      updateThemeSwitcherUI();
+      const pop = document.getElementById('theme-popover');
+      if (pop) pop.classList.add('hidden');
+      showToast(`Tema diubah ke ${APP_THEMES[currentAppTheme].label}`, APP_THEMES[currentAppTheme].icon);
+    }
+
+    function updateThemeSwitcherUI() {
+      const meta = APP_THEMES[currentAppTheme] || APP_THEMES.light;
+      const iconEl = document.getElementById('theme-current-icon');
+      const labelEl = document.getElementById('theme-current-label');
+      if (iconEl) iconEl.innerText = meta.icon;
+      if (labelEl) labelEl.innerText = meta.label;
+
+      ['light', 'sand', 'sage', 'dark'].forEach(id => {
+        const btn = document.getElementById(`theme-opt-${id}`);
+        if (!btn) return;
+        const chk = btn.querySelector('.theme-check');
+        if (id === currentAppTheme) {
+          btn.classList.add('bg-zinc-100', 'font-bold');
+          if (chk) chk.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-zinc-100', 'font-bold');
+          if (chk) chk.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleThemePopover(e) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById('theme-popover');
+      if (pop) {
+        pop.classList.toggle('hidden');
+        updateThemeSwitcherUI();
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('theme-popover');
+      const btn = document.getElementById('theme-toggle-btn');
+      if (pop && !pop.classList.contains('hidden')) {
+        if (!pop.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          pop.classList.add('hidden');
+        }
+      }
+    });
+
+    function getCategoryAccentHex(colorClass) {
+      const c = colorClass || '';
+      if (c.includes('sky')) return '#0ea5e9';
+      if (c.includes('emerald')) return '#10b981';
+      if (c.includes('purple')) return '#a855f7';
+      if (c.includes('rose')) return '#f43f5e';
+      if (c.includes('amber')) return '#f59e0b';
+      if (c.includes('indigo')) return '#6366f1';
+      if (c.includes('teal')) return '#14b8a6';
+      return '#71717a';
+    }
+
+    function toggleCompletedSection() {
+      showCompletedTasks = !showCompletedTasks;
+      renderTodayList();
+    }
+
+    // ========================================================
+    // TAB 1: RENDER TODAY LIST (ACCENT BARS + COMPLETED GROUP)
     // ========================================================
     function renderTodayList() {
       const container = document.getElementById('task-list-container');
@@ -2205,11 +2470,14 @@ notify pgrst, 'reload schema';`;
         emptyState.classList.add('hidden');
       }
 
-      todayTasks.forEach(item => {
+      const activeTasks = todayTasks.filter(t => t.status !== 'Selesai');
+      const completedTasks = todayTasks.filter(t => t.status === 'Selesai');
+
+      function buildTaskCard(item) {
         const isDone = item.status === 'Selesai';
         const catObj = categories.find(c => c.name === item.kategori) || { name: item.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
+        const accentHex = getCategoryAccentHex(catObj.color);
 
-        // Time string display: e.g. "08:00 – 09:30" or "+ Set Jam"
         let timeDisplay = '';
         if (item.jamMulai) {
           timeDisplay = `${item.jamMulai} ${item.jamSelesai ? '– ' + item.jamSelesai : ''}`;
@@ -2217,7 +2485,6 @@ notify pgrst, 'reload schema';`;
           timeDisplay = '+ Waktu';
         }
 
-        // Circular Checkbox Icon
         let circleHtml = '';
         if (isDone) {
           circleHtml = `
@@ -2233,10 +2500,11 @@ notify pgrst, 'reload schema';`;
         }
 
         const row = document.createElement('div');
-        row.className = "flex items-start justify-between py-3.5 px-2 hover:bg-zinc-50/80 transition group rounded-xl";
+        row.className = `flex items-start justify-between py-3 px-3.5 bg-white border border-zinc-200/70 hover:border-zinc-300 transition group rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.02)] ${isDone ? 'opacity-65' : ''}`;
+        row.style.borderLeft = `3.5px solid ${accentHex}`;
         row.innerHTML = `
           <!-- Left: Checkbox + Time + Task Name + Notes -->
-          <div class="flex items-start gap-3.5 flex-1 min-w-0 pr-3">
+          <div class="flex items-start gap-3 flex-1 min-w-0 pr-3">
             <div class="pt-0.5 shrink-0">
               ${circleHtml}
             </div>
@@ -2244,14 +2512,12 @@ notify pgrst, 'reload schema';`;
             <div class="flex-1 min-w-0">
               <!-- Baris Utama: Waktu | Nama Aktivitas -->
               <div class="flex items-center gap-2 text-xs sm:text-sm font-medium flex-wrap min-w-0">
-                <!-- Clickable Time Pill -->
                 <button onclick="openEditTimeModal('${item.id}')" title="Klik untuk ubah waktu" class="font-mono text-xs ${item.jamMulai ? 'text-zinc-700' : 'text-zinc-400 hover:text-zinc-600'} hover:underline shrink-0">
                   ${timeDisplay}
                 </button>
                 
                 <span class="text-zinc-300 select-none">|</span>
                 
-                <!-- Task Name (Click to edit text inline) -->
                 <span contenteditable="true" onblur="updateCell('${item.id}', 'aktivitas', this.innerText.trim())" class="truncate outline-none focus:bg-white focus:ring-1 focus:ring-zinc-900 rounded px-1 ${isDone ? 'line-through text-zinc-400' : 'text-zinc-800'}">
                   ${item.aktivitas}
                 </span>
@@ -2291,8 +2557,30 @@ notify pgrst, 'reload schema';`;
             </button>
           </div>
         `;
-        container.appendChild(row);
-      });
+        return row;
+      }
+
+      // Render Active Tasks
+      activeTasks.forEach(item => container.appendChild(buildTaskCard(item)));
+
+      // Render Completed Tasks Section (Collapsible & Muted)
+      if (completedTasks.length > 0) {
+        const divider = document.createElement('button');
+        divider.type = 'button';
+        divider.onclick = toggleCompletedSection;
+        divider.className = "w-full flex items-center justify-between pt-3 pb-1 px-1 text-[11px] font-semibold text-zinc-400 hover:text-zinc-700 transition select-none";
+        divider.innerHTML = `
+          <span class="flex items-center gap-1.5 uppercase tracking-wider">
+            <span>✓</span> Selesai (${completedTasks.length})
+          </span>
+          <span>${showCompletedTasks ? '▾ Sembunyikan' : '▸ Tampilkan'}</span>
+        `;
+        container.appendChild(divider);
+
+        if (showCompletedTasks) {
+          completedTasks.forEach(item => container.appendChild(buildTaskCard(item)));
+        }
+      }
     }
 
     function toggleStatus(id) {
@@ -2496,8 +2784,9 @@ notify pgrst, 'reload schema';`;
           dayTasks.forEach(task => {
             const isDone = task.status === 'Selesai';
             const catObj = categories.find(c => c.name === task.kategori) || { name: task.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
+            const accentHex = getCategoryAccentHex(catObj.color);
             tasksHtml += `
-              <div class="group p-2 rounded-xl hover:bg-zinc-50 border border-transparent hover:border-zinc-200/60 transition space-y-1">
+              <div style="border-left: 3px solid ${accentHex};" class="group p-2 rounded-xl hover:bg-zinc-50 border border-zinc-200/50 hover:border-zinc-200/80 transition space-y-1 ${isDone ? 'opacity-60' : ''}">
                 <div class="flex items-start justify-between gap-1.5">
                   <div class="flex items-start gap-2 flex-1 min-w-0">
                     <button onclick="toggleStatus('${task.id}')" title="${isDone ? 'Tandai Belum' : 'Tandai Selesai'}" class="w-4 h-4 rounded-full mt-0.5 shrink-0 flex items-center justify-center ${isDone ? 'bg-zinc-900 text-white' : 'border border-zinc-400 bg-transparent'}">
@@ -3637,8 +3926,10 @@ notify pgrst, 'reload schema';`;
 
       filtered.forEach(item => {
         const catObj = categories.find(c => c.name === item.kategori) || { name: item.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
+        const accentHex = getCategoryAccentHex(catObj.color);
         const row = document.createElement('div');
-        row.className = "flex items-start justify-between p-2.5 bg-zinc-50 rounded-xl";
+        row.className = `flex items-start justify-between p-2.5 bg-zinc-50 rounded-xl ${item.status === 'Selesai' ? 'opacity-65' : ''}`;
+        row.style.borderLeft = `3px solid ${accentHex}`;
         row.innerHTML = `
           <div class="flex flex-col min-w-0 pr-2">
             <span class="text-xs ${item.status === 'Selesai' ? 'line-through text-zinc-400' : 'text-zinc-800'} font-medium">${item.aktivitas}</span>
@@ -3871,6 +4162,7 @@ notify pgrst, 'reload schema';`;
       renderNotesTab();
       renderDashboardTab();
       renderSettingsTab();
+      updateThemeSwitcherUI();
       updateCloudSyncUI(cloudSessionToken ? 'idle' : 'disconnected');
       if (cloudSessionToken) {
         pullFromSupabase(true);
