@@ -1130,10 +1130,17 @@
     const monthsEN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const daysID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
+    function toLocalDateStr(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     const now = new Date();
     const realTimeYear = now.getFullYear();
     const realTimeMonth = now.getMonth();
-    const realTimeDateStr = now.toISOString().split('T')[0];
+    const realTimeDateStr = toLocalDateStr(now);
 
     // Tanggal yang sedang aktif dilihat di Today / My Day
     let currentViewDate = realTimeDateStr;
@@ -1183,7 +1190,7 @@
     function changeViewDate(deltaDays) {
       const d = new Date(currentViewDate + 'T00:00:00');
       d.setDate(d.getDate() + deltaDays);
-      currentViewDate = d.toISOString().split('T')[0];
+      currentViewDate = toLocalDateStr(d);
       updateTitleDate();
       renderTodayList();
     }
@@ -2491,7 +2498,7 @@ notify pgrst, 'reload schema';`;
 
       dayDefs.forEach((def, idx) => {
         const dayDate = new Date(currentWeekStart.getTime() + idx * 24 * 60 * 60 * 1000);
-        const dateStr = dayDate.toISOString().split('T')[0];
+        const dateStr = toLocalDateStr(dayDate);
         const isToday = dateStr === realTimeDateStr;
 
         // Ambil semua aktivitas untuk tanggal ini
@@ -2599,7 +2606,7 @@ notify pgrst, 'reload schema';`;
       const currentTaskDate = activities[idx].tanggal || currentViewDate || realTimeDateStr;
       const d = new Date(currentTaskDate + 'T00:00:00');
       d.setDate(d.getDate() + 1);
-      const nextDateStr = d.toISOString().split('T')[0];
+      const nextDateStr = toLocalDateStr(d);
       
       activities[idx].tanggal = nextDateStr;
       if (nextDateStr >= realTimeDateStr) {
@@ -2732,7 +2739,7 @@ notify pgrst, 'reload schema';`;
 
       dayNums.forEach((dayNum, idx) => {
         const dayDate = new Date(currentWeekStart.getTime() + idx * 24 * 60 * 60 * 1000);
-        const dateStr = dayDate.toISOString().split('T')[0];
+        const dateStr = toLocalDateStr(dayDate);
         const isPast = dateStr < realTimeDateStr;
         const tplItems = weeklyTemplate[dayNum] || [];
 
@@ -2770,7 +2777,7 @@ notify pgrst, 'reload schema';`;
 
       dayNums.forEach((dayNum, idx) => {
         const dayDate = new Date(currentWeekStart.getTime() + idx * 24 * 60 * 60 * 1000);
-        const dateStr = dayDate.toISOString().split('T')[0];
+        const dateStr = toLocalDateStr(dayDate);
         const dayTasks = activities.filter(a => a.tanggal === dateStr);
 
         dayTasks.forEach(t => {
@@ -3845,7 +3852,7 @@ notify pgrst, 'reload schema';`;
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
       const dlAnchor = document.createElement('a');
       dlAnchor.setAttribute("href", dataStr);
-      dlAnchor.setAttribute("download", `habitflow_backup_${new Date().toISOString().split('T')[0]}.json`);
+      dlAnchor.setAttribute("download", `habitflow_backup_${toLocalDateStr(new Date())}.json`);
       document.body.appendChild(dlAnchor);
       dlAnchor.click();
       dlAnchor.remove();
