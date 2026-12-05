@@ -15,6 +15,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     tailwind.config = {
@@ -81,19 +83,23 @@
   <div class="w-full max-w-6xl bg-white rounded-none sm:rounded-3xl shadow-none sm:shadow-2xl border-0 sm:border border-zinc-200/90 overflow-hidden flex flex-col h-screen sm:h-auto sm:min-h-[820px] sm:max-h-[95vh]">
     
     <!-- Mac Window Top Bar -->
-    <div class="bg-zinc-100/80 px-4 py-2.5 border-b border-zinc-200/70 flex items-center justify-between select-none">
-      <div class="flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/60 inline-block"></span>
-        <span class="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/60 inline-block"></span>
-        <span class="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/60 inline-block"></span>
+    <div class="bg-zinc-100/80 px-3 sm:px-4 py-2.5 border-b border-zinc-200/70 flex items-center justify-between gap-2 select-none">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/60 inline-block"></span>
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/60 inline-block"></span>
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/60 inline-block"></span>
       </div>
       
       <!-- Fake browser / app address bar -->
-      <div class="flex items-center gap-2 bg-white/90 px-8 py-1 rounded-lg border border-zinc-200/60 text-xs text-zinc-500 font-mono shadow-sm">
-        <span class="text-zinc-400">🔒</span> habitflow.app
+      <div class="flex items-center gap-1.5 sm:gap-2 bg-white/90 px-3 sm:px-8 py-1 rounded-lg border border-zinc-200/60 text-[11px] sm:text-xs text-zinc-500 font-mono shadow-sm truncate">
+        <span class="text-zinc-400">🔒</span> <span>habitflow.app</span>
       </div>
 
-      <div class="w-12"></div>
+      <!-- Cloud Sync Status Pill -->
+      <button id="cloud-sync-pill" onclick="openCloudSyncModal()" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-zinc-200/80 text-zinc-700 border border-zinc-300/70 hover:bg-zinc-300/70 transition cursor-pointer" title="Atur Sinkronisasi Cloud Supabase">
+        <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
+        <span id="cloud-sync-pill-text">Cloud: Lokal</span>
+      </button>
     </div>
 
     <!-- APP BODY: SIDEBAR + CONTENT -->
@@ -583,8 +589,88 @@
         <!-- SECTION 5: SETTINGS -->
         <div id="view-settings" class="space-y-6 hidden">
           <div class="pb-3 border-b border-zinc-100">
-            <h2 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">Settings & Categories</h2>
-            <p class="text-xs text-zinc-400">Atur kategori dan preferensi aplikasi Anda.</p>
+            <h2 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">Settings, Cloud Sync & Categories</h2>
+            <p class="text-xs text-zinc-400">Sinkronkan database Supabase antar perangkat, atur kategori, dan kelola cadangan data.</p>
+          </div>
+
+          <!-- Cloud Sync Database Card (Supabase) -->
+          <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 space-y-4 max-w-4xl shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-lg">☁️</div>
+                <div>
+                  <h3 class="text-sm font-bold text-zinc-900">Database Cloud Multi-Device (Supabase)</h3>
+                  <p class="text-[11px] text-zinc-500">Masukkan Kode Sinkronisasi yang sama di HP & laptop agar jadwal, rutinitas, dan catatan tersimpan otomatis.</p>
+                </div>
+              </div>
+              <span id="settings-cloud-status-badge" class="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-100 text-zinc-600 border border-zinc-200">
+                <span class="w-2 h-2 rounded-full bg-zinc-400"></span> Mode Lokal
+              </span>
+            </div>
+
+            <!-- Connect Sync Key Form -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+              <div class="md:col-span-6 space-y-1">
+                <label class="block text-[11px] font-semibold text-zinc-700">Kode Sinkronisasi Pribadi (Sync Key)</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="settings-sync-key" placeholder="Misal: rendi-2026 (min. 4 karakter)" class="flex-1 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs sm:text-sm font-mono focus:outline-none focus:bg-white focus:border-zinc-900">
+                  <button type="button" onclick="generateRandomSyncKey('settings-sync-key')" class="px-2.5 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs font-medium transition shrink-0" title="Buat kode acak">🎲 Acak</button>
+                </div>
+              </div>
+              <div class="md:col-span-6 flex flex-wrap gap-2">
+                <button type="button" onclick="connectSyncKeyFromSettings()" class="flex-1 sm:flex-none bg-black hover:bg-zinc-800 text-white px-4 py-2 rounded-xl text-xs font-semibold transition shadow-sm">
+                  🔗 Hubungkan & Sinkronkan
+                </button>
+                <button type="button" id="settings-btn-copy-key" onclick="copyCurrentSyncKey()" class="hidden px-3 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 rounded-xl text-xs font-medium transition">
+                  📋 Salin Kode
+                </button>
+                <button type="button" id="settings-btn-disconnect" onclick="disconnectCloudSync()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-medium transition">
+                  🔌 Putuskan
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Sync Controls -->
+            <div id="settings-cloud-actions" class="hidden p-3.5 bg-zinc-50 border border-zinc-200/80 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-[11px] text-zinc-600 space-y-0.5">
+                <p>Kode Aktif: <strong id="settings-active-key-label" class="font-mono text-zinc-900">-</strong></p>
+                <p>Terakhir sinkron: <span id="settings-last-sync-label" class="font-medium text-zinc-800">Belum pernah</span></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="syncNowManual()" class="px-3 py-1.5 bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-800 rounded-lg text-xs font-medium shadow-xs transition">🔄 Cek & Tarik Cloud</button>
+                <button type="button" onclick="forcePushCloud()" class="px-3 py-1.5 bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-800 rounded-lg text-xs font-medium shadow-xs transition">☁️ Upload Lokal ke Cloud</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Advanced Supabase URL & SQL Setup -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <details class="flex-1 bg-zinc-50/70 border border-zinc-200/70 rounded-xl px-3.5 py-2.5 text-xs">
+                <summary class="cursor-pointer font-semibold text-zinc-700 select-none">⚙️ Pengaturan Project Supabase (URL & Key)</summary>
+                <div class="mt-3 space-y-2.5">
+                  <div>
+                    <label class="block text-[11px] text-zinc-500 mb-1">Supabase Project URL</label>
+                    <input type="url" id="settings-sb-url" class="w-full px-2.5 py-1.5 bg-white border border-zinc-200 rounded-lg text-xs font-mono focus:outline-none focus:border-zinc-900">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-zinc-500 mb-1">Supabase Publishable / Anon Key</label>
+                    <input type="text" id="settings-sb-key" class="w-full px-2.5 py-1.5 bg-white border border-zinc-200 rounded-lg text-xs font-mono focus:outline-none focus:border-zinc-900">
+                  </div>
+                  <div class="flex gap-2 justify-end">
+                    <button type="button" onclick="resetSupabaseProjectDefaults()" class="px-2.5 py-1 text-[11px] text-zinc-600 hover:bg-zinc-200/60 rounded-lg">Reset Default</button>
+                    <button type="button" onclick="saveSupabaseProjectFromSettings()" class="px-3 py-1 bg-zinc-900 text-white text-[11px] font-semibold rounded-lg hover:bg-zinc-800">Simpan Project</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flex-1 bg-zinc-50/70 border border-zinc-200/70 rounded-xl px-3.5 py-2.5 text-xs">
+                <summary class="cursor-pointer font-semibold text-zinc-700 select-none">🗄️ SQL Setup Tabel Supabase (Jalankan 1x)</summary>
+                <div class="mt-2.5 space-y-2">
+                  <p class="text-[11px] text-zinc-500">Salin SQL ini lalu jalankan di <b>Supabase Dashboard → SQL Editor → Run</b> jika tabel belum dibuat.</p>
+                  <textarea id="settings-sql-preview" readonly rows="5" class="w-full p-2 bg-zinc-900 text-emerald-300 rounded-lg font-mono text-[10px] leading-relaxed focus:outline-none"></textarea>
+                  <button type="button" onclick="copySetupSQL()" class="w-full py-1.5 bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-800 rounded-lg text-[11px] font-semibold transition">📋 Salin Kode SQL</button>
+                </div>
+              </details>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
@@ -947,6 +1033,53 @@
     </div>
   </div>
 
+  <!-- ======================================================== -->
+  <!-- MODAL: CLOUD SYNC SUPABASE (MULTI-DEVICE)                -->
+  <!-- ======================================================== -->
+  <div id="modal-cloud-sync" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-4 hidden z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-zinc-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">☁️</span>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-zinc-900">Sinkronisasi Cloud Supabase</h3>
+            <p class="text-[11px] text-zinc-500">Samakan data di HP & laptop dengan 1 kode pribadi.</p>
+          </div>
+        </div>
+        <button onclick="closeCloudSyncModal()" class="w-7 h-7 rounded-full hover:bg-zinc-100 flex items-center justify-center text-zinc-500">✕</button>
+      </div>
+
+      <div id="modal-cloud-status-box" class="p-3 rounded-2xl bg-zinc-50 border border-zinc-200/80 text-xs flex items-center justify-between">
+        <span class="text-zinc-600">Status: <strong id="modal-cloud-status-text" class="text-zinc-900">Mode Lokal</strong></span>
+        <span id="modal-cloud-last-sync" class="text-[10px] font-mono text-zinc-400">-</span>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="block text-xs font-semibold text-zinc-700">Kode Sinkronisasi (Sync Key)</label>
+        <div class="flex gap-1.5">
+          <input type="text" id="modal-sync-key-input" placeholder="Misal: rendi-2026 (min. 4 huruf/angka)" class="flex-1 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs sm:text-sm font-mono focus:outline-none focus:bg-white focus:border-zinc-900">
+          <button type="button" onclick="generateRandomSyncKey('modal-sync-key-input')" class="px-2.5 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs font-medium transition shrink-0">🎲 Acak</button>
+        </div>
+        <p class="text-[10px] text-zinc-400 leading-relaxed">Gunakan kode unik yang mudah Anda ingat. Masukkan kode yang sama di perangkat lain untuk membuka data yang sama.</p>
+      </div>
+
+      <div id="modal-cloud-connected-actions" class="hidden grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="syncNowManual()" class="py-2 px-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 rounded-xl text-xs font-semibold transition">🔄 Cek & Tarik Cloud</button>
+        <button type="button" onclick="forcePushCloud()" class="py-2 px-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 rounded-xl text-xs font-semibold transition">☁️ Upload Lokal</button>
+        <button type="button" onclick="copyCurrentSyncKey()" class="py-2 px-3 bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 text-zinc-700 rounded-xl text-xs font-medium transition">📋 Salin Kode</button>
+        <button type="button" onclick="disconnectCloudSync()" class="py-2 px-3 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 rounded-xl text-xs font-medium transition">🔌 Putuskan</button>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-zinc-100">
+        <button type="button" onclick="closeCloudSyncModal(); switchTab('settings');" class="text-[11px] font-medium text-zinc-500 hover:text-zinc-900 underline">Buka Settings & SQL</button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeCloudSyncModal()" class="px-3.5 py-2 text-xs text-zinc-600 rounded-xl hover:bg-zinc-100">Tutup</button>
+          <button type="button" onclick="connectSyncKeyFromModal()" class="px-4 py-2 bg-black text-white text-xs rounded-xl font-semibold shadow-sm hover:bg-zinc-800">🔗 Hubungkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FLOATING MINIMAL TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-zinc-900 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-2">
     <span id="toast-icon">✓</span>
@@ -1177,7 +1310,204 @@
     let categoryChartInstance = null;
     let selectedTemplateDay = 1; // Default: Senin (1)
 
-    function saveData() {
+    // ========================================================
+    // SUPABASE CLOUD SYNC ENGINE (MULTI-DEVICE VIA SYNC KEY)
+    // ========================================================
+    const DEFAULT_SUPABASE_URL = 'https://vflsimjktvpfdnojqtfs.supabase.co';
+    const DEFAULT_SUPABASE_KEY = 'sb_publishable_knuOtEYUeCRAaIV4udObCQ_ovkHTpgY';
+
+    const HABITFLOW_SCHEMA_SQL = `-- HabitFlow Supabase Sync Table & RPC
+create table if not exists public.habitflow_sync (
+  sync_key        text primary key,
+  activities      jsonb not null default '[]'::jsonb,
+  categories      jsonb not null default '[]'::jsonb,
+  routines        jsonb not null default '[]'::jsonb,
+  weekly_template jsonb not null default '{}'::jsonb,
+  notes           jsonb not null default '[]'::jsonb,
+  note_folders    jsonb not null default '[]'::jsonb,
+  updated_at      timestamptz not null default now()
+);
+
+alter table public.habitflow_sync enable row level security;
+
+create or replace function public.get_habitflow_sync(p_sync_key text)
+returns setof public.habitflow_sync
+language sql
+security definer
+set search_path = public
+as $$
+  select * from public.habitflow_sync
+  where sync_key = lower(trim(p_sync_key))
+  limit 1;
+$$;
+
+create or replace function public.upsert_habitflow_sync(
+  p_sync_key text,
+  p_activities jsonb,
+  p_categories jsonb,
+  p_routines jsonb,
+  p_weekly_template jsonb,
+  p_notes jsonb,
+  p_note_folders jsonb
+)
+returns timestamptz
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_key text := lower(trim(p_sync_key));
+  v_now timestamptz := now();
+begin
+  if length(v_key) < 4 then
+    raise exception 'Kode sinkronisasi minimal 4 karakter.';
+  end if;
+  insert into public.habitflow_sync (
+    sync_key, activities, categories, routines, weekly_template, notes, note_folders, updated_at
+  ) values (
+    v_key,
+    coalesce(p_activities, '[]'::jsonb),
+    coalesce(p_categories, '[]'::jsonb),
+    coalesce(p_routines, '[]'::jsonb),
+    coalesce(p_weekly_template, '{}'::jsonb),
+    coalesce(p_notes, '[]'::jsonb),
+    coalesce(p_note_folders, '[]'::jsonb),
+    v_now
+  )
+  on conflict (sync_key) do update set
+    activities = excluded.activities,
+    categories = excluded.categories,
+    routines = excluded.routines,
+    weekly_template = excluded.weekly_template,
+    notes = excluded.notes,
+    note_folders = excluded.note_folders,
+    updated_at = v_now;
+  return v_now;
+end;
+$$;
+
+grant execute on function public.get_habitflow_sync(text) to anon, authenticated;
+grant execute on function public.upsert_habitflow_sync(text, jsonb, jsonb, jsonb, jsonb, jsonb, jsonb) to anon, authenticated;
+notify pgrst, 'reload schema';`;
+
+    let cloudSyncKey = (localStorage.getItem('daily_cloud_sync_key') || '').trim().toLowerCase();
+    let lastCloudUpdatedAt = localStorage.getItem('daily_cloud_last_updated_at') || '';
+    let cloudSyncState = cloudSyncKey ? 'idle' : 'disconnected';
+    let cloudSyncDirty = false;
+    let cloudPushTimer = null;
+    let isCloudSyncing = false;
+    let lastBackgroundPullCheck = 0;
+    let cachedSbClient = null;
+
+    function normalizeSupabaseUrl(raw) {
+      return (raw || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    }
+
+    function getActiveSupabaseConfig() {
+      const url = normalizeSupabaseUrl(localStorage.getItem('daily_cloud_sb_url') || DEFAULT_SUPABASE_URL);
+      const key = (localStorage.getItem('daily_cloud_sb_key') || DEFAULT_SUPABASE_KEY).trim();
+      return { url, key };
+    }
+
+    function getSupabaseClient() {
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') return null;
+      const { url, key } = getActiveSupabaseConfig();
+      if (!url || !key) return null;
+      if (!cachedSbClient || cachedSbClient.__url !== url || cachedSbClient.__key !== key) {
+        cachedSbClient = window.supabase.createClient(url, key, {
+          auth: { persistSession: false, autoRefreshToken: false }
+        });
+        cachedSbClient.__url = url;
+        cachedSbClient.__key = key;
+      }
+      return cachedSbClient;
+    }
+
+    function formatSyncTimeLabel(isoStr) {
+      if (!isoStr) return 'Belum pernah';
+      try {
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return 'Baru saja';
+        return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return 'Baru saja';
+      }
+    }
+
+    function updateCloudSyncUI(state) {
+      if (state) cloudSyncState = state;
+      const pill = document.getElementById('cloud-sync-pill');
+      const dot = document.getElementById('cloud-sync-dot');
+      const pillText = document.getElementById('cloud-sync-pill-text');
+      const settingsBadge = document.getElementById('settings-cloud-status-badge');
+      const settingsActions = document.getElementById('settings-cloud-actions');
+      const settingsBtnCopy = document.getElementById('settings-btn-copy-key');
+      const settingsBtnDisc = document.getElementById('settings-btn-disconnect');
+      const settingsKeyInput = document.getElementById('settings-sync-key');
+      const settingsActiveKeyLabel = document.getElementById('settings-active-key-label');
+      const settingsLastSyncLabel = document.getElementById('settings-last-sync-label');
+      const modalStatusText = document.getElementById('modal-cloud-status-text');
+      const modalLastSync = document.getElementById('modal-cloud-last-sync');
+      const modalActions = document.getElementById('modal-cloud-connected-actions');
+
+      const hasKey = !!cloudSyncKey;
+      const timeLabel = formatSyncTimeLabel(lastCloudUpdatedAt);
+
+      if (pill && dot && pillText) {
+        if (!hasKey) {
+          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-zinc-200/80 text-zinc-700 border border-zinc-300/70 hover:bg-zinc-300/70 transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-zinc-400";
+          pillText.innerText = "Cloud: Lokal";
+        } else if (cloudSyncState === 'syncing') {
+          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200 transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-sky-500 animate-pulse";
+          pillText.innerText = "Syncing...";
+        } else if (cloudSyncState === 'error') {
+          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-amber-500";
+          pillText.innerText = "Cloud: Retry";
+        } else {
+          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100/70 transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+          pillText.innerText = "Cloud Synced";
+        }
+      }
+
+      if (settingsBadge) {
+        if (!hasKey) {
+          settingsBadge.className = "self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-100 text-zinc-600 border border-zinc-200";
+          settingsBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-zinc-400"></span> Mode Lokal`;
+        } else if (cloudSyncState === 'syncing') {
+          settingsBadge.className = "self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200";
+          settingsBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span> Menyinkronkan...`;
+        } else if (cloudSyncState === 'error') {
+          settingsBadge.className = "self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+          settingsBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Perlu Cek Koneksi / SQL`;
+        } else {
+          settingsBadge.className = "self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+          settingsBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung ke Supabase`;
+        }
+      }
+
+      if (settingsActions) settingsActions.classList.toggle('hidden', !hasKey);
+      if (settingsBtnCopy) settingsBtnCopy.classList.toggle('hidden', !hasKey);
+      if (settingsBtnDisc) settingsBtnDisc.classList.toggle('hidden', !hasKey);
+      if (settingsActiveKeyLabel) settingsActiveKeyLabel.innerText = cloudSyncKey || '-';
+      if (settingsLastSyncLabel) settingsLastSyncLabel.innerText = timeLabel;
+      if (settingsKeyInput && hasKey && document.activeElement !== settingsKeyInput) {
+        settingsKeyInput.value = cloudSyncKey;
+      }
+
+      if (modalStatusText) {
+        modalStatusText.innerText = !hasKey
+          ? 'Mode Lokal (Belum Terhubung)'
+          : (cloudSyncState === 'error' ? 'Terhubung (Gagal Sync Terakhir)' : `Terhubung (${cloudSyncKey})`);
+      }
+      if (modalLastSync) modalLastSync.innerText = hasKey ? timeLabel : '-';
+      if (modalActions) modalActions.classList.toggle('hidden', !hasKey);
+    }
+
+    function saveLocalOnly() {
       localStorage.setItem('daily_activities_db', JSON.stringify(activities));
       localStorage.setItem('daily_categories_db', JSON.stringify(categories));
       localStorage.setItem('daily_routines_db', JSON.stringify(routines));
@@ -1185,6 +1515,407 @@
       localStorage.setItem('daily_notes_db', JSON.stringify(notes));
       localStorage.setItem('daily_note_folders_db', JSON.stringify(noteFolders));
     }
+
+    function saveData() {
+      saveLocalOnly();
+      localStorage.setItem('daily_has_local_edits', '1');
+      if (cloudSyncKey) {
+        cloudSyncDirty = true;
+        scheduleCloudPush();
+      }
+    }
+
+    function scheduleCloudPush(delayMs = 800) {
+      if (!cloudSyncKey) return;
+      if (cloudPushTimer) clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        cloudPushTimer = null;
+        pushToSupabase(true);
+      }, delayMs);
+    }
+
+    function renderAllAppViews() {
+      renderTodayList();
+      renderWeeklyTab();
+      renderNotesTab();
+      renderCalendarTab();
+      renderHabitsTab();
+      renderDashboardTab();
+      renderSettingsTab();
+    }
+
+    function applyCloudRow(row) {
+      if (!row) return;
+      if (Array.isArray(row.activities)) activities = row.activities;
+      if (Array.isArray(row.categories) && row.categories.length > 0) categories = row.categories;
+      if (Array.isArray(row.routines)) routines = row.routines;
+      if (row.weekly_template && typeof row.weekly_template === 'object') weeklyTemplate = row.weekly_template;
+      if (Array.isArray(row.notes)) notes = row.notes;
+      if (Array.isArray(row.note_folders) && row.note_folders.length > 0) noteFolders = row.note_folders;
+
+      if (activeFolderId !== 'all' && !noteFolders.some(f => f.id === activeFolderId)) {
+        activeFolderId = 'all';
+      }
+      if (!notes.some(n => n.id === selectedNoteId)) {
+        selectedNoteId = notes.length > 0 ? notes[0].id : null;
+      }
+
+      lastCloudUpdatedAt = row.updated_at || new Date().toISOString();
+      localStorage.setItem('daily_cloud_last_updated_at', lastCloudUpdatedAt);
+      localStorage.setItem('daily_has_local_edits', '1');
+      cloudSyncDirty = false;
+      saveLocalOnly();
+      renderAllAppViews();
+    }
+
+    function formatSupabaseErrorMessage(error) {
+      const msg = (error && (error.message || error.details || error.hint)) ? String(error.message || error.details) : String(error || '');
+      if (/get_habitflow_sync|upsert_habitflow_sync|PGRST202|42883/i.test(msg)) {
+        return 'Tabel/Fungsi SQL belum dibuat di Supabase. Buka Settings -> SQL Setup Tabel Supabase lalu jalankan di SQL Editor.';
+      }
+      if (/Failed to fetch|NetworkError|fetch/i.test(msg)) {
+        return 'Gagal terhubung ke server Supabase. Periksa koneksi internet.';
+      }
+      return 'Gagal sinkronisasi Supabase: ' + msg;
+    }
+
+    async function pushToSupabase(silent = false) {
+      if (!cloudSyncKey) return false;
+      const sb = getSupabaseClient();
+      if (!sb) {
+        updateCloudSyncUI('error');
+        if (!silent) alert('Library Supabase belum termuat. Coba refresh halaman.');
+        return false;
+      }
+
+      isCloudSyncing = true;
+      updateCloudSyncUI('syncing');
+
+      try {
+        const { data, error } = await sb.rpc('upsert_habitflow_sync', {
+          p_sync_key: cloudSyncKey,
+          p_activities: activities,
+          p_categories: categories,
+          p_routines: routines,
+          p_weekly_template: weeklyTemplate,
+          p_notes: notes,
+          p_note_folders: noteFolders
+        });
+
+        if (error) throw error;
+
+        lastCloudUpdatedAt = data || new Date().toISOString();
+        localStorage.setItem('daily_cloud_last_updated_at', lastCloudUpdatedAt);
+        cloudSyncDirty = false;
+        isCloudSyncing = false;
+        updateCloudSyncUI('synced');
+
+        const noteInd = document.getElementById('note-save-indicator');
+        if (noteInd) noteInd.innerHTML = `<span>☁️</span> Tersimpan di Cloud`;
+
+        if (!silent) showToast('Semua data berhasil diupload ke Cloud! ☁️', '☁️');
+        return true;
+      } catch (err) {
+        console.error('Supabase push error:', err);
+        isCloudSyncing = false;
+        updateCloudSyncUI('error');
+        if (!silent) alert(formatSupabaseErrorMessage(err));
+        return false;
+      }
+    }
+
+    async function pullFromSupabase(silent = false) {
+      if (!cloudSyncKey) return false;
+      const sb = getSupabaseClient();
+      if (!sb) {
+        updateCloudSyncUI('error');
+        if (!silent) alert('Library Supabase belum termuat. Coba refresh halaman.');
+        return false;
+      }
+
+      isCloudSyncing = true;
+      updateCloudSyncUI('syncing');
+
+      try {
+        const { data, error } = await sb.rpc('get_habitflow_sync', { p_sync_key: cloudSyncKey });
+        if (error) throw error;
+
+        isCloudSyncing = false;
+        if (Array.isArray(data) && data.length > 0) {
+          const row = data[0];
+          const isNewer = !lastCloudUpdatedAt || row.updated_at !== lastCloudUpdatedAt;
+          if (!silent || isNewer) {
+            applyCloudRow(row);
+            if (silent && isNewer) {
+              showToast('Data diperbarui dari Cloud Supabase ☁️', '☁️');
+            } else if (!silent) {
+              showToast('Data terbaru berhasil ditarik dari Cloud! ☁️', '☁️');
+            }
+          }
+          updateCloudSyncUI('synced');
+          return true;
+        } else {
+          // Belum ada baris di cloud untuk key ini -> upload data lokal sekarang
+          updateCloudSyncUI('synced');
+          if (!silent) {
+            await pushToSupabase(false);
+          }
+          return true;
+        }
+      } catch (err) {
+        console.error('Supabase pull error:', err);
+        isCloudSyncing = false;
+        updateCloudSyncUI('error');
+        if (!silent) alert(formatSupabaseErrorMessage(err));
+        return false;
+      }
+    }
+
+    async function connectWithSyncKey(rawKey) {
+      const cleanKey = (rawKey || '').trim().toLowerCase();
+      if (cleanKey.length < 4) {
+        alert('Kode Sinkronisasi minimal 4 karakter (huruf atau angka).');
+        return;
+      }
+
+      const sb = getSupabaseClient();
+      if (!sb) {
+        alert('Library Supabase gagal dimuat. Pastikan koneksi internet aktif lalu refresh halaman.');
+        return;
+      }
+
+      updateCloudSyncUI('syncing');
+
+      try {
+        const { data, error } = await sb.rpc('get_habitflow_sync', { p_sync_key: cleanKey });
+        if (error) throw error;
+
+        const prevKey = cloudSyncKey;
+        const hasLocalEdits = localStorage.getItem('daily_has_local_edits') === '1';
+
+        if (Array.isArray(data) && data.length > 0) {
+          const row = data[0];
+          if (hasLocalEdits && prevKey !== cleanKey) {
+            const proceed = confirm(
+              `Data ditemukan di Cloud untuk kode "${cleanKey}" (update: ${formatSyncTimeLabel(row.updated_at)}).\n\n` +
+              `Klik OK untuk MUAT data dari Cloud ke perangkat ini.\n` +
+              `Klik Cancel jika Anda ingin membatalkan atau mengupload data lokal.`
+            );
+            if (!proceed) {
+              cloudSyncKey = cleanKey;
+              localStorage.setItem('daily_cloud_sync_key', cloudSyncKey);
+              updateCloudSyncUI('synced');
+              showToast(`Terhubung ke "${cleanKey}". Klik "Upload Lokal" jika ingin menimpa Cloud.`, '☁️');
+              return;
+            }
+          }
+
+          cloudSyncKey = cleanKey;
+          localStorage.setItem('daily_cloud_sync_key', cloudSyncKey);
+          applyCloudRow(row);
+          updateCloudSyncUI('synced');
+          closeCloudSyncModal();
+          showToast(`Terhubung! Data "${cleanKey}" dimuat dari Cloud ☁️`, '☁️');
+        } else {
+          cloudSyncKey = cleanKey;
+          localStorage.setItem('daily_cloud_sync_key', cloudSyncKey);
+          const ok = await pushToSupabase(true);
+          if (ok) {
+            updateCloudSyncUI('synced');
+            closeCloudSyncModal();
+            showToast(`Kode "${cleanKey}" aktif & semua data tersimpan ke Cloud! ☁️`, '☁️');
+          }
+        }
+      } catch (err) {
+        console.error('Connect error:', err);
+        updateCloudSyncUI('error');
+        alert(formatSupabaseErrorMessage(err));
+      }
+    }
+
+    function openCloudSyncModal() {
+      const modal = document.getElementById('modal-cloud-sync');
+      const input = document.getElementById('modal-sync-key-input');
+      if (input) input.value = cloudSyncKey || '';
+      updateCloudSyncUI();
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeCloudSyncModal() {
+      const modal = document.getElementById('modal-cloud-sync');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function connectSyncKeyFromModal() {
+      const val = document.getElementById('modal-sync-key-input')?.value || '';
+      connectWithSyncKey(val);
+    }
+
+    function connectSyncKeyFromSettings() {
+      const val = document.getElementById('settings-sync-key')?.value || '';
+      connectWithSyncKey(val);
+    }
+
+    function generateRandomSyncKey(targetInputId) {
+      const adj = ['focus', 'habit', 'zen', 'flow', 'daily', 'sync', 'note'];
+      const word = adj[Math.floor(Math.random() * adj.length)];
+      const num = Math.floor(1000 + Math.random() * 9000);
+      const code = `${word}-${num}`;
+      const el = document.getElementById(targetInputId);
+      if (el) el.value = code;
+    }
+
+    function copyCurrentSyncKey() {
+      if (!cloudSyncKey) return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(cloudSyncKey).then(() => {
+          showToast(`Kode "${cloudSyncKey}" disalin ke clipboard! 📋`, '📋');
+        });
+      }
+    }
+
+    function copySetupSQL() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(HABITFLOW_SCHEMA_SQL).then(() => {
+          showToast('Kode SQL berhasil disalin! Jalankan di Supabase SQL Editor.', '📋');
+        });
+      }
+    }
+
+    function disconnectCloudSync() {
+      if (!confirm('Putuskan sinkronisasi Cloud di perangkat ini? (Data di Cloud dan perangkat ini tetap aman, hanya tidak sinkron otomatis lagi).')) {
+        return;
+      }
+      if (cloudPushTimer) {
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = null;
+      }
+      cloudSyncKey = '';
+      lastCloudUpdatedAt = '';
+      cloudSyncDirty = false;
+      localStorage.removeItem('daily_cloud_sync_key');
+      localStorage.removeItem('daily_cloud_last_updated_at');
+      const mInput = document.getElementById('modal-sync-key-input');
+      const sInput = document.getElementById('settings-sync-key');
+      if (mInput) mInput.value = '';
+      if (sInput) sInput.value = '';
+      updateCloudSyncUI('disconnected');
+      showToast('Koneksi Cloud diputuskan (Mode Lokal aktif).', '🔌');
+    }
+
+    function syncNowManual() {
+      if (!cloudSyncKey) {
+        openCloudSyncModal();
+        return;
+      }
+      if (cloudSyncDirty) {
+        pushToSupabase(false);
+      } else {
+        pullFromSupabase(false);
+      }
+    }
+
+    function forcePushCloud() {
+      if (!cloudSyncKey) {
+        openCloudSyncModal();
+        return;
+      }
+      if (confirm('Upload & timpa data Cloud dengan data yang ada di perangkat ini sekarang?')) {
+        pushToSupabase(false);
+      }
+    }
+
+    function saveSupabaseProjectFromSettings() {
+      const url = normalizeSupabaseUrl(document.getElementById('settings-sb-url')?.value || '');
+      const key = (document.getElementById('settings-sb-key')?.value || '').trim();
+      if (!url || !key) {
+        alert('URL dan Key Supabase tidak boleh kosong!');
+        return;
+      }
+      localStorage.setItem('daily_cloud_sb_url', url);
+      localStorage.setItem('daily_cloud_sb_key', key);
+      cachedSbClient = null;
+      showToast('Konfigurasi Project Supabase disimpan! ✓', '✓');
+      if (cloudSyncKey) pullFromSupabase(true);
+    }
+
+    function resetSupabaseProjectDefaults() {
+      localStorage.removeItem('daily_cloud_sb_url');
+      localStorage.removeItem('daily_cloud_sb_key');
+      cachedSbClient = null;
+      const urlEl = document.getElementById('settings-sb-url');
+      const keyEl = document.getElementById('settings-sb-key');
+      if (urlEl) urlEl.value = DEFAULT_SUPABASE_URL;
+      if (keyEl) keyEl.value = DEFAULT_SUPABASE_KEY;
+      showToast('Konfigurasi Supabase dikembalikan ke default.', '✓');
+    }
+
+    function flushDirtyCloudSyncOnExit() {
+      if (!cloudSyncKey || !cloudSyncDirty) return;
+      if (cloudPushTimer) {
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = null;
+      }
+      const { url, key } = getActiveSupabaseConfig();
+      if (!url || !key) return;
+      const headers = {
+        'Content-Type': 'application/json',
+        'apikey': key
+      };
+      if (key.startsWith('eyJ')) {
+        headers['Authorization'] = `Bearer ${key}`;
+      }
+      try {
+        fetch(`${url}/rest/v1/rpc/upsert_habitflow_sync`, {
+          method: 'POST',
+          headers,
+          keepalive: true,
+          body: JSON.stringify({
+            p_sync_key: cloudSyncKey,
+            p_activities: activities,
+            p_categories: categories,
+            p_routines: routines,
+            p_weekly_template: weeklyTemplate,
+            p_notes: notes,
+            p_note_folders: noteFolders
+          })
+        }).then(res => res.ok ? res.json() : null).then(ts => {
+          if (ts) {
+            lastCloudUpdatedAt = ts;
+            localStorage.setItem('daily_cloud_last_updated_at', ts);
+            cloudSyncDirty = false;
+            updateCloudSyncUI('synced');
+          }
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    window.addEventListener('pagehide', flushDirtyCloudSyncOnExit);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        flushDirtyCloudSyncOnExit();
+      } else if (document.visibilityState === 'visible' && cloudSyncKey && !cloudSyncDirty && !isCloudSyncing) {
+        const nowMs = Date.now();
+        if (nowMs - lastBackgroundPullCheck > 5000) {
+          lastBackgroundPullCheck = nowMs;
+          pullFromSupabase(true);
+        }
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (cloudSyncKey && !cloudSyncDirty && !isCloudSyncing) {
+        const nowMs = Date.now();
+        if (nowMs - lastBackgroundPullCheck > 5000) {
+          lastBackgroundPullCheck = nowMs;
+          pullFromSupabase(true);
+        }
+      }
+    });
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && cloudSyncKey && !cloudSyncDirty && !isCloudSyncing) {
+        pullFromSupabase(true);
+      }
+    }, 30000);
 
     function showToast(msg, icon = '✓') {
       const toast = document.getElementById('toast');
@@ -2797,6 +3528,15 @@
     // TAB 5: SETTINGS & BACKUP/RESTORE
     // ========================================================
     function renderSettingsTab() {
+      const cfg = getActiveSupabaseConfig();
+      const sbUrlEl = document.getElementById('settings-sb-url');
+      const sbKeyEl = document.getElementById('settings-sb-key');
+      const sqlEl = document.getElementById('settings-sql-preview');
+      if (sbUrlEl) sbUrlEl.value = cfg.url;
+      if (sbKeyEl) sbKeyEl.value = cfg.key;
+      if (sqlEl) sqlEl.value = HABITFLOW_SCHEMA_SQL;
+      updateCloudSyncUI();
+
       const list = document.getElementById('settings-cat-list');
       if (!list) return;
       list.innerHTML = '';
@@ -2919,6 +3659,11 @@
       renderWeeklyTab();
       renderNotesTab();
       renderDashboardTab();
+      renderSettingsTab();
+      updateCloudSyncUI(cloudSyncKey ? 'idle' : 'disconnected');
+      if (cloudSyncKey) {
+        pullFromSupabase(true);
+      }
     };
   </script>
 </body>
