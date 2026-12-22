@@ -1212,32 +1212,46 @@
           </div>
         </div>
         <div>
-          <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center justify-between mb-1 gap-2 flex-wrap">
             <label class="block text-xs font-medium text-zinc-600">Kategori</label>
-            <button type="button" onclick="toggleInlineAddCategory()" class="text-[11px] font-semibold text-zinc-800 hover:text-black flex items-center gap-1 hover:underline">
-              <span>+</span> Buat Kategori Baru
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openEditSelectedCategoryInline()" class="text-[11px] font-semibold text-zinc-600 hover:text-zinc-900 hover:underline" title="Edit kategori yang sedang dipilih">
+                ✏️ Edit
+              </button>
+              <button type="button" onclick="deleteSelectedCategoryInline()" class="text-[11px] font-semibold text-rose-600 hover:text-rose-800 hover:underline" title="Hapus kategori yang sedang dipilih">
+                🗑️ Hapus
+              </button>
+              <button type="button" onclick="toggleInlineAddCategory()" class="text-[11px] font-semibold text-zinc-900 hover:text-black flex items-center gap-0.5 hover:underline">
+                <span>+</span> Buat Baru
+              </button>
+            </div>
           </div>
           <select id="modal-kategori" class="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:bg-white">
             <!-- Render via JS -->
           </select>
 
-          <!-- Inline Box: Tambah Kategori Manual -->
+          <!-- Inline Box: Tambah / Edit Kategori Manual -->
           <div id="inline-category-box" class="hidden mt-2 p-3 bg-zinc-50 border border-zinc-200/90 rounded-2xl space-y-2.5 shadow-sm">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-zinc-800 tracking-tight">Tambah Kategori Manual</span>
-              <button type="button" onclick="toggleInlineAddCategory()" class="text-zinc-400 hover:text-zinc-700 text-xs font-bold">✕</button>
+              <span id="inline-cat-title" class="text-xs font-bold text-zinc-800 tracking-tight">Tambah Kategori Manual</span>
+              <button type="button" onclick="closeInlineCategoryBox()" class="text-zinc-400 hover:text-zinc-700 text-xs font-bold">✕</button>
             </div>
-            <input type="text" id="inline-cat-name" placeholder="Nama kategori baru (misal: Ibadah / Project)" class="w-full p-2 text-xs bg-white border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-900">
+            <input type="text" id="inline-cat-name" placeholder="Nama kategori (misal: Ibadah / Project)" class="w-full p-2 text-xs bg-white border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-900">
             <div>
               <label class="block text-[10px] text-zinc-500 font-medium mb-1">Pilih Warna Badge:</label>
               <div id="inline-cat-colors" class="flex flex-wrap gap-1.5">
                 <!-- Color options rendered via JS -->
               </div>
             </div>
-            <button type="button" onclick="saveInlineCategory()" class="w-full py-2 bg-black hover:bg-zinc-800 text-white rounded-xl text-xs font-medium transition shadow-sm">
+            <button type="button" id="inline-cat-submit-btn" onclick="saveInlineCategory()" class="w-full py-2 bg-black hover:bg-zinc-800 text-white rounded-xl text-xs font-medium transition shadow-sm">
               ✓ Simpan & Pilih Kategori Ini
             </button>
+            <div class="pt-2 border-t border-zinc-200/70 space-y-1.5">
+              <p class="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Kelola Kategori Tersimpan:</p>
+              <div id="inline-cat-manage-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
           </div>
         </div>
         <div>
@@ -3967,16 +3981,138 @@ notify pgrst, 'reload schema';`;
 
     let selectedInlineColorIndex = 0;
     let selectedSettingColorIndex = 0;
+    let editingInlineCatIndex = -1; // -1 = Tambah baru, >=0 = Edit index
+
+    function renameCategoryInAppData(oldName, newName) {
+      if (!oldName || !newName || oldName === newName) return;
+      activities.forEach(a => {
+        if (a.kategori === oldName) a.kategori = newName;
+      });
+      routines.forEach(r => {
+        if (r.kategori === oldName) r.kategori = newName;
+      });
+      Object.keys(weeklyTemplate).forEach(dayKey => {
+        (weeklyTemplate[dayKey] || []).forEach(item => {
+          if (item.kategori === oldName) item.kategori = newName;
+        });
+      });
+    }
+
+    function refreshAllCategoryConsumers() {
+      populateCategorySelect('modal-kategori');
+      populateCategorySelect('new-template-cat');
+      populateCategorySelect('tpl-add-cat');
+      renderTodayList();
+      renderWeeklyTab();
+      renderHabitsTab();
+      renderCalendarTab();
+      renderDashboardTab();
+      renderSettingsTab();
+    }
+
+    function closeInlineCategoryBox() {
+      editingInlineCatIndex = -1;
+      const box = document.getElementById('inline-category-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function openInlineCategoryBoxForAdd() {
+      editingInlineCatIndex = -1;
+      selectedInlineColorIndex = 0;
+      const box = document.getElementById('inline-category-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      document.getElementById('inline-cat-title').innerText = 'Tambah Kategori Manual';
+      document.getElementById('inline-cat-submit-btn').innerText = '✓ Simpan & Pilih Kategori Ini';
+      document.getElementById('inline-cat-name').value = '';
+      renderInlineColorOptions();
+      renderInlineManageCategories();
+      document.getElementById('inline-cat-name').focus();
+    }
 
     function toggleInlineAddCategory() {
       const box = document.getElementById('inline-category-box');
       if (!box) return;
-      box.classList.toggle('hidden');
-      if (!box.classList.contains('hidden')) {
-        renderInlineColorOptions();
-        document.getElementById('inline-cat-name').value = '';
-        document.getElementById('inline-cat-name').focus();
+      if (box.classList.contains('hidden') || editingInlineCatIndex !== -1) {
+        openInlineCategoryBoxForAdd();
+      } else {
+        closeInlineCategoryBox();
       }
+    }
+
+    function openEditCategoryInlineByIndex(idx) {
+      const cat = categories[idx];
+      if (!cat) return;
+      editingInlineCatIndex = idx;
+      const colorIdx = categoryColorPresets.findIndex(p => p.class === cat.color);
+      selectedInlineColorIndex = colorIdx >= 0 ? colorIdx : 0;
+
+      const box = document.getElementById('inline-category-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      document.getElementById('inline-cat-title').innerText = `Edit Kategori "${cat.name}"`;
+      document.getElementById('inline-cat-submit-btn').innerText = '✓ Simpan Perubahan Kategori';
+      document.getElementById('inline-cat-name').value = cat.name;
+      renderInlineColorOptions();
+      renderInlineManageCategories();
+      document.getElementById('inline-cat-name').focus();
+    }
+
+    function openEditSelectedCategoryInline() {
+      const selectedName = document.getElementById('modal-kategori')?.value;
+      const idx = categories.findIndex(c => c.name === selectedName);
+      if (idx === -1) {
+        alert('Pilih kategori yang ingin diedit terlebih dahulu.');
+        return;
+      }
+      openEditCategoryInlineByIndex(idx);
+    }
+
+    function deleteCategoryByIndexInline(idx) {
+      if (categories.length <= 1) {
+        alert('Minimal harus ada 1 kategori tersisa.');
+        return;
+      }
+      const cat = categories[idx];
+      if (!cat) return;
+      if (!confirm(`Hapus kategori "${cat.name}"?`)) return;
+
+      const deletedName = cat.name;
+      categories.splice(idx, 1);
+      if (editingInlineCatIndex === idx) {
+        editingInlineCatIndex = -1;
+        closeInlineCategoryBox();
+      } else if (editingInlineCatIndex > idx) {
+        editingInlineCatIndex--;
+      }
+
+      saveData();
+      refreshAllCategoryConsumers();
+      renderInlineManageCategories();
+      showToast(`Kategori "${deletedName}" dihapus.`, '✓');
+    }
+
+    function deleteSelectedCategoryInline() {
+      const selectedName = document.getElementById('modal-kategori')?.value;
+      const idx = categories.findIndex(c => c.name === selectedName);
+      if (idx === -1) return;
+      deleteCategoryByIndexInline(idx);
+    }
+
+    function renderInlineManageCategories() {
+      const container = document.getElementById('inline-cat-manage-list');
+      if (!container) return;
+      container.innerHTML = '';
+      categories.forEach((c, idx) => {
+        const chip = document.createElement('div');
+        chip.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border border-zinc-900/15 ${c.color}`;
+        chip.innerHTML = `
+          <span>${c.name}</span>
+          <button type="button" onclick="openEditCategoryInlineByIndex(${idx})" title="Edit" class="hover:opacity-70 ml-0.5">✏️</button>
+          ${categories.length > 1 ? `<button type="button" onclick="deleteCategoryByIndexInline(${idx})" title="Hapus" class="hover:text-red-600 font-bold">✕</button>` : ''}
+        `;
+        container.appendChild(chip);
+      });
     }
 
     function renderInlineColorOptions() {
@@ -4002,23 +4138,45 @@ notify pgrst, 'reload schema';`;
         alert('Nama kategori tidak boleh kosong!');
         return;
       }
-      
+
+      const colorClass = categoryColorPresets[selectedInlineColorIndex].class;
+
+      // Mode Edit Kategori
+      if (editingInlineCatIndex >= 0 && categories[editingInlineCatIndex]) {
+        const duplicate = categories.find((c, i) => i !== editingInlineCatIndex && c.name.toLowerCase() === name.toLowerCase());
+        if (duplicate) {
+          alert(`Kategori "${duplicate.name}" sudah ada! Gunakan nama lain.`);
+          return;
+        }
+        const oldName = categories[editingInlineCatIndex].name;
+        categories[editingInlineCatIndex].name = name;
+        categories[editingInlineCatIndex].color = colorClass;
+        renameCategoryInAppData(oldName, name);
+        saveData();
+
+        refreshAllCategoryConsumers();
+        document.getElementById('modal-kategori').value = name;
+        closeInlineCategoryBox();
+        showToast(`Kategori "${oldName}" diperbarui menjadi "${name}"!`, '✓');
+        return;
+      }
+
+      // Mode Tambah Baru
       const existing = categories.find(c => c.name.toLowerCase() === name.toLowerCase());
       if (existing) {
         populateCategorySelect('modal-kategori');
         document.getElementById('modal-kategori').value = existing.name;
-        toggleInlineAddCategory();
+        closeInlineCategoryBox();
         showToast(`Kategori "${existing.name}" sudah ada & langsung dipilih!`, '✓');
         return;
       }
 
-      const colorClass = categoryColorPresets[selectedInlineColorIndex].class;
       categories.push({ name: name, color: colorClass });
-      saveData(); // Tersimpan permanen ke localStorage
+      saveData();
 
-      populateCategorySelect('modal-kategori');
+      refreshAllCategoryConsumers();
       document.getElementById('modal-kategori').value = name;
-      toggleInlineAddCategory();
+      closeInlineCategoryBox();
       showToast(`Kategori "${name}" disimpan permanen!`, '✓');
     }
 
@@ -4361,7 +4519,10 @@ notify pgrst, 'reload schema';`;
         row.className = "flex items-center justify-between p-2.5 bg-zinc-50 rounded-xl text-xs";
         row.innerHTML = `
           <span class="px-3 py-1 rounded-full ${c.color} font-medium">${c.name}</span>
-          ${categories.length > 1 ? `<button onclick="deleteCategory(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1" title="Hapus">✕</button>` : '<span class="text-[10px] text-zinc-400">Minimal 1</span>'}
+          <div class="flex items-center gap-1.5">
+            <button onclick="editCategoryFromSettings(${idx})" class="text-zinc-500 hover:text-zinc-900 font-semibold px-1.5 py-0.5 rounded hover:bg-zinc-200/70" title="Edit nama kategori">✏️ Edit</button>
+            ${categories.length > 1 ? `<button onclick="deleteCategory(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1" title="Hapus">✕</button>` : '<span class="text-[10px] text-zinc-400">Minimal 1</span>'}
+          </div>
         `;
         list.appendChild(row);
       });
@@ -4404,12 +4565,39 @@ notify pgrst, 'reload schema';`;
       showToast(`Kategori "${name}" disimpan permanen!`, '✓');
     }
 
+    function editCategoryFromSettings(idx) {
+      const cat = categories[idx];
+      if (!cat) return;
+      const newName = prompt(`Ubah nama kategori "${cat.name}":`, cat.name);
+      if (newName === null) return;
+      const cleanName = newName.trim();
+      if (!cleanName) {
+        alert('Nama kategori tidak boleh kosong!');
+        return;
+      }
+      const duplicate = categories.find((c, i) => i !== idx && c.name.toLowerCase() === cleanName.toLowerCase());
+      if (duplicate) {
+        alert(`Kategori "${duplicate.name}" sudah ada!`);
+        return;
+      }
+      const oldName = cat.name;
+      cat.name = cleanName;
+      renameCategoryInAppData(oldName, cleanName);
+      saveData();
+      refreshAllCategoryConsumers();
+      showToast(`Kategori "${oldName}" diubah menjadi "${cleanName}"!`, '✓');
+    }
+
     function deleteCategory(idx) {
+      if (categories.length <= 1) {
+        alert('Minimal harus ada 1 kategori tersisa.');
+        return;
+      }
       if (confirm(`Hapus kategori "${categories[idx].name}"?`)) {
         const deletedName = categories[idx].name;
         categories.splice(idx, 1);
         saveData();
-        renderSettingsTab();
+        refreshAllCategoryConsumers();
         showToast(`Kategori "${deletedName}" dihapus.`, '✓');
       }
     }
