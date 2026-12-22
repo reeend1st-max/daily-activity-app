@@ -4110,11 +4110,9 @@ notify pgrst, 'reload schema';`;
         const catObj = categories.find(c => c.name === r.kategori) || { name: r.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
 
         const card = document.createElement('div');
-        const tabColors = ['nb-tab-yellow', 'nb-tab-mint', 'nb-tab-pink', 'nb-tab-blue'];
-        const tabCls = tabColors[idx % tabColors.length];
         card.className = "nb-card flex items-center justify-between p-4 transition";
         card.innerHTML = `
-          <div class="nb-tab ${tabCls}"></div>
+          <div class="nb-tab nb-tab-yellow"></div>
           <div class="flex items-center gap-3">
             <span class="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>
             <div>
@@ -4124,7 +4122,7 @@ notify pgrst, 'reload schema';`;
           </div>
           <div class="flex items-center gap-2">
             <span class="px-3 py-1 rounded-full text-xs font-semibold border border-zinc-900/20 ${catObj.color}">${catObj.name}</span>
-            <button onclick="deleteRoutineTemplate(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1 text-xs">✕</button>
+            <button onclick="deleteRoutineTemplate(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1 text-xs focus:outline-none">✕</button>
           </div>
         `;
         container.appendChild(card);
