@@ -451,28 +451,35 @@
           <button onclick="toggleMobileSidebar(false)" class="md:hidden w-7 h-7 rounded-lg bg-white border border-zinc-300 flex items-center justify-center text-xs font-bold text-zinc-600">✕</button>
         </div>
 
-        <!-- Vertical Menu -->
+        <!-- Vertical Menu (Modern SVG Icons) -->
         <nav class="space-y-1">
           <button id="nav-today" onclick="switchTab('today'); toggleMobileSidebar(false);" class="nb-nav-item nb-nav-active">
-            <span>📅</span> <span>Ringkasan Hari Ini</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <span>Ringkasan Hari Ini</span>
           </button>
           <button id="nav-weekly" onclick="switchTab('weekly'); toggleMobileSidebar(false);" class="nb-nav-item">
-            <span>📆</span> <span>Jadwal Mingguan</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+            <span>Jadwal Mingguan</span>
           </button>
           <button id="nav-notes" onclick="switchTab('notes'); toggleMobileSidebar(false);" class="nb-nav-item">
-            <span>📝</span> <span>Catatan & Ide</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span>Catatan & Ide</span>
           </button>
           <button id="nav-calendar" onclick="switchTab('calendar'); toggleMobileSidebar(false);" class="nb-nav-item">
-            <span>🗓️</span> <span>Kalender</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>Kalender</span>
           </button>
           <button id="nav-habits" onclick="switchTab('habits'); toggleMobileSidebar(false);" class="nb-nav-item">
-            <span>☑️</span> <span>Rutinitas</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Rutinitas</span>
           </button>
           <button id="nav-progress" onclick="switchTab('progress'); toggleMobileSidebar(false);" class="nb-nav-item">
-            <span>📊</span> <span>Analisis Progress</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span>Analisis Progress</span>
           </button>
           <button id="nav-settings" onclick="switchTab('settings'); toggleMobileSidebar(false);" class="nb-nav-item">
-            <span>⚙️</span> <span>Pengaturan</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Pengaturan</span>
           </button>
         </nav>
       </div>
@@ -513,25 +520,23 @@
     </aside>
 
     <!-- MAIN CONTENT (FITS FULL REMAINING SCREEN HEIGHT & WIDTH) -->
-    <main class="flex-1 bg-[#FBF9F4] px-4 sm:px-7 lg:px-10 py-5 sm:py-7 overflow-y-auto min-h-0">
+    <main class="flex-1 bg-[#FBF9F4] px-2.5 sm:px-5 lg:px-7 py-3 sm:py-5 overflow-y-auto min-h-0">
         
         <!-- SECTION 1: TODAY / MY DAY (DEFAULT) -->
-        <div id="view-today" class="max-w-4xl mx-auto w-full space-y-5 pb-8">
+        <div id="view-today" class="w-full space-y-3 sm:space-y-4 pb-6">
           
           <!-- Minimalist Header: Title + Date Navigation -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 id="page-title-date" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
-                  Today — ...
-                </h1>
-                <span id="badge-view-status" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#CBEAD5] text-zinc-900 border border-zinc-900">
-                  Hari Lalu (Otomatis Selesai)
-                </span>
-              </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="page-title-date" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900">
+                Today — ...
+              </h1>
+              <span id="badge-view-status" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#CBEAD5] text-zinc-900 border border-zinc-900">
+                Hari Lalu (Otomatis Selesai)
+              </span>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
               <div class="inline-flex items-center nb-pill p-0.5 gap-0.5">
                 <button onclick="changeViewDate(-1)" title="Hari Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">◀</button>
                 <button onclick="resetToToday()" id="btn-quick-today" title="Kembali ke Hari Ini" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F5E1A4] text-zinc-900 transition hidden">Hari Ini</button>
@@ -539,46 +544,54 @@
               </div>
 
               <div class="flex items-center gap-1.5 nb-pill px-2.5 py-1 text-xs">
-                <span>📅</span>
-                <input type="date" id="quick-date-picker" onchange="onQuickDatePickerChange(this.value)" class="bg-transparent text-xs font-mono font-semibold text-zinc-800 focus:outline-none">
+                <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <input type="date" id="quick-date-picker" onchange="onQuickDatePickerChange(this.value)" class="bg-transparent text-[11px] sm:text-xs font-mono font-semibold text-zinc-800 focus:outline-none">
               </div>
 
-              <button onclick="toggleSearch()" title="Cari aktivitas" class="nb-pill w-8 h-8 flex items-center justify-center text-xs font-semibold">
-                🔍
+              <button onclick="toggleSearch()" title="Cari aktivitas" class="nb-pill w-8 h-8 flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
               </button>
             </div>
           </div>
 
           <!-- Search Input (Hidden by default, togglable) -->
           <div id="search-bar-container" class="hidden">
-            <input type="text" id="today-search" oninput="renderTodayList()" placeholder="Ketik untuk mencari aktivitas, catatan, atau kategori..." class="w-full px-4 py-2.5 bg-white border border-zinc-900 rounded-xl text-xs sm:text-sm focus:outline-none">
+            <input type="text" id="today-search" oninput="renderTodayList()" placeholder="Ketik untuk mencari aktivitas, catatan, atau kategori..." class="w-full px-3.5 py-2 bg-white border border-zinc-900 rounded-xl text-xs sm:text-sm focus:outline-none">
           </div>
 
-          <!-- Sleek 1-Row Compact KPI Strip -->
-          <div class="nb-card-soft grid grid-cols-4 divide-x divide-zinc-200/80 py-3 px-2">
-            <div class="flex items-center justify-center gap-2.5 px-2">
-              <span class="w-7 h-7 rounded-lg bg-[#F5E1A4] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">📌</span>
+          <!-- Sleek Compact KPI Strip (Responsive 2x2 on Phone, 4-col on Tablet/Laptop) -->
+          <div class="nb-card-soft grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-0 sm:divide-x divide-zinc-200/80 p-2.5 sm:py-3 sm:px-2">
+            <div class="flex items-center gap-2 sm:justify-center px-1.5 sm:px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#F5E1A4] border border-zinc-900/80 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
               <div class="min-w-0">
-                <p class="text-[10px] font-medium text-zinc-500 truncate">Belum</p>
+                <p class="text-[10px] font-medium text-zinc-500 truncate">Belum Selesai</p>
                 <p id="kpi-today-pending" class="text-base sm:text-lg font-extrabold text-zinc-900 leading-tight">0</p>
               </div>
             </div>
-            <div class="flex items-center justify-center gap-2.5 px-2">
-              <span class="w-7 h-7 rounded-lg bg-[#CBEAD5] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">✓</span>
+            <div class="flex items-center gap-2 sm:justify-center px-1.5 sm:px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#CBEAD5] border border-zinc-900/80 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
               <div class="min-w-0">
                 <p class="text-[10px] font-medium text-zinc-500 truncate">Selesai</p>
                 <p id="kpi-today-done" class="text-base sm:text-lg font-extrabold text-emerald-800 leading-tight">0</p>
               </div>
             </div>
-            <div class="flex items-center justify-center gap-2.5 px-2">
-              <span class="w-7 h-7 rounded-lg bg-[#F5CED1] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">📋</span>
+            <div class="flex items-center gap-2 sm:justify-center px-1.5 sm:px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#F5CED1] border border-zinc-900/80 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              </span>
               <div class="min-w-0">
-                <p class="text-[10px] font-medium text-zinc-500 truncate">Total</p>
+                <p class="text-[10px] font-medium text-zinc-500 truncate">Total Tugas</p>
                 <p id="kpi-today-total" class="text-base sm:text-lg font-extrabold text-zinc-900 leading-tight">0</p>
               </div>
             </div>
-            <div class="flex items-center justify-center gap-2.5 px-2">
-              <span class="w-7 h-7 rounded-lg bg-[#CDE0F5] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">⚡</span>
+            <div class="flex items-center gap-2 sm:justify-center px-1.5 sm:px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#CDE0F5] border border-zinc-900/80 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </span>
               <div class="min-w-0">
                 <p class="text-[10px] font-medium text-zinc-500 truncate">Progress</p>
                 <p id="kpi-today-rate" class="text-base sm:text-lg font-extrabold text-zinc-900 leading-tight">0%</p>
@@ -587,14 +600,17 @@
           </div>
 
           <!-- MAIN TASK LIST CARD WITH INSTANT QUICK-ADD -->
-          <div class="nb-card p-4 sm:p-5 space-y-4">
+          <div class="nb-card p-3 sm:p-5 space-y-3 sm:space-y-4">
             <!-- Quick Add Bar -->
-            <form onsubmit="quickAddTodayTask(event)" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-              <input type="text" id="quick-add-today-input" placeholder="+ Ketik tugas baru lalu tekan Enter..." class="flex-1 min-w-[180px] px-3.5 py-2 bg-[#FBF9F4] border border-zinc-900/30 focus:border-zinc-900 focus:bg-white rounded-xl text-xs sm:text-sm focus:outline-none transition">
-              <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end">
-                <button type="submit" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3.5 py-2 text-xs font-bold shrink-0">Tambah</button>
-                <button type="button" onclick="openAddModal()" class="nb-pill px-3 py-2 text-xs font-semibold shrink-0" title="Tambah tugas dengan jam, kategori, & catatan">+ Detail</button>
-                <button type="button" onclick="openSelectRoutineModal()" class="nb-pill px-3 py-2 text-xs font-semibold shrink-0" title="Pilih dari daftar rutinitas">🔁 Rutinitas</button>
+            <form onsubmit="quickAddTodayTask(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="quick-add-today-input" placeholder="+ Ketik tugas baru lalu tekan Enter..." class="flex-1 px-3 py-2 bg-[#FBF9F4] border border-zinc-900/30 focus:border-zinc-900 focus:bg-white rounded-xl text-xs sm:text-sm focus:outline-none transition">
+              <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
+                <button type="submit" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3 py-2 text-xs font-bold text-center">Tambah</button>
+                <button type="button" onclick="openAddModal()" class="nb-pill px-3 py-2 text-xs font-semibold text-center" title="Tambah tugas dengan jam, kategori, & catatan">+ Detail</button>
+                <button type="button" onclick="openSelectRoutineModal()" class="nb-pill px-3 py-2 text-xs font-semibold flex items-center justify-center gap-1" title="Pilih dari daftar rutinitas">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <span>Rutinitas</span>
+                </button>
               </div>
             </form>
 
@@ -619,18 +635,18 @@
         </div>
 
         <!-- SECTION: WEEKLY PLANNER (PETA MINGGUAN) -->
-        <div id="view-weekly" class="max-w-7xl mx-auto w-full space-y-4 pb-8 hidden">
+        <div id="view-weekly" class="w-full space-y-3 sm:space-y-4 pb-6 hidden">
           <!-- Weekly Top Bar -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
             <div>
-              <h1 id="weekly-range-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
+              <h1 id="weekly-range-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900">
                 Jadwal Mingguan.
               </h1>
               <p class="text-xs text-zinc-500 mt-0.5" id="weekly-stat-text">Memuat jadwal mingguan...</p>
             </div>
 
             <!-- Week Switcher & Action Buttons -->
-            <div class="flex items-center flex-wrap gap-2">
+            <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
               <div class="inline-flex items-center gap-0.5 nb-pill p-0.5">
                 <button onclick="changeWeek(-1)" title="Minggu Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">◀</button>
                 <button onclick="resetToCurrentWeek()" title="Kembali ke Minggu Ini" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F5E1A4] text-zinc-900 transition">Minggu Ini</button>
@@ -638,15 +654,18 @@
               </div>
 
               <button onclick="applyWeeklyTemplateToWeek()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3 py-1.5 text-xs font-bold flex items-center gap-1" title="Terapkan template mingguan ke 7 hari ini">
-                <span>⚡</span> Terapkan
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>Terapkan</span>
               </button>
               
               <button onclick="openWeeklyTemplateModal()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1" title="Atur isi template mingguan">
-                <span>⚙️</span> Template
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                <span>Template</span>
               </button>
 
               <button onclick="saveCurrentWeekAsTemplate()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1" title="Simpan jadwal minggu ini sebagai template">
-                <span>💾</span> Simpan
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                <span>Simpan</span>
               </button>
             </div>
           </div>
@@ -669,8 +688,8 @@
           </div>
         </div>
 
-        <!-- SECTION: NOTES & KNOWLEDGE BASE (EXACT MATCH SLIDE 2 LAYOUT + NEO-BRUTALIST STYLE) -->
-        <div id="view-notes" class="max-w-7xl mx-auto w-full h-full flex flex-col hidden min-h-[460px]">
+        <!-- SECTION: NOTES & KNOWLEDGE BASE -->
+        <div id="view-notes" class="w-full h-full flex flex-col hidden min-h-[440px]">
           
           <!-- Top Bar for Notes -->
           <div class="flex items-center justify-between pb-3 shrink-0 mb-3">
@@ -696,7 +715,8 @@
               <div class="space-y-2 shrink-0">
                 <div class="flex items-center justify-between">
                   <h3 class="text-xs font-bold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>📁</span> FOLDERS
+                    <svg class="w-3.5 h-3.5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                    <span>FOLDERS</span>
                   </h3>
                   <span class="text-[10px] text-zinc-400 font-mono" id="folders-count-label">4 Folder</span>
                 </div>
@@ -719,14 +739,17 @@
               <div class="flex-1 flex flex-col min-h-0 space-y-2">
                 <div class="flex items-center justify-between">
                   <h3 class="text-xs font-bold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>📋</span> DAFTAR CATATAN
+                    <svg class="w-3.5 h-3.5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <span>DAFTAR CATATAN</span>
                   </h3>
                   <span class="text-[10px] text-zinc-400 font-medium" id="current-folder-notes-count">2 Catatan</span>
                 </div>
 
                 <!-- Search Bar -->
                 <div class="relative shrink-0">
-                  <span class="absolute inset-y-0 left-2.5 flex items-center text-xs text-zinc-400">🔍</span>
+                  <span class="absolute inset-y-0 left-2.5 flex items-center text-zinc-400">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  </span>
                   <input type="text" id="notes-search" oninput="renderNoteList()" placeholder="Cari dalam catatan..." class="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-zinc-900 transition">
                 </div>
 
@@ -818,10 +841,10 @@
         </div>
 
         <!-- SECTION 2: CALENDAR -->
-        <div id="view-calendar" class="max-w-6xl mx-auto w-full space-y-6 pb-6 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="view-calendar" class="w-full space-y-4 sm:space-y-5 pb-6 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Kalender.</h1>
+              <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900">Kalender.</h1>
               <p class="text-xs text-zinc-500 mt-0.5">Pilih tanggal untuk melihat atau menambah aktivitas di hari tersebut.</p>
             </div>
             <div class="flex items-center gap-2">
@@ -861,10 +884,10 @@
         </div>
 
         <!-- SECTION 3: HABITS (TEMPLATE RUTINITAS) -->
-        <div id="view-habits" class="max-w-5xl mx-auto w-full space-y-6 pb-6 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="view-habits" class="w-full space-y-4 sm:space-y-5 pb-6 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Rutinitas.</h1>
+              <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900">Rutinitas.</h1>
               <p class="text-xs text-zinc-500 mt-0.5">Daftar template rutinitas yang dapat Anda muat kapan saja ke hari Anda.</p>
             </div>
             <button onclick="openAddRoutineModal()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-4 py-2 text-xs font-bold">
@@ -878,10 +901,10 @@
         </div>
 
         <!-- SECTION 4: PROGRESS -->
-        <div id="view-progress" class="max-w-6xl mx-auto w-full space-y-6 pb-6 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="view-progress" class="w-full space-y-4 sm:space-y-5 pb-6 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Analisis Progress.</h1>
+              <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900">Analisis Progress.</h1>
               <p class="text-xs text-zinc-500 mt-0.5">Pantau konsistensi dan distribusi kategori aktivitas bulanan Anda.</p>
             </div>
             <div class="flex gap-2">
@@ -939,9 +962,9 @@
         </div>
 
         <!-- SECTION 5: SETTINGS -->
-        <div id="view-settings" class="max-w-5xl mx-auto w-full space-y-6 pb-8 hidden">
+        <div id="view-settings" class="w-full space-y-4 sm:space-y-5 pb-8 hidden">
           <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Pengaturan.</h1>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900">Pengaturan.</h1>
             <p class="text-xs text-zinc-500 mt-0.5">Sinkronkan database Supabase antar perangkat, atur kategori, dan kelola cadangan data.</p>
           </div>
 
@@ -3190,7 +3213,8 @@ notify pgrst, 'reload schema';`;
               <span>+</span> Tambah
             </button>
             <button onclick="openSelectRoutineModal('${dateStr}')" class="py-1.5 px-2 bg-[#F5E1A4]/75 hover:bg-[#F5E1A4] text-zinc-900 rounded-xl text-[11px] font-bold border border-zinc-900/30 transition flex items-center justify-center gap-1" title="Pilih rutinitas untuk hari ini">
-              <span>🔁</span> Rutinitas
+              <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Rutinitas</span>
             </button>
           </div>
         `;
