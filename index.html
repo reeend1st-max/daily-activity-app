@@ -228,13 +228,15 @@
     }
 
     /* ========================================================
-       NEO-BRUTALIST FOLDER-TAB DESIGN SYSTEM (KEUANGANKU STYLE)
+       MINIMALIST MODERN NEO-BRUTALIST SYSTEM (PRESERVING COLORS & THEMES)
        ======================================================== */
     :root {
       --nb-bg: #FBF9F4;
       --nb-sidebar: #F7F5EE;
       --nb-card: #FFFFFF;
       --nb-ink: #18181B;
+      --nb-border: rgba(24, 24, 27, 0.16);
+      --nb-border-strong: #18181B;
       --nb-muted: #71717A;
       --nb-yellow: #F5E1A4;
       --nb-mint: #CBEAD5;
@@ -249,33 +251,32 @@
 
     .nb-sidebar {
       background-color: var(--nb-sidebar);
-      border-right: 1.5px solid var(--nb-ink);
+      border-right: 1px solid var(--nb-border);
     }
 
     .nb-card {
       position: relative;
       background-color: var(--nb-card);
-      border: 1.5px solid var(--nb-ink);
+      border: 1px solid var(--nb-border-strong);
       border-radius: 16px;
-      box-shadow: 0 3px 0 var(--nb-ink);
+      box-shadow: 0 2px 0 rgba(24, 24, 27, 0.9);
+    }
+
+    .nb-card-soft {
+      position: relative;
+      background-color: var(--nb-card);
+      border: 1px solid var(--nb-border);
+      border-radius: 16px;
     }
 
     .nb-card-flat {
       background-color: var(--nb-card);
-      border: 1.5px solid var(--nb-ink);
+      border: 1px solid var(--nb-border);
       border-radius: 14px;
     }
 
     .nb-tab {
-      position: absolute;
-      top: -10px;
-      left: 16px;
-      width: 46px;
-      height: 10px;
-      border: 1.5px solid var(--nb-ink);
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
-      pointer-events: none;
+      display: none;
     }
     .nb-tab-yellow { background-color: var(--nb-yellow); }
     .nb-tab-mint { background-color: var(--nb-mint); }
@@ -283,21 +284,21 @@
     .nb-tab-blue { background-color: var(--nb-blue); }
 
     .nb-icon-box {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      border: 1.5px solid var(--nb-ink);
+      border: 1px solid var(--nb-border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
     .nb-pill {
-      border: 1.5px solid var(--nb-ink);
+      border: 1px solid var(--nb-border-strong);
       border-radius: 9999px;
-      background-color: #FFFFFF;
+      background-color: var(--nb-card);
       color: var(--nb-ink);
       transition: all 0.15s ease;
     }
@@ -310,14 +311,14 @@
     }
 
     .nb-btn {
-      border: 1.5px solid var(--nb-ink);
+      border: 1px solid var(--nb-border-strong);
       border-radius: 12px;
-      box-shadow: 0 2px 0 var(--nb-ink);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 1.5px 0 var(--nb-border-strong);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
     }
     .nb-btn:active {
       transform: translateY(1px);
-      box-shadow: 0 1px 0 var(--nb-ink);
+      box-shadow: 0 0.5px 0 var(--nb-border-strong);
     }
 
     .nb-nav-item {
@@ -329,8 +330,8 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 500;
-      color: #3f3f46;
-      border: 1.5px solid transparent;
+      color: #52525b;
+      border: 1px solid transparent;
       transition: all 0.14s ease;
       text-align: left;
     }
@@ -340,14 +341,14 @@
     }
     .nb-nav-active {
       background-color: var(--nb-yellow) !important;
-      border: 1.5px solid var(--nb-ink) !important;
+      border: 1px solid var(--nb-border-strong) !important;
       color: var(--nb-ink) !important;
       font-weight: 700 !important;
     }
 
     .nb-control-box {
-      background-color: #FFFFFF;
-      border: 1.5px solid var(--nb-ink);
+      background-color: var(--nb-card);
+      border: 1px solid var(--nb-border-strong);
       border-radius: 14px;
     }
 
@@ -357,21 +358,24 @@
       --nb-sidebar: #141720;
       --nb-card: #171B24;
       --nb-ink: #475569;
+      --nb-border: rgba(148, 163, 184, 0.22);
+      --nb-border-strong: #475569;
       --nb-yellow: #785A18;
       --nb-mint: #14533D;
       --nb-pink: #6B2330;
       --nb-blue: #1E3A5F;
     }
     html[data-theme="dark"] .nb-card,
+    html[data-theme="dark"] .nb-card-soft,
     html[data-theme="dark"] .nb-card-flat,
     html[data-theme="dark"] .nb-control-box,
     html[data-theme="dark"] .nb-pill,
     html[data-theme="dark"] .nb-btn {
-      border-color: #475569 !important;
+      border-color: #334155 !important;
       color: #F4F4F5 !important;
     }
     html[data-theme="dark"] .nb-card {
-      box-shadow: 0 3px 0 #020617 !important;
+      box-shadow: 0 2px 0 #020617 !important;
     }
     html[data-theme="dark"] .nb-nav-item {
       color: #CBD5E1;
@@ -512,138 +516,117 @@
     <main class="flex-1 bg-[#FBF9F4] px-4 sm:px-7 lg:px-10 py-5 sm:py-7 overflow-y-auto min-h-0">
         
         <!-- SECTION 1: TODAY / MY DAY (DEFAULT) -->
-        <div id="view-today" class="max-w-5xl mx-auto w-full space-y-6 pb-6">
+        <div id="view-today" class="max-w-4xl mx-auto w-full space-y-5 pb-8">
           
-          <!-- Page Title & Pill Controls (KeuanganKu Header Style) -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <h1 id="page-title-date" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
-                Today — ...
-              </h1>
-              <div class="flex items-center gap-2">
-                <button onclick="openAddModal()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-4 py-1.5 text-xs font-bold flex items-center gap-1.5">
-                  <span>+</span> Add Activity
-                </button>
-                <button onclick="toggleSearch()" title="Cari aktivitas" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1">
-                  <span>🔍</span> <span class="hidden sm:inline">Cari</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Pill Switcher Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="inline-flex items-center nb-pill p-0.5 gap-0.5">
-                  <button onclick="changeViewDate(-1)" title="Hari Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">◀</button>
-                  <button onclick="resetToToday()" id="btn-quick-today" title="Kembali ke Hari Ini" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F5E1A4] text-zinc-900 transition hidden">Hari Ini</button>
-                  <button onclick="changeViewDate(1)" title="Hari Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">▶</button>
-                </div>
-
-                <button onclick="openSelectRoutineModal()" class="nb-pill px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5">
-                  <span>🔁</span> Muat Rutinitas
-                </button>
-
-                <span id="badge-view-status" class="hidden text-[11px] font-bold px-3 py-1 rounded-full bg-[#CBEAD5] text-zinc-900 border-[1.5px] border-zinc-900">
+          <!-- Minimalist Header: Title + Date Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 id="page-title-date" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
+                  Today — ...
+                </h1>
+                <span id="badge-view-status" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#CBEAD5] text-zinc-900 border border-zinc-900">
                   Hari Lalu (Otomatis Selesai)
                 </span>
               </div>
+            </div>
 
-              <!-- Quick Date Picker -->
-              <div class="flex items-center gap-1.5 nb-pill px-3 py-1 text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex items-center nb-pill p-0.5 gap-0.5">
+                <button onclick="changeViewDate(-1)" title="Hari Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">◀</button>
+                <button onclick="resetToToday()" id="btn-quick-today" title="Kembali ke Hari Ini" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F5E1A4] text-zinc-900 transition hidden">Hari Ini</button>
+                <button onclick="changeViewDate(1)" title="Hari Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">▶</button>
+              </div>
+
+              <div class="flex items-center gap-1.5 nb-pill px-2.5 py-1 text-xs">
                 <span>📅</span>
                 <input type="date" id="quick-date-picker" onchange="onQuickDatePickerChange(this.value)" class="bg-transparent text-xs font-mono font-semibold text-zinc-800 focus:outline-none">
               </div>
+
+              <button onclick="toggleSearch()" title="Cari aktivitas" class="nb-pill w-8 h-8 flex items-center justify-center text-xs font-semibold">
+                🔍
+              </button>
             </div>
           </div>
 
           <!-- Search Input (Hidden by default, togglable) -->
           <div id="search-bar-container" class="hidden">
-            <input type="text" id="today-search" oninput="renderTodayList()" placeholder="Ketik untuk mencari aktivitas, catatan, atau kategori..." class="w-full px-4 py-2.5 bg-white border-[1.5px] border-zinc-900 rounded-xl text-xs sm:text-sm focus:outline-none shadow-[0_2px_0_#18181b]">
+            <input type="text" id="today-search" oninput="renderTodayList()" placeholder="Ketik untuk mencari aktivitas, catatan, atau kategori..." class="w-full px-4 py-2.5 bg-white border border-zinc-900 rounded-xl text-xs sm:text-sm focus:outline-none">
           </div>
 
-          <!-- 2x2 FOLDER-TAB KPI SUMMARY GRID (EXACT KEUANGANKU DASHBOARD STYLE) -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
-            <!-- KPI 1: Sisa Tugas -->
-            <div class="nb-card p-4 flex items-center gap-3">
-              <div class="nb-tab nb-tab-yellow"></div>
-              <div class="nb-icon-box bg-[#F5E1A4] text-zinc-900 text-sm">📌</div>
+          <!-- Sleek 1-Row Compact KPI Strip -->
+          <div class="nb-card-soft grid grid-cols-4 divide-x divide-zinc-200/80 py-3 px-2">
+            <div class="flex items-center justify-center gap-2.5 px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#F5E1A4] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">📌</span>
               <div class="min-w-0">
-                <p class="text-[11px] font-medium text-zinc-500 truncate">Belum Selesai</p>
-                <p id="kpi-today-pending" class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-tight">0</p>
+                <p class="text-[10px] font-medium text-zinc-500 truncate">Belum</p>
+                <p id="kpi-today-pending" class="text-base sm:text-lg font-extrabold text-zinc-900 leading-tight">0</p>
               </div>
             </div>
-
-            <!-- KPI 2: Selesai -->
-            <div class="nb-card p-4 flex items-center gap-3">
-              <div class="nb-tab nb-tab-mint"></div>
-              <div class="nb-icon-box bg-[#CBEAD5] text-zinc-900 text-sm">✓</div>
+            <div class="flex items-center justify-center gap-2.5 px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#CBEAD5] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">✓</span>
               <div class="min-w-0">
-                <p class="text-[11px] font-medium text-zinc-500 truncate">Selesai</p>
-                <p id="kpi-today-done" class="text-xl sm:text-2xl font-extrabold text-emerald-800 leading-tight">0</p>
+                <p class="text-[10px] font-medium text-zinc-500 truncate">Selesai</p>
+                <p id="kpi-today-done" class="text-base sm:text-lg font-extrabold text-emerald-800 leading-tight">0</p>
               </div>
             </div>
-
-            <!-- KPI 3: Total Aktivitas -->
-            <div class="nb-card p-4 flex items-center gap-3">
-              <div class="nb-tab nb-tab-pink"></div>
-              <div class="nb-icon-box bg-[#F5CED1] text-zinc-900 text-sm">📋</div>
+            <div class="flex items-center justify-center gap-2.5 px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#F5CED1] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">📋</span>
               <div class="min-w-0">
-                <p class="text-[11px] font-medium text-zinc-500 truncate">Total Tugas</p>
-                <p id="kpi-today-total" class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-tight">0</p>
+                <p class="text-[10px] font-medium text-zinc-500 truncate">Total</p>
+                <p id="kpi-today-total" class="text-base sm:text-lg font-extrabold text-zinc-900 leading-tight">0</p>
               </div>
             </div>
-
-            <!-- KPI 4: Progress % -->
-            <div class="nb-card p-4 flex items-center justify-between gap-2">
-              <div class="nb-tab nb-tab-blue"></div>
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="nb-icon-box bg-[#CDE0F5] text-zinc-900 text-sm">⚡</div>
-                <div class="min-w-0">
-                  <p class="text-[11px] font-medium text-zinc-500 truncate">Progress</p>
-                  <p id="kpi-today-rate" class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-tight">0%</p>
-                </div>
+            <div class="flex items-center justify-center gap-2.5 px-2">
+              <span class="w-7 h-7 rounded-lg bg-[#CDE0F5] border border-zinc-900/80 flex items-center justify-center text-xs shrink-0">⚡</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-medium text-zinc-500 truncate">Progress</p>
+                <p id="kpi-today-rate" class="text-base sm:text-lg font-extrabold text-zinc-900 leading-tight">0%</p>
               </div>
             </div>
           </div>
 
-          <!-- MAIN TASK LIST FOLDER-TAB CARD -->
+          <!-- MAIN TASK LIST CARD WITH INSTANT QUICK-ADD -->
           <div class="nb-card p-4 sm:p-5 space-y-4">
-            <div class="nb-tab nb-tab-yellow"></div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200">
-              <div class="flex items-center gap-2.5">
-                <h3 class="text-sm sm:text-base font-extrabold text-zinc-900">Daftar Aktivitas</h3>
-                <span id="today-list-subtitle" class="text-xs font-semibold text-zinc-500">0 tugas</span>
+            <!-- Quick Add Bar -->
+            <form onsubmit="quickAddTodayTask(event)" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              <input type="text" id="quick-add-today-input" placeholder="+ Ketik tugas baru lalu tekan Enter..." class="flex-1 min-w-[180px] px-3.5 py-2 bg-[#FBF9F4] border border-zinc-900/30 focus:border-zinc-900 focus:bg-white rounded-xl text-xs sm:text-sm focus:outline-none transition">
+              <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end">
+                <button type="submit" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3.5 py-2 text-xs font-bold shrink-0">Tambah</button>
+                <button type="button" onclick="openAddModal()" class="nb-pill px-3 py-2 text-xs font-semibold shrink-0" title="Tambah tugas dengan jam, kategori, & catatan">+ Detail</button>
+                <button type="button" onclick="openSelectRoutineModal()" class="nb-pill px-3 py-2 text-xs font-semibold shrink-0" title="Pilih dari daftar rutinitas">🔁 Rutinitas</button>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="openSelectRoutineModal()" class="nb-pill px-3 py-1 text-[11px] font-semibold">🔁 Pilih Rutinitas</button>
-                <button onclick="openAddModal()" class="nb-pill nb-pill-active px-3 py-1 text-[11px]">+ Tambah</button>
-              </div>
+            </form>
+
+            <div class="flex items-center justify-between border-b border-zinc-200/80 pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Daftar Aktivitas</h3>
+              <span id="today-list-subtitle" class="text-xs font-semibold text-zinc-500">0 tugas</span>
             </div>
 
             <!-- Task List Items -->
-            <div id="task-list-container" class="space-y-2.5">
+            <div id="task-list-container" class="space-y-2">
               <!-- Render via JS -->
             </div>
 
             <!-- Empty State -->
-            <div id="task-empty-state" class="hidden text-center py-10 text-zinc-400">
-              <div class="text-3xl mb-2">✨</div>
-              <p class="text-sm font-semibold text-zinc-700">Semua tugas hari ini selesai atau belum ada aktivitas.</p>
-              <p class="text-xs text-zinc-500 mt-1">Klik <b>"+ Add Activity"</b> atau <b>"🔁 Muat Rutinitas"</b>.</p>
+            <div id="task-empty-state" class="hidden text-center py-8 text-zinc-400">
+              <div class="text-2xl mb-1.5">✨</div>
+              <p class="text-sm font-semibold text-zinc-700">Belum ada aktivitas untuk hari ini.</p>
+              <p class="text-xs text-zinc-500 mt-0.5">Ketik langsung di kolom atas atau klik <b>🔁 Rutinitas</b>.</p>
             </div>
           </div>
 
         </div>
 
         <!-- SECTION: WEEKLY PLANNER (PETA MINGGUAN) -->
-        <div id="view-weekly" class="max-w-7xl mx-auto w-full space-y-5 pb-6 hidden">
+        <div id="view-weekly" class="max-w-7xl mx-auto w-full space-y-4 pb-8 hidden">
           <!-- Weekly Top Bar -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h1 id="weekly-range-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
                 Jadwal Mingguan.
               </h1>
-              <p class="text-xs text-zinc-500 mt-0.5">Peta 7 hari (Senin — Minggu) beserta template jadwal otomatis.</p>
+              <p class="text-xs text-zinc-500 mt-0.5" id="weekly-stat-text">Memuat jadwal mingguan...</p>
             </div>
 
             <!-- Week Switcher & Action Buttons -->
@@ -654,32 +637,16 @@
                 <button onclick="changeWeek(1)" title="Minggu Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">▶</button>
               </div>
 
-              <!-- Template Action Buttons -->
-              <button onclick="applyWeeklyTemplateToWeek()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5" title="Terapkan kerangka jadwal mingguan ke 7 hari ini">
-                <span>⚡</span> Terapkan Template
+              <button onclick="applyWeeklyTemplateToWeek()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3 py-1.5 text-xs font-bold flex items-center gap-1" title="Terapkan template mingguan ke 7 hari ini">
+                <span>⚡</span> Terapkan
               </button>
               
-              <button onclick="openWeeklyTemplateModal()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5" title="Atur isi template mingguan atau simpan minggu ini">
-                <span>⚙️</span> Atur Template
+              <button onclick="openWeeklyTemplateModal()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1" title="Atur isi template mingguan">
+                <span>⚙️</span> Template
               </button>
-            </div>
-          </div>
 
-          <!-- Weekly Overview Stats / Quick Bar -->
-          <div class="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <div class="nb-tab nb-tab-mint"></div>
-            <div class="flex items-center gap-3">
-              <div class="nb-icon-box bg-[#CBEAD5] text-sm">
-                📊
-              </div>
-              <div>
-                <p class="font-bold text-zinc-900 text-xs sm:text-sm" id="weekly-stat-text">Memuat jadwal mingguan...</p>
-                <p class="text-[11px] text-zinc-500">Klik "⚡ Terapkan Template" untuk mengisi seluruh hari secara otomatis.</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button onclick="saveCurrentWeekAsTemplate()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1" title="Simpan jadwal minggu ini sebagai template baku">
-                <span>💾</span> Jadikan Minggu Ini Template
+              <button onclick="saveCurrentWeekAsTemplate()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1" title="Simpan jadwal minggu ini sebagai template">
+                <span>💾</span> Simpan
               </button>
             </div>
           </div>
@@ -696,8 +663,8 @@
             <button onclick="filterWeeklyMobile('0')" id="w-pill-0" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Minggu</button>
           </div>
 
-          <!-- 7-Day Columns Container -->
-          <div id="weekly-columns-container" class="flex overflow-x-auto snap-x lg:grid lg:grid-cols-7 gap-3 pb-4 pt-2 no-scrollbar items-start">
+          <!-- 7-Day Responsive Bento Grid (Readable width on laptop & desktop) -->
+          <div id="weekly-columns-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 pb-4 items-stretch">
             <!-- Rendered dynamically via renderWeeklyTab() -->
           </div>
         </div>
@@ -2762,6 +2729,40 @@ notify pgrst, 'reload schema';`;
       renderTodayList();
     }
 
+    function quickAddTodayTask(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('quick-add-today-input');
+      if (!inp) return;
+      const akt = inp.value.trim();
+      if (!akt) {
+        inp.focus();
+        return;
+      }
+      const targetDate = currentViewDate || realTimeDateStr;
+      const isPast = targetDate < realTimeDateStr;
+      const defaultCat = (categories && categories[0] && categories[0].name) ? categories[0].name : 'Focus';
+
+      activities.push({
+        id: Date.now().toString() + '_' + Math.random().toString(36).substr(2, 4),
+        tanggal: targetDate,
+        aktivitas: akt,
+        jamMulai: '',
+        jamSelesai: '',
+        kategori: defaultCat,
+        status: isPast ? 'Selesai' : 'Belum',
+        catatan: '',
+        evaluasi: ''
+      });
+
+      inp.value = '';
+      saveData();
+      renderTodayList();
+      renderWeeklyTab();
+      renderCalendarTab();
+      renderDashboardTab();
+      showToast('Aktivitas ditambahkan!', '✓');
+    }
+
     // ========================================================
     // TAB 1: RENDER TODAY LIST (ACCENT BARS + COMPLETED GROUP)
     // ========================================================
@@ -2897,10 +2898,10 @@ notify pgrst, 'reload schema';`;
             <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium ${catObj.color} transition">
               ${catObj.name}
             </span>
-            <button onclick="moveTaskToTomorrow('${item.id}')" title="Pindahkan ke Besok ⏩" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-blue-600 transition p-1 text-xs">
+            <button onclick="moveTaskToTomorrow('${item.id}')" title="Pindahkan ke Besok ⏩" class="opacity-65 sm:opacity-0 sm:group-hover:opacity-100 text-zinc-400 hover:text-blue-600 transition p-1 text-xs">
               ⏩
             </button>
-            <button onclick="deleteActivity('${item.id}')" title="Hapus" class="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-red-500 transition px-1.5 py-0.5 text-xs">
+            <button onclick="deleteActivity('${item.id}')" title="Hapus" class="opacity-65 sm:opacity-0 sm:group-hover:opacity-100 text-zinc-400 hover:text-red-500 transition px-1.5 py-0.5 text-xs">
               ✕
             </button>
           </div>
@@ -3118,7 +3119,7 @@ notify pgrst, 'reload schema';`;
 
         const col = document.createElement('div');
         col.dataset.dayNum = def.num.toString();
-        col.className = `weekly-day-col nb-card w-[82vw] sm:w-[280px] lg:w-auto shrink-0 snap-start p-3.5 flex flex-col justify-between min-h-[380px] transition`;
+        col.className = `weekly-day-col ${isToday ? 'nb-card ring-1 ring-zinc-900' : 'nb-card-soft'} p-3.5 flex flex-col justify-between min-h-[250px] transition`;
 
         // Render Tasks HTML
         let tasksHtml = '';
@@ -3164,32 +3165,31 @@ notify pgrst, 'reload schema';`;
         }
 
         col.innerHTML = `
-          ${isToday ? '<div class="nb-tab nb-tab-yellow"></div>' : ''}
           <div>
             <!-- Header Hari -->
-            <div class="flex items-center justify-between border-b border-zinc-200 pb-2 mb-2.5">
-              <div>
-                <h3 class="text-xs font-bold ${isToday ? 'text-zinc-950' : 'text-zinc-700'}">${def.name}</h3>
+            <div class="flex items-center justify-between border-b border-zinc-200/80 pb-2 mb-2.5">
+              <div class="flex items-baseline gap-2">
+                <h3 class="text-sm font-extrabold ${isToday ? 'text-zinc-950' : 'text-zinc-800'}">${def.name}</h3>
                 <span class="text-[11px] font-mono text-zinc-400">${dayDate.getDate()} ${monthsEN[dayDate.getMonth()]}</span>
               </div>
               <div class="flex items-center gap-1">
-                ${isToday ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-zinc-900 text-white">Hari Ini</span>` : ''}
-                <span class="text-[10px] font-semibold text-zinc-400 bg-zinc-100 px-1.5 py-0.5 rounded-md">${dayTasks.length}</span>
+                ${isToday ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#F5E1A4] border border-zinc-900 text-zinc-900">Hari Ini</span>` : ''}
+                <span class="text-[10px] font-semibold text-zinc-500 bg-zinc-100 px-1.5 py-0.5 rounded-md">${dayTasks.length}</span>
               </div>
             </div>
 
             <!-- List Tugas -->
-            <div class="space-y-1 overflow-y-auto max-h-[300px] pr-0.5 no-scrollbar">
+            <div class="space-y-1.5 overflow-y-auto max-h-[240px] pr-0.5 no-scrollbar">
               ${tasksHtml}
             </div>
           </div>
 
           <!-- Bottom Action: + Tambah & Pilih Rutinitas per Hari -->
           <div class="mt-3 grid grid-cols-2 gap-1.5">
-            <button onclick="openAddModalWithDate('${dateStr}')" class="py-1.5 px-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 rounded-xl text-[11px] font-semibold border border-zinc-900/20 transition flex items-center justify-center gap-1">
+            <button onclick="openAddModalWithDate('${dateStr}')" class="py-1.5 px-2 bg-[#FBF9F4] hover:bg-zinc-100 text-zinc-800 rounded-xl text-[11px] font-semibold border border-zinc-900/20 transition flex items-center justify-center gap-1">
               <span>+</span> Tambah
             </button>
-            <button onclick="openSelectRoutineModal('${dateStr}')" class="py-1.5 px-2 bg-[#F5E1A4]/70 hover:bg-[#F5E1A4] text-zinc-900 rounded-xl text-[11px] font-bold border border-zinc-900/30 transition flex items-center justify-center gap-1" title="Pilih rutinitas untuk hari ini">
+            <button onclick="openSelectRoutineModal('${dateStr}')" class="py-1.5 px-2 bg-[#F5E1A4]/75 hover:bg-[#F5E1A4] text-zinc-900 rounded-xl text-[11px] font-bold border border-zinc-900/30 transition flex items-center justify-center gap-1" title="Pilih rutinitas untuk hari ini">
               <span>🔁</span> Rutinitas
             </button>
           </div>
@@ -4348,21 +4348,21 @@ notify pgrst, 'reload schema';`;
 
       routines.forEach((r, idx) => {
         const catObj = categories.find(c => c.name === r.kategori) || { name: r.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
+        const accentHex = getCategoryAccentHex(catObj.color);
 
         const card = document.createElement('div');
-        card.className = "nb-card flex items-center justify-between p-4 transition";
+        card.className = "nb-card-soft flex items-center justify-between p-3.5 hover:border-zinc-900 transition";
+        card.style.borderLeft = `4px solid ${accentHex}`;
         card.innerHTML = `
-          <div class="nb-tab nb-tab-yellow"></div>
-          <div class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>
-            <div>
-              <h4 class="font-bold text-zinc-900 text-xs sm:text-sm">${r.aktivitas}</h4>
-              <p class="text-[11px] text-zinc-500 font-mono">Waktu ditentukan saat dimuat</p>
+          <div class="flex items-center gap-3 min-w-0 pr-2">
+            <div class="min-w-0">
+              <h4 class="font-bold text-zinc-900 text-xs sm:text-sm truncate">${r.aktivitas}</h4>
+              <p class="text-[11px] text-zinc-400">Waktu diatur saat dimuat</p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold border border-zinc-900/20 ${catObj.color}">${catObj.name}</span>
-            <button onclick="deleteRoutineTemplate(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1 text-xs focus:outline-none">✕</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-zinc-900/15 ${catObj.color}">${catObj.name}</span>
+            <button onclick="deleteRoutineTemplate(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1 text-xs focus:outline-none" title="Hapus rutinitas">✕</button>
           </div>
         `;
         container.appendChild(card);
