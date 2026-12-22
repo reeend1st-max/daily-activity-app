@@ -226,232 +226,459 @@
     html[data-theme="dark"] ::-webkit-scrollbar-thumb {
       background: #334155;
     }
+
+    /* ========================================================
+       NEO-BRUTALIST FOLDER-TAB DESIGN SYSTEM (KEUANGANKU STYLE)
+       ======================================================== */
+    :root {
+      --nb-bg: #FBF9F4;
+      --nb-sidebar: #F7F5EE;
+      --nb-card: #FFFFFF;
+      --nb-ink: #18181B;
+      --nb-muted: #71717A;
+      --nb-yellow: #F5E1A4;
+      --nb-mint: #CBEAD5;
+      --nb-pink: #F5CED1;
+      --nb-blue: #CDE0F5;
+    }
+
+    body, #app-shell, main {
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+    }
+
+    .nb-sidebar {
+      background-color: var(--nb-sidebar);
+      border-right: 1.5px solid var(--nb-ink);
+    }
+
+    .nb-card {
+      position: relative;
+      background-color: var(--nb-card);
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 16px;
+      box-shadow: 0 3px 0 var(--nb-ink);
+    }
+
+    .nb-card-flat {
+      background-color: var(--nb-card);
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 14px;
+    }
+
+    .nb-tab {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      width: 46px;
+      height: 10px;
+      border: 1.5px solid var(--nb-ink);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      pointer-events: none;
+    }
+    .nb-tab-yellow { background-color: var(--nb-yellow); }
+    .nb-tab-mint { background-color: var(--nb-mint); }
+    .nb-tab-pink { background-color: var(--nb-pink); }
+    .nb-tab-blue { background-color: var(--nb-blue); }
+
+    .nb-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--nb-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nb-pill {
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      color: var(--nb-ink);
+      transition: all 0.15s ease;
+    }
+    .nb-pill:hover {
+      background-color: #F4EFE6;
+    }
+    .nb-pill-active {
+      background-color: var(--nb-yellow) !important;
+      font-weight: 700;
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 12px;
+      box-shadow: 0 2px 0 var(--nb-ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .nb-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--nb-ink);
+    }
+
+    .nb-nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3f3f46;
+      border: 1.5px solid transparent;
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+    .nb-nav-item:hover {
+      background-color: rgba(245, 225, 164, 0.35);
+      color: #18181b;
+    }
+    .nb-nav-active {
+      background-color: var(--nb-yellow) !important;
+      border: 1.5px solid var(--nb-ink) !important;
+      color: var(--nb-ink) !important;
+      font-weight: 700 !important;
+    }
+
+    .nb-control-box {
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 14px;
+    }
+
+    /* Dark theme overrides for Neo-Brutalist elements */
+    html[data-theme="dark"] {
+      --nb-bg: #0F1117;
+      --nb-sidebar: #141720;
+      --nb-card: #171B24;
+      --nb-ink: #475569;
+      --nb-yellow: #785A18;
+      --nb-mint: #14533D;
+      --nb-pink: #6B2330;
+      --nb-blue: #1E3A5F;
+    }
+    html[data-theme="dark"] .nb-card,
+    html[data-theme="dark"] .nb-card-flat,
+    html[data-theme="dark"] .nb-control-box,
+    html[data-theme="dark"] .nb-pill,
+    html[data-theme="dark"] .nb-btn {
+      border-color: #475569 !important;
+      color: #F4F4F5 !important;
+    }
+    html[data-theme="dark"] .nb-card {
+      box-shadow: 0 3px 0 #020617 !important;
+    }
+    html[data-theme="dark"] .nb-nav-item {
+      color: #CBD5E1;
+    }
+    html[data-theme="dark"] .nb-nav-active {
+      background-color: #854D0E !important;
+      border-color: #FACC15 !important;
+      color: #FEF08A !important;
+    }
+    html[data-theme="dark"] .nb-pill-active {
+      background-color: #854D0E !important;
+      color: #FEF08A !important;
+    }
+    html[data-theme="sand"] {
+      --nb-bg: #F4EFE6;
+      --nb-sidebar: #EFE9DE;
+      --nb-card: #FFFDF9;
+    }
+    html[data-theme="sage"] {
+      --nb-bg: #EEF4F2;
+      --nb-sidebar: #E6F0ED;
+      --nb-card: #FFFFFF;
+    }
   </style>
 </head>
-<body class="bg-[#FCFCFB] text-zinc-900 min-h-[100dvh] h-[100dvh] flex flex-col overflow-hidden">
+<body class="bg-[#FBF9F4] text-zinc-900 min-h-[100dvh] h-[100dvh] flex flex-col overflow-hidden">
 
-  <!-- FULL-SCREEN RESPONSIVE APP SHELL (MOBILE-FIRST ON BOTH PHONE & LAPTOP) -->
-  <div id="app-shell" class="w-full h-full flex flex-col overflow-hidden bg-[#FCFCFB]">
-    
-    <!-- UNIFIED STICKY TOP BAR (CLEAN NAVIGATION FOR MOBILE & DESKTOP) -->
-    <header class="bg-[#FAF9F6]/95 backdrop-blur-md border-b border-zinc-200/80 px-3 sm:px-6 py-2.5 shrink-0 select-none">
-      <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-2">
-        
-        <!-- Brand (Left) -->
-        <div class="order-1 flex items-center gap-2.5 shrink-0">
-          <div id="brand-hf-badge" class="w-7 h-7 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-            HF
-          </div>
-          <span class="font-bold text-base sm:text-lg text-zinc-900 tracking-tight">HabitFlow</span>
+  <!-- FULL-SCREEN APP SHELL (KEUANGANKU LEFT SIDEBAR + MAIN CONTENT) -->
+  <div id="app-shell" class="w-full h-full flex flex-col md:flex-row overflow-hidden bg-[#FBF9F4]">
+
+    <!-- MOBILE HEADER BAR (ONLY SHOWN ON SMALL SCREENS TO OPEN SIDEBAR) -->
+    <header class="md:hidden bg-[#F7F5EE] border-b-[1.5px] border-zinc-900 px-3 py-2.5 flex items-center justify-between shrink-0 z-30 select-none">
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleMobileSidebar(true)" class="w-8 h-8 rounded-lg bg-white border-[1.5px] border-zinc-900 flex items-center justify-center text-sm font-bold shadow-[0_2px_0_#18181b]" aria-label="Buka Menu">
+          ☰
+        </button>
+        <div class="flex items-center gap-2">
+          <div id="brand-hf-badge-mobile" class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center font-bold text-[10px]">HF</div>
+          <span class="font-extrabold text-sm text-zinc-900 tracking-tight">HabitFlow</span>
         </div>
-
-        <!-- Quick Actions, Theme Switcher & Cloud Account Pill (Right) -->
-        <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
-          <!-- Theme Switcher Button + Popover -->
-          <div class="relative">
-            <button id="theme-toggle-btn" onclick="toggleThemePopover(event)" class="text-[11px] sm:text-xs bg-white hover:bg-zinc-100 border border-zinc-200/80 px-2.5 py-1 rounded-full text-zinc-700 font-medium shadow-xs transition flex items-center gap-1 cursor-pointer" title="Ganti Tema Tampilan">
-              <span id="theme-current-icon">🎨</span> <span class="hidden sm:inline" id="theme-current-label">Tema</span>
-            </button>
-            <div id="theme-popover" class="hidden absolute right-0 mt-2 w-48 bg-white border border-zinc-200/80 rounded-2xl shadow-xl p-1.5 z-50 space-y-1">
-              <button onclick="setAppTheme('light')" id="theme-opt-light" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
-                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-white border border-zinc-300"></span> Minimal White</span>
-                <span class="theme-check hidden text-[10px]">✓</span>
-              </button>
-              <button onclick="setAppTheme('sand')" id="theme-opt-sand" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
-                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#EFE9DE] border border-[#D4C8B4]"></span> Warm Sand</span>
-                <span class="theme-check hidden text-[10px]">✓</span>
-              </button>
-              <button onclick="setAppTheme('sage')" id="theme-opt-sage" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
-                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#DCE9E5] border border-[#B2CEC6]"></span> Soft Sage</span>
-                <span class="theme-check hidden text-[10px]">✓</span>
-              </button>
-              <button onclick="setAppTheme('dark')" id="theme-opt-dark" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition text-left">
-                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#171B24] border border-zinc-500"></span> Midnight Dark</span>
-                <span class="theme-check hidden text-[10px]">✓</span>
-              </button>
-            </div>
-          </div>
-
-          <button onclick="openSelectRoutineModal()" class="text-[11px] sm:text-xs bg-white hover:bg-zinc-100 border border-zinc-200/80 px-2.5 py-1 rounded-full text-zinc-700 font-medium shadow-xs transition flex items-center gap-1">
-            <span>🔁</span> <span class="hidden sm:inline">Rutinitas</span>
-          </button>
-          <button id="cloud-sync-pill" onclick="openCloudSyncModal()" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-zinc-200/80 text-zinc-700 border border-zinc-300/70 hover:bg-zinc-300/70 transition cursor-pointer" title="Login Akun & Sinkronisasi Supabase">
-            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
-            <span id="cloud-sync-pill-text">Login Cloud</span>
-          </button>
-        </div>
-
-        <!-- Unified Pill Navigation (Scrollable bar on mobile/tablet, centered pills on laptop) -->
-        <nav class="order-3 lg:order-2 w-full lg:w-auto flex items-center lg:justify-center gap-1 overflow-x-auto no-scrollbar pt-1 lg:pt-0 lg:bg-zinc-200/50 lg:p-1 lg:rounded-2xl">
-          <button id="nav-today" onclick="switchTab('today')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-zinc-900 shadow-xs border border-zinc-200/70">
-            <span class="text-sm">📅</span> <span>Today</span>
-          </button>
-          <button id="nav-weekly" onclick="switchTab('weekly')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-white/60">
-            <span class="text-sm">📆</span> <span>Weekly</span>
-          </button>
-          <button id="nav-notes" onclick="switchTab('notes')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-white/60">
-            <span class="text-sm">📝</span> <span>Notes</span>
-          </button>
-          <button id="nav-calendar" onclick="switchTab('calendar')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-white/60">
-            <span class="text-sm">🗓️</span> <span>Calendar</span>
-          </button>
-          <button id="nav-habits" onclick="switchTab('habits')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-white/60">
-            <span class="text-sm">☑️</span> <span>Habits</span>
-          </button>
-          <button id="nav-progress" onclick="switchTab('progress')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-white/60">
-            <span class="text-sm">📊</span> <span>Progress</span>
-          </button>
-          <button id="nav-settings" onclick="switchTab('settings')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-white/60">
-            <span class="text-sm">⚙️</span> <span>Settings</span>
-          </button>
-        </nav>
-
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="openAddModal()" class="px-2.5 py-1 rounded-lg bg-[#F5E1A4] border-[1.5px] border-zinc-900 text-zinc-900 text-xs font-bold shadow-[0_2px_0_#18181b]">+ Tugas</button>
+        <button onclick="openCloudSyncModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border-[1.5px] border-zinc-900 text-zinc-800">
+          <span id="cloud-sync-dot-mobile" class="w-2 h-2 rounded-full bg-zinc-400"></span>
+          <span id="cloud-sync-pill-text-mobile">Lokal</span>
+        </button>
       </div>
     </header>
 
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-[1px] z-40 hidden md:hidden"></div>
+
+    <!-- LEFT SIDEBAR (EXACT KEUANGANKU LAYOUT) -->
+    <aside id="app-sidebar" class="nb-sidebar fixed inset-y-0 left-0 z-50 w-64 md:w-60 transform -translate-x-full md:translate-x-0 md:relative transition-transform duration-200 ease-out flex flex-col justify-between p-4 shrink-0 overflow-y-auto no-scrollbar">
+      
+      <!-- Top: Brand + Status + Vertical Navigation -->
+      <div class="space-y-5">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between">
+          <button onclick="openCloudSyncModal()" class="flex items-center gap-2.5 text-left group">
+            <div id="brand-hf-badge" class="w-8 h-8 rounded-xl bg-zinc-900 text-white flex items-center justify-center font-extrabold text-xs border-[1.5px] border-zinc-900 shadow-xs">
+              HF
+            </div>
+            <div>
+              <div class="font-extrabold text-base text-zinc-900 tracking-tight leading-tight">HabitFlow</div>
+              <div class="flex items-center gap-1.5 text-[11px] text-zinc-500 font-medium mt-0.5">
+                <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
+                <span id="cloud-sync-pill-text">Mode Lokal</span>
+              </div>
+            </div>
+          </button>
+          <button onclick="toggleMobileSidebar(false)" class="md:hidden w-7 h-7 rounded-lg bg-white border border-zinc-300 flex items-center justify-center text-xs font-bold text-zinc-600">✕</button>
+        </div>
+
+        <!-- Vertical Menu -->
+        <nav class="space-y-1">
+          <button id="nav-today" onclick="switchTab('today'); toggleMobileSidebar(false);" class="nb-nav-item nb-nav-active">
+            <span>📅</span> <span>Ringkasan Hari Ini</span>
+          </button>
+          <button id="nav-weekly" onclick="switchTab('weekly'); toggleMobileSidebar(false);" class="nb-nav-item">
+            <span>📆</span> <span>Jadwal Mingguan</span>
+          </button>
+          <button id="nav-notes" onclick="switchTab('notes'); toggleMobileSidebar(false);" class="nb-nav-item">
+            <span>📝</span> <span>Catatan & Ide</span>
+          </button>
+          <button id="nav-calendar" onclick="switchTab('calendar'); toggleMobileSidebar(false);" class="nb-nav-item">
+            <span>🗓️</span> <span>Kalender</span>
+          </button>
+          <button id="nav-habits" onclick="switchTab('habits'); toggleMobileSidebar(false);" class="nb-nav-item">
+            <span>☑️</span> <span>Rutinitas</span>
+          </button>
+          <button id="nav-progress" onclick="switchTab('progress'); toggleMobileSidebar(false);" class="nb-nav-item">
+            <span>📊</span> <span>Analisis Progress</span>
+          </button>
+          <button id="nav-settings" onclick="switchTab('settings'); toggleMobileSidebar(false);" class="nb-nav-item">
+            <span>⚙️</span> <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Control Card (Exact KeuanganKu Style) -->
+      <div class="pt-4 mt-4">
+        <div class="nb-control-box p-3 space-y-2.5 text-xs">
+          <button onclick="cycleAppTheme()" class="w-full flex items-center justify-between py-1 px-1.5 rounded-lg hover:bg-zinc-100 transition text-left">
+            <span class="font-semibold text-zinc-700">Tema Tampilan</span>
+            <span id="sidebar-theme-label" class="font-medium text-zinc-900">Terang</span>
+          </button>
+          <button onclick="openSelectRoutineModal(); toggleMobileSidebar(false);" class="w-full flex items-center justify-between py-1 px-1.5 rounded-lg hover:bg-zinc-100 transition text-left">
+            <span class="text-zinc-600">Muat Rutinitas</span>
+            <span class="font-medium text-zinc-800">Buka</span>
+          </button>
+          <button onclick="syncNowManual()" class="w-full flex items-center justify-between py-1 px-1.5 rounded-lg hover:bg-zinc-100 transition text-left">
+            <span class="text-zinc-600">Sinkron Cloud</span>
+            <span id="sidebar-sync-action-label" class="font-medium text-zinc-800">Cek</span>
+          </button>
+          <button onclick="switchTab('settings'); toggleMobileSidebar(false);" class="w-full flex items-center justify-between py-1 px-1.5 rounded-lg hover:bg-zinc-100 transition text-left">
+            <span class="text-zinc-600">Backup JSON</span>
+            <span class="font-medium text-zinc-800">Atur</span>
+          </button>
+
+          <hr class="border-zinc-200">
+
+          <!-- Account Row -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <button onclick="openCloudSyncModal()" class="flex items-center gap-2 min-w-0 text-left">
+              <div id="sidebar-avatar" class="w-6 h-6 rounded-full bg-zinc-900 text-white flex items-center justify-center text-[10px] font-bold shrink-0">HF</div>
+              <span id="sidebar-account-name" class="font-semibold text-zinc-900 truncate">Mode Lokal</span>
+            </button>
+            <button id="sidebar-auth-action" onclick="handleSidebarAuthClick()" class="text-[11px] font-bold text-rose-600 hover:underline shrink-0">Masuk</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
     <!-- MAIN CONTENT (FITS FULL REMAINING SCREEN HEIGHT & WIDTH) -->
-    <main class="flex-1 bg-[#FCFCFB] px-3 sm:px-6 lg:px-8 py-4 sm:py-6 overflow-y-auto min-h-0">
+    <main class="flex-1 bg-[#FBF9F4] px-4 sm:px-7 lg:px-10 py-5 sm:py-7 overflow-y-auto min-h-0">
         
         <!-- SECTION 1: TODAY / MY DAY (DEFAULT) -->
-        <div id="view-today" class="max-w-4xl mx-auto w-full space-y-5">
+        <div id="view-today" class="max-w-5xl mx-auto w-full space-y-6 pb-6">
           
-          <!-- Top Bar inside Content -->
-          <div class="flex items-center justify-between pb-3 border-b border-zinc-100">
-            <h2 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">My Day</h2>
-            
-            <div class="flex items-center gap-3">
-              <button onclick="toggleSearch()" title="Cari aktivitas" class="text-zinc-400 hover:text-zinc-800 transition text-sm">
-                🔍
-              </button>
-              <div class="relative">
-                <span class="text-sm text-zinc-400">🔔</span>
-                <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+          <!-- Page Title & Pill Controls (KeuanganKu Header Style) -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h1 id="page-title-date" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
+                Today — ...
+              </h1>
+              <div class="flex items-center gap-2">
+                <button onclick="openAddModal()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-4 py-1.5 text-xs font-bold flex items-center gap-1.5">
+                  <span>+</span> Add Activity
+                </button>
+                <button onclick="toggleSearch()" title="Cari aktivitas" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1">
+                  <span>🔍</span> <span class="hidden sm:inline">Cari</span>
+                </button>
               </div>
-              <div class="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center justify-center font-bold text-xs">
-                RM
+            </div>
+
+            <!-- Pill Switcher Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex items-center nb-pill p-0.5 gap-0.5">
+                  <button onclick="changeViewDate(-1)" title="Hari Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">◀</button>
+                  <button onclick="resetToToday()" id="btn-quick-today" title="Kembali ke Hari Ini" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F5E1A4] text-zinc-900 transition hidden">Hari Ini</button>
+                  <button onclick="changeViewDate(1)" title="Hari Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">▶</button>
+                </div>
+
+                <button onclick="openSelectRoutineModal()" class="nb-pill px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5">
+                  <span>🔁</span> Muat Rutinitas
+                </button>
+
+                <span id="badge-view-status" class="hidden text-[11px] font-bold px-3 py-1 rounded-full bg-[#CBEAD5] text-zinc-900 border-[1.5px] border-zinc-900">
+                  Hari Lalu (Otomatis Selesai)
+                </span>
+              </div>
+
+              <!-- Quick Date Picker -->
+              <div class="flex items-center gap-1.5 nb-pill px-3 py-1 text-xs">
+                <span>📅</span>
+                <input type="date" id="quick-date-picker" onchange="onQuickDatePickerChange(this.value)" class="bg-transparent text-xs font-mono font-semibold text-zinc-800 focus:outline-none">
               </div>
             </div>
           </div>
 
           <!-- Search Input (Hidden by default, togglable) -->
           <div id="search-bar-container" class="hidden">
-            <input type="text" id="today-search" oninput="renderTodayList()" placeholder="Ketik untuk mencari aktivitas..." class="w-full px-3 py-2 bg-white border border-zinc-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-zinc-900">
+            <input type="text" id="today-search" oninput="renderTodayList()" placeholder="Ketik untuk mencari aktivitas, catatan, atau kategori..." class="w-full px-4 py-2.5 bg-white border-[1.5px] border-zinc-900 rounded-xl text-xs sm:text-sm focus:outline-none shadow-[0_2px_0_#18181b]">
           </div>
 
-          <!-- Title: Today — Wednesday, Oct 24 with Quick Date Switcher -->
-          <div>
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-              <div class="flex items-center gap-3">
-                <h1 id="page-title-date" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
-                  Today — ...
-                </h1>
-                
-                <!-- Quick Date Switcher: Kemarin, Hari Ini, Besok -->
-                <div class="flex items-center gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-200/60 shadow-sm">
-                  <button onclick="changeViewDate(-1)" title="Hari Sebelumnya (Kemarin)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">
-                    ◀
-                  </button>
-                  <button onclick="resetToToday()" id="btn-quick-today" title="Kembali ke Hari Ini" class="px-2 py-1 rounded-lg text-xs font-semibold hover:bg-white text-zinc-700 transition hidden">
-                    Hari Ini
-                  </button>
-                  <button onclick="changeViewDate(1)" title="Hari Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">
-                    ▶
-                  </button>
+          <!-- 2x2 FOLDER-TAB KPI SUMMARY GRID (EXACT KEUANGANKU DASHBOARD STYLE) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+            <!-- KPI 1: Sisa Tugas -->
+            <div class="nb-card p-4 flex items-center gap-3">
+              <div class="nb-tab nb-tab-yellow"></div>
+              <div class="nb-icon-box bg-[#F5E1A4] text-zinc-900 text-sm">📌</div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-zinc-500 truncate">Belum Selesai</p>
+                <p id="kpi-today-pending" class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-tight">0</p>
+              </div>
+            </div>
+
+            <!-- KPI 2: Selesai -->
+            <div class="nb-card p-4 flex items-center gap-3">
+              <div class="nb-tab nb-tab-mint"></div>
+              <div class="nb-icon-box bg-[#CBEAD5] text-zinc-900 text-sm">✓</div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-zinc-500 truncate">Selesai</p>
+                <p id="kpi-today-done" class="text-xl sm:text-2xl font-extrabold text-emerald-800 leading-tight">0</p>
+              </div>
+            </div>
+
+            <!-- KPI 3: Total Aktivitas -->
+            <div class="nb-card p-4 flex items-center gap-3">
+              <div class="nb-tab nb-tab-pink"></div>
+              <div class="nb-icon-box bg-[#F5CED1] text-zinc-900 text-sm">📋</div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-zinc-500 truncate">Total Tugas</p>
+                <p id="kpi-today-total" class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-tight">0</p>
+              </div>
+            </div>
+
+            <!-- KPI 4: Progress % -->
+            <div class="nb-card p-4 flex items-center justify-between gap-2">
+              <div class="nb-tab nb-tab-blue"></div>
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="nb-icon-box bg-[#CDE0F5] text-zinc-900 text-sm">⚡</div>
+                <div class="min-w-0">
+                  <p class="text-[11px] font-medium text-zinc-500 truncate">Progress</p>
+                  <p id="kpi-today-rate" class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-tight">0%</p>
                 </div>
               </div>
-
-              <!-- Quick Date Picker -->
-              <div class="flex items-center gap-1.5 text-xs text-zinc-500">
-                <span class="text-zinc-400">📅</span>
-                <input type="date" id="quick-date-picker" onchange="onQuickDatePickerChange(this.value)" class="bg-zinc-50 border border-zinc-200 px-2.5 py-1 rounded-xl text-xs font-mono text-zinc-700 focus:bg-white focus:outline-none focus:border-zinc-900 transition" title="Lompat ke tanggal tertentu">
-              </div>
             </div>
+          </div>
 
-            <div class="flex items-center justify-between mt-5 mb-2">
+          <!-- MAIN TASK LIST FOLDER-TAB CARD -->
+          <div class="nb-card p-4 sm:p-5 space-y-4">
+            <div class="nb-tab nb-tab-yellow"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200">
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-sm sm:text-base font-extrabold text-zinc-900">Daftar Aktivitas</h3>
+                <span id="today-list-subtitle" class="text-xs font-semibold text-zinc-500">0 tugas</span>
+              </div>
               <div class="flex items-center gap-2">
-                <h3 class="text-xs sm:text-sm font-bold text-zinc-700 uppercase tracking-wider">Tasks & Focus</h3>
-                <span id="badge-view-status" class="hidden text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  Hari Lalu (Tugas otomatis Selesai)
-                </span>
+                <button onclick="openSelectRoutineModal()" class="nb-pill px-3 py-1 text-[11px] font-semibold">🔁 Pilih Rutinitas</button>
+                <button onclick="openAddModal()" class="nb-pill nb-pill-active px-3 py-1 text-[11px]">+ Tambah</button>
               </div>
-              
-              <!-- Quick Action: Muat Rutinitas Modal Trigger -->
-              <button onclick="openSelectRoutineModal()" class="text-xs font-semibold text-zinc-700 bg-zinc-100 hover:bg-zinc-200 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 border border-zinc-200/60">
-                <span>🔁</span> Muat Rutinitas
-              </button>
             </div>
-          </div>
 
-          <!-- Task List Items -->
-          <div id="task-list-container" class="space-y-2.5">
-            <!-- Render via JS -->
-          </div>
+            <!-- Task List Items -->
+            <div id="task-list-container" class="space-y-2.5">
+              <!-- Render via JS -->
+            </div>
 
-          <!-- Empty State -->
-          <div id="task-empty-state" class="hidden text-center py-12 text-zinc-400">
-            <div class="text-3xl mb-2">✨</div>
-            <p class="text-sm font-medium text-zinc-600">Semua tugas hari ini selesai atau belum ada aktivitas.</p>
-            <p class="text-xs text-zinc-400 mt-1">Klik <b>"+ Add Activity"</b> atau <b>"🔁 Muat Rutinitas"</b> di bawah.</p>
-          </div>
-
-          <!-- Bottom Floating Center Action Buttons -->
-          <div class="pt-8 pb-4 flex flex-wrap items-center justify-center gap-3">
-            <button onclick="openAddModal()" class="bg-black text-white hover:bg-zinc-800 px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-md transition flex items-center gap-2">
-              <span class="text-base leading-none">+</span> Add Activity
-            </button>
-            <button onclick="openSelectRoutineModal()" class="bg-white text-zinc-800 hover:bg-zinc-50 border border-zinc-200/90 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-sm transition flex items-center gap-1.5">
-              <span>🔁</span> Pilih Rutinitas
-            </button>
+            <!-- Empty State -->
+            <div id="task-empty-state" class="hidden text-center py-10 text-zinc-400">
+              <div class="text-3xl mb-2">✨</div>
+              <p class="text-sm font-semibold text-zinc-700">Semua tugas hari ini selesai atau belum ada aktivitas.</p>
+              <p class="text-xs text-zinc-500 mt-1">Klik <b>"+ Add Activity"</b> atau <b>"🔁 Muat Rutinitas"</b>.</p>
+            </div>
           </div>
 
         </div>
 
         <!-- SECTION: WEEKLY PLANNER (PETA MINGGUAN) -->
-        <div id="view-weekly" class="max-w-7xl mx-auto w-full space-y-4 sm:space-y-5 hidden">
+        <div id="view-weekly" class="max-w-7xl mx-auto w-full space-y-5 pb-6 hidden">
           <!-- Weekly Top Bar -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-xs sm:text-sm font-bold text-zinc-500 uppercase tracking-wider">Weekly Planner</h2>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">7 Hari</span>
-              </div>
-              <h1 id="weekly-range-title" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 mt-0.5">
-                Minggu Ini
+              <h1 id="weekly-range-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
+                Jadwal Mingguan.
               </h1>
+              <p class="text-xs text-zinc-500 mt-0.5">Peta 7 hari (Senin — Minggu) beserta template jadwal otomatis.</p>
             </div>
 
             <!-- Week Switcher & Action Buttons -->
             <div class="flex items-center flex-wrap gap-2">
-              <div class="flex items-center gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-200/60 shadow-sm">
-                <button onclick="changeWeek(-1)" title="Minggu Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">◀</button>
-                <button onclick="resetToCurrentWeek()" title="Kembali ke Minggu Ini" class="px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-white text-zinc-700 transition">Minggu Ini</button>
-                <button onclick="changeWeek(1)" title="Minggu Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white text-zinc-600 hover:text-zinc-900 transition text-xs font-bold">▶</button>
+              <div class="inline-flex items-center gap-0.5 nb-pill p-0.5">
+                <button onclick="changeWeek(-1)" title="Minggu Sebelumnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">◀</button>
+                <button onclick="resetToCurrentWeek()" title="Kembali ke Minggu Ini" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F5E1A4] text-zinc-900 transition">Minggu Ini</button>
+                <button onclick="changeWeek(1)" title="Minggu Berikutnya" class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#F5E1A4] text-zinc-800 transition text-xs font-bold">▶</button>
               </div>
 
               <!-- Template Action Buttons -->
-              <button onclick="applyWeeklyTemplateToWeek()" class="bg-black hover:bg-zinc-800 text-white px-3.5 py-1.5 rounded-xl text-xs font-medium shadow-sm transition flex items-center gap-1.5" title="Terapkan kerangka jadwal mingguan ke 7 hari ini">
+              <button onclick="applyWeeklyTemplateToWeek()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5" title="Terapkan kerangka jadwal mingguan ke 7 hari ini">
                 <span>⚡</span> Terapkan Template
               </button>
               
-              <button onclick="openWeeklyTemplateModal()" class="bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 px-3 py-1.5 rounded-xl text-xs font-medium shadow-sm transition flex items-center gap-1.5" title="Atur isi template mingguan atau simpan minggu ini">
+              <button onclick="openWeeklyTemplateModal()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5" title="Atur isi template mingguan atau simpan minggu ini">
                 <span>⚙️</span> Atur Template
               </button>
             </div>
           </div>
 
           <!-- Weekly Overview Stats / Quick Bar -->
-          <div class="bg-zinc-50 p-3 sm:p-4 rounded-2xl border border-zinc-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="nb-tab nb-tab-mint"></div>
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-sm shadow-sm shrink-0">
+              <div class="nb-icon-box bg-[#CBEAD5] text-sm">
                 📊
               </div>
               <div>
-                <p class="font-semibold text-zinc-800" id="weekly-stat-text">Memuat jadwal mingguan...</p>
+                <p class="font-bold text-zinc-900 text-xs sm:text-sm" id="weekly-stat-text">Memuat jadwal mingguan...</p>
                 <p class="text-[11px] text-zinc-500">Klik "⚡ Terapkan Template" untuk mengisi seluruh hari secara otomatis.</p>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button onclick="saveCurrentWeekAsTemplate()" class="px-3 py-1.5 bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 rounded-xl text-xs font-medium transition shadow-sm flex items-center gap-1" title="Simpan jadwal minggu ini sebagai template baku">
+              <button onclick="saveCurrentWeekAsTemplate()" class="nb-pill px-3 py-1.5 text-xs font-semibold flex items-center gap-1" title="Simpan jadwal minggu ini sebagai template baku">
                 <span>💾</span> Jadikan Minggu Ini Template
               </button>
             </div>
@@ -459,45 +686,44 @@
 
           <!-- Mobile Day Quick Filter Tabs (Only visible on mobile/tablet) -->
           <div class="flex lg:hidden overflow-x-auto gap-1.5 pb-1 no-scrollbar text-xs">
-            <button onclick="filterWeeklyMobile('all')" id="w-pill-all" class="weekly-mobile-pill px-3 py-1 rounded-full font-semibold bg-zinc-900 text-white shrink-0">Semua 7 Hari</button>
-            <button onclick="filterWeeklyMobile('1')" id="w-pill-1" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Senin</button>
-            <button onclick="filterWeeklyMobile('2')" id="w-pill-2" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Selasa</button>
-            <button onclick="filterWeeklyMobile('3')" id="w-pill-3" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Rabu</button>
-            <button onclick="filterWeeklyMobile('4')" id="w-pill-4" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Kamis</button>
-            <button onclick="filterWeeklyMobile('5')" id="w-pill-5" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Jumat</button>
-            <button onclick="filterWeeklyMobile('6')" id="w-pill-6" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Sabtu</button>
-            <button onclick="filterWeeklyMobile('0')" id="w-pill-0" class="weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0">Minggu</button>
+            <button onclick="filterWeeklyMobile('all')" id="w-pill-all" class="weekly-mobile-pill nb-pill nb-pill-active px-3 py-1 shrink-0">Semua 7 Hari</button>
+            <button onclick="filterWeeklyMobile('1')" id="w-pill-1" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Senin</button>
+            <button onclick="filterWeeklyMobile('2')" id="w-pill-2" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Selasa</button>
+            <button onclick="filterWeeklyMobile('3')" id="w-pill-3" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Rabu</button>
+            <button onclick="filterWeeklyMobile('4')" id="w-pill-4" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Kamis</button>
+            <button onclick="filterWeeklyMobile('5')" id="w-pill-5" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Jumat</button>
+            <button onclick="filterWeeklyMobile('6')" id="w-pill-6" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Sabtu</button>
+            <button onclick="filterWeeklyMobile('0')" id="w-pill-0" class="weekly-mobile-pill nb-pill px-3 py-1 shrink-0">Minggu</button>
           </div>
 
           <!-- 7-Day Columns Container -->
-          <div id="weekly-columns-container" class="flex overflow-x-auto snap-x lg:grid lg:grid-cols-7 gap-3 pb-4 pt-1 no-scrollbar items-start">
+          <div id="weekly-columns-container" class="flex overflow-x-auto snap-x lg:grid lg:grid-cols-7 gap-3 pb-4 pt-2 no-scrollbar items-start">
             <!-- Rendered dynamically via renderWeeklyTab() -->
           </div>
         </div>
 
-        <!-- SECTION: NOTES & KNOWLEDGE BASE (EXACT MATCH SLIDE 2 LAYOUT) -->
+        <!-- SECTION: NOTES & KNOWLEDGE BASE (EXACT MATCH SLIDE 2 LAYOUT + NEO-BRUTALIST STYLE) -->
         <div id="view-notes" class="max-w-7xl mx-auto w-full h-full flex flex-col hidden min-h-[460px]">
           
           <!-- Top Bar for Notes -->
-          <div class="flex items-center justify-between pb-3 border-b border-zinc-100 shrink-0 mb-4">
-            <div class="flex items-center gap-2">
-              <h2 class="text-xs sm:text-sm font-bold text-zinc-900 uppercase tracking-wider flex items-center gap-1.5">
-                <span>📝</span> MY NOTES
-              </h2>
-              <span id="notes-total-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">2 Catatan</span>
+          <div class="flex items-center justify-between pb-3 shrink-0 mb-3">
+            <div class="flex items-center gap-2.5">
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Catatan & Ide.</h1>
+              <span id="notes-total-badge" class="nb-pill text-[11px] font-bold px-2.5 py-0.5 bg-[#F5E1A4]">2 Catatan</span>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="createNewNote()" class="bg-black hover:bg-zinc-800 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1">
+              <button onclick="createNewNote()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-3.5 py-1.5 text-xs font-bold flex items-center gap-1">
                 <span>+</span> Catatan Baru
               </button>
             </div>
           </div>
 
           <!-- Main Notes Layout: Slide 2 Panel on Left, Clean Editor on Right -->
-          <div class="flex-1 flex flex-col md:flex-row gap-5 overflow-hidden min-h-0">
+          <div class="flex-1 flex flex-col md:flex-row gap-5 overflow-hidden min-h-0 pt-2">
             
             <!-- LEFT PANEL: FOLDERS + DAFTAR CATATAN (LAYOUT SLIDE 2) -->
-            <div id="notes-list-panel" class="w-full md:w-80 lg:w-88 flex flex-col shrink-0 gap-3.5 min-h-0 border-b md:border-b-0 md:border-r border-zinc-200/80 md:pr-5 overflow-y-auto no-scrollbar">
+            <div id="notes-list-panel" class="nb-card w-full md:w-80 lg:w-88 flex flex-col shrink-0 gap-3.5 min-h-0 p-4 overflow-y-auto no-scrollbar">
+              <div class="nb-tab nb-tab-yellow"></div>
               
               <!-- 1. FOLDERS SECTION -->
               <div class="space-y-2 shrink-0">
@@ -551,7 +777,8 @@
             </div>
 
             <!-- RIGHT PANEL: DISTRACTION-FREE CLEAN EDITOR -->
-            <div id="notes-editor-panel" class="flex-1 hidden md:flex flex-col bg-white rounded-2xl border border-zinc-200/80 p-4 sm:p-6 shadow-sm overflow-hidden min-h-0">
+            <div id="notes-editor-panel" class="nb-card flex-1 hidden md:flex flex-col p-4 sm:p-6 overflow-hidden min-h-0">
+              <div class="nb-tab nb-tab-blue"></div>
               
               <!-- Mobile Back Button -->
               <div class="flex md:hidden items-center justify-between pb-3 border-b border-zinc-100 mb-2 shrink-0">
@@ -624,39 +851,41 @@
         </div>
 
         <!-- SECTION 2: CALENDAR -->
-        <div id="view-calendar" class="max-w-6xl mx-auto w-full space-y-5 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+        <div id="view-calendar" class="max-w-6xl mx-auto w-full space-y-6 pb-6 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">Calendar</h2>
-              <p class="text-xs text-zinc-400">Pilih tanggal untuk melihat atau menambah aktivitas di hari tersebut.</p>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Kalender.</h1>
+              <p class="text-xs text-zinc-500 mt-0.5">Pilih tanggal untuk melihat atau menambah aktivitas di hari tersebut.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="setCalendarToToday()" class="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs font-semibold transition">Hari Ini</button>
-              <select id="cal-month" onchange="renderCalendarTab()" class="px-2.5 py-1.5 border border-zinc-200 rounded-xl text-xs font-medium bg-white focus:outline-none focus:border-zinc-900">
+              <button onclick="setCalendarToToday()" class="nb-pill nb-pill-active px-3.5 py-1.5 text-xs">Hari Ini</button>
+              <select id="cal-month" onchange="renderCalendarTab()" class="nb-pill px-3 py-1.5 text-xs font-semibold focus:outline-none">
                 <option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option><option value="3">Apr</option>
                 <option value="4">Mei</option><option value="5">Jun</option><option value="6">Jul</option><option value="7">Agu</option>
                 <option value="8">Sep</option><option value="9">Okt</option><option value="10">Nov</option><option value="11">Des</option>
               </select>
-              <select id="cal-year" onchange="renderCalendarTab()" class="px-2.5 py-1.5 border border-zinc-200 rounded-xl text-xs font-medium bg-white focus:outline-none focus:border-zinc-900">
+              <select id="cal-year" onchange="renderCalendarTab()" class="nb-pill px-3 py-1.5 text-xs font-semibold focus:outline-none">
                 <option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
               </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border border-zinc-200/80 shadow-sm space-y-3">
-              <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-zinc-400 py-1">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pt-1">
+            <div class="nb-card lg:col-span-7 p-4 sm:p-5 space-y-3">
+              <div class="nb-tab nb-tab-yellow"></div>
+              <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-zinc-500 py-1">
                 <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
               </div>
               <div id="calendar-grid-full" class="grid grid-cols-7 gap-1.5"></div>
             </div>
 
-            <div class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-2xl border border-zinc-200/80 shadow-sm space-y-3">
-              <div class="flex items-center justify-between gap-2 border-b border-zinc-100 pb-2.5">
-                <h3 id="cal-selected-date-title" class="font-bold text-zinc-900 text-sm">Aktivitas</h3>
+            <div class="nb-card lg:col-span-5 p-4 sm:p-5 space-y-3">
+              <div class="nb-tab nb-tab-mint"></div>
+              <div class="flex items-center justify-between gap-2 border-b border-zinc-200 pb-2.5">
+                <h3 id="cal-selected-date-title" class="font-extrabold text-zinc-900 text-sm">Aktivitas</h3>
                 <div class="flex items-center gap-2">
-                  <button onclick="openAddModalWithDate(selectedCalDate || realTimeDateStr)" class="px-2.5 py-1 bg-black hover:bg-zinc-800 text-white rounded-lg text-[11px] font-semibold transition">+ Tambah</button>
-                  <button onclick="clearCalendarSelection()" class="text-xs text-zinc-500 hover:text-zinc-900 hover:underline">Semua</button>
+                  <button onclick="openAddModalWithDate(selectedCalDate || realTimeDateStr)" class="nb-pill nb-pill-active px-2.5 py-1 text-[11px]">+ Tambah</button>
+                  <button onclick="clearCalendarSelection()" class="nb-pill px-2.5 py-1 text-[11px] font-semibold">Semua</button>
                 </div>
               </div>
               <div id="cal-activity-list" class="space-y-2 text-xs max-h-[460px] overflow-y-auto pr-1"></div>
@@ -665,71 +894,77 @@
         </div>
 
         <!-- SECTION 3: HABITS (TEMPLATE RUTINITAS) -->
-        <div id="view-habits" class="max-w-5xl mx-auto w-full space-y-5 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+        <div id="view-habits" class="max-w-5xl mx-auto w-full space-y-6 pb-6 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">Habit & Routine Templates</h2>
-              <p class="text-xs text-zinc-400">Daftar rutinitas yang dapat Anda pilih untuk dimasukkan ke hari Anda.</p>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Rutinitas.</h1>
+              <p class="text-xs text-zinc-500 mt-0.5">Daftar template rutinitas yang dapat Anda muat kapan saja ke hari Anda.</p>
             </div>
-            <button onclick="openAddRoutineModal()" class="bg-black text-white px-4 py-2 rounded-full text-xs font-medium hover:bg-zinc-800 transition shadow-sm">
+            <button onclick="openAddRoutineModal()" class="nb-btn bg-[#F5E1A4] hover:bg-[#f0d68a] text-zinc-900 px-4 py-2 text-xs font-bold">
               + Tambah Rutinitas
             </button>
           </div>
 
-          <div id="habits-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div id="habits-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <!-- Render via JS -->
           </div>
         </div>
 
         <!-- SECTION 4: PROGRESS -->
-        <div id="view-progress" class="max-w-6xl mx-auto w-full space-y-5 hidden">
-          <div class="flex items-center justify-between pb-3 border-b border-zinc-100">
-            <h2 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">Progress & Analytics</h2>
+        <div id="view-progress" class="max-w-6xl mx-auto w-full space-y-6 pb-6 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Analisis Progress.</h1>
+              <p class="text-xs text-zinc-500 mt-0.5">Pantau konsistensi dan distribusi kategori aktivitas bulanan Anda.</p>
+            </div>
             <div class="flex gap-2">
-              <select id="dash-month" onchange="renderDashboardTab()" class="px-2.5 py-1 border border-zinc-200 rounded-lg text-xs font-medium bg-white">
+              <select id="dash-month" onchange="renderDashboardTab()" class="nb-pill px-3 py-1.5 text-xs font-semibold focus:outline-none">
                 <option value="0">Januari</option><option value="1">Februari</option><option value="2">Maret</option><option value="3">April</option>
                 <option value="4">Mei</option><option value="5">Juni</option><option value="6">Juli</option><option value="7">Agustus</option>
                 <option value="8">September</option><option value="9">Oktober</option><option value="10">November</option><option value="11">Desember</option>
               </select>
-              <select id="dash-year" onchange="renderDashboardTab()" class="px-2.5 py-1 border border-zinc-200 rounded-lg text-xs font-medium bg-white">
+              <select id="dash-year" onchange="renderDashboardTab()" class="nb-pill px-3 py-1.5 text-xs font-semibold focus:outline-none">
                 <option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
               </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
+            <div class="nb-card p-5 flex flex-col justify-between space-y-4">
+              <div class="nb-tab nb-tab-yellow"></div>
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Tingkat Selesai</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Tingkat Selesai</span>
                 <div class="flex items-baseline gap-2 mt-1">
                   <span id="dash-overall-rate" class="text-4xl font-extrabold text-zinc-900">0%</span>
-                  <span class="text-xs text-zinc-400">bulan ini</span>
+                  <span class="text-xs text-zinc-500">bulan ini</span>
                 </div>
               </div>
-              <div class="w-full bg-zinc-100 h-2 rounded-full overflow-hidden">
-                <div id="dash-overall-bar" class="h-full bg-zinc-900 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="w-full bg-zinc-100 border border-zinc-900 h-2.5 rounded-full overflow-hidden">
+                <div id="dash-overall-bar" class="h-full bg-[#F5E1A4] rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
-              <div class="grid grid-cols-3 gap-1.5 text-center text-xs pt-2 border-t border-zinc-100">
-                <div class="bg-zinc-50 p-2 rounded-xl"><span id="stat-selesai" class="font-bold text-zinc-900 block">0</span> Selesai</div>
-                <div class="bg-zinc-50 p-2 rounded-xl"><span id="stat-progress" class="font-bold text-amber-600 block">0</span> Progress</div>
-                <div class="bg-zinc-50 p-2 rounded-xl"><span id="stat-belum" class="font-bold text-zinc-400 block">0</span> Belum</div>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-xs pt-2 border-t border-zinc-200">
+                <div class="bg-[#CBEAD5]/60 border border-zinc-900/20 p-2 rounded-xl"><span id="stat-selesai" class="font-extrabold text-zinc-900 block">0</span> Selesai</div>
+                <div class="bg-[#F5E1A4]/60 border border-zinc-900/20 p-2 rounded-xl"><span id="stat-progress" class="font-extrabold text-amber-700 block">0</span> Progress</div>
+                <div class="bg-zinc-100 border border-zinc-900/20 p-2 rounded-xl"><span id="stat-belum" class="font-extrabold text-zinc-600 block">0</span> Belum</div>
               </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-sm flex flex-col items-center justify-center space-y-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 w-full text-left">Fokus Kategori</span>
+            <div class="nb-card p-5 flex flex-col items-center justify-center space-y-2">
+              <div class="nb-tab nb-tab-mint"></div>
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 w-full text-left">Fokus Kategori</span>
               <div class="w-36 h-36 relative flex items-center justify-center">
                 <canvas id="categoryChart"></canvas>
                 <div id="chart-empty-state" class="absolute inset-0 flex items-center justify-center text-xs text-zinc-400">Belum ada data</div>
               </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-sm space-y-3 flex flex-col justify-between">
+            <div class="nb-card p-5 space-y-3 flex flex-col justify-between">
+              <div class="nb-tab nb-tab-blue"></div>
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Insight</span>
-                <div id="dash-insight-text" class="mt-2 text-xs sm:text-sm text-zinc-600 space-y-1.5"></div>
+                <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Insight</span>
+                <div id="dash-insight-text" class="mt-2 text-xs sm:text-sm text-zinc-700 space-y-1.5"></div>
               </div>
-              <div class="p-3 bg-zinc-50 rounded-xl text-xs text-zinc-500 border border-zinc-200/60 font-medium">
+              <div class="p-3 bg-[#FBF9F4] rounded-xl text-xs text-zinc-600 border-[1.5px] border-zinc-900/30 font-medium">
                 ⚡ <i>Fokus pada proses, hasil akan mengikuti.</i>
               </div>
             </div>
@@ -737,14 +972,15 @@
         </div>
 
         <!-- SECTION 5: SETTINGS -->
-        <div id="view-settings" class="max-w-5xl mx-auto w-full space-y-5 pb-6 hidden">
-          <div class="pb-3 border-b border-zinc-100">
-            <h2 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">Settings, Cloud Sync & Categories</h2>
-            <p class="text-xs text-zinc-400">Sinkronkan database Supabase antar perangkat, atur kategori, dan kelola cadangan data.</p>
+        <div id="view-settings" class="max-w-5xl mx-auto w-full space-y-6 pb-8 hidden">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Pengaturan.</h1>
+            <p class="text-xs text-zinc-500 mt-0.5">Sinkronkan database Supabase antar perangkat, atur kategori, dan kelola cadangan data.</p>
           </div>
 
           <!-- Cloud Sync Database Card (Supabase Username & Password) -->
-          <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 space-y-4 w-full shadow-xs">
+          <div class="nb-card p-5 space-y-4 w-full">
+            <div class="nb-tab nb-tab-mint"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-100">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-lg">🔐</div>
@@ -837,9 +1073,10 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full pt-1">
             <!-- Box 1: Kelola Kategori -->
-            <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 space-y-4">
+            <div class="nb-card p-5 space-y-4">
+              <div class="nb-tab nb-tab-yellow"></div>
               <div>
                 <h3 class="text-sm font-bold text-zinc-900">Tambah Kategori Manual</h3>
                 <p class="text-[11px] text-zinc-500">Kategori akan otomatis tersimpan permanen di memori aplikasi.</p>
@@ -866,7 +1103,8 @@
             </div>
 
             <!-- Box 2: Backup & Restore Data Permanen -->
-            <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 space-y-4 flex flex-col justify-between">
+            <div class="nb-card p-5 space-y-4 flex flex-col justify-between">
+              <div class="nb-tab nb-tab-pink"></div>
               <div class="space-y-3">
                 <div>
                   <h3 class="text-sm font-bold text-zinc-900">Cadangan & Keamanan Data (Backup)</h3>
@@ -1779,9 +2017,14 @@ notify pgrst, 'reload schema';`;
 
     function updateCloudSyncUI(state) {
       if (state) cloudSyncState = state;
-      const pill = document.getElementById('cloud-sync-pill');
-      const dot = document.getElementById('cloud-sync-dot');
+      const pillDot = document.getElementById('cloud-sync-dot');
       const pillText = document.getElementById('cloud-sync-pill-text');
+      const pillDotMob = document.getElementById('cloud-sync-dot-mobile');
+      const pillTextMob = document.getElementById('cloud-sync-pill-text-mobile');
+      const sidebarAvatar = document.getElementById('sidebar-avatar');
+      const sidebarAccountName = document.getElementById('sidebar-account-name');
+      const sidebarAuthAction = document.getElementById('sidebar-auth-action');
+      const sidebarSyncLabel = document.getElementById('sidebar-sync-action-label');
       const settingsBadge = document.getElementById('settings-cloud-status-badge');
       const settingsAuthForm = document.getElementById('settings-auth-form');
       const settingsActions = document.getElementById('settings-cloud-actions');
@@ -1795,24 +2038,40 @@ notify pgrst, 'reload schema';`;
       const isLoggedIn = !!(cloudSessionToken && cloudUsername);
       const timeLabel = formatSyncTimeLabel(lastCloudUpdatedAt);
 
-      if (pill && dot && pillText) {
-        if (!isLoggedIn) {
-          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-zinc-200/80 text-zinc-700 border border-zinc-300/70 hover:bg-zinc-300/70 transition cursor-pointer";
-          dot.className = "w-2 h-2 rounded-full bg-zinc-400";
-          pillText.innerText = "Login Cloud";
-        } else if (cloudSyncState === 'syncing') {
-          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200 transition cursor-pointer";
-          dot.className = "w-2 h-2 rounded-full bg-sky-500 animate-pulse";
-          pillText.innerText = "Syncing...";
-        } else if (cloudSyncState === 'error') {
-          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 transition cursor-pointer";
-          dot.className = "w-2 h-2 rounded-full bg-amber-500";
-          pillText.innerText = "Cloud: Retry";
-        } else {
-          pill.className = "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100/70 transition cursor-pointer";
-          dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-          pillText.innerText = `@${cloudUsername}`;
-        }
+      const dotClass = !isLoggedIn
+        ? "w-2 h-2 rounded-full bg-zinc-400"
+        : (cloudSyncState === 'syncing'
+            ? "w-2 h-2 rounded-full bg-sky-500 animate-pulse"
+            : (cloudSyncState === 'error' ? "w-2 h-2 rounded-full bg-amber-500" : "w-2 h-2 rounded-full bg-emerald-500"));
+
+      const statusLabel = !isLoggedIn
+        ? "Mode Lokal"
+        : (cloudSyncState === 'syncing'
+            ? "Menyinkronkan..."
+            : (cloudSyncState === 'error' ? "Perlu Cek Cloud" : "Tersambung Cloud"));
+
+      if (pillDot && pillText) {
+        pillDot.className = dotClass;
+        pillText.innerText = statusLabel;
+      }
+      if (pillDotMob && pillTextMob) {
+        pillDotMob.className = dotClass;
+        pillTextMob.innerText = isLoggedIn ? `@${cloudUsername}` : "Lokal";
+      }
+      if (sidebarAvatar) {
+        sidebarAvatar.innerText = isLoggedIn ? cloudUsername.slice(0, 2).toUpperCase() : "HF";
+      }
+      if (sidebarAccountName) {
+        sidebarAccountName.innerText = isLoggedIn ? `@${cloudUsername}` : "Mode Lokal";
+      }
+      if (sidebarAuthAction) {
+        sidebarAuthAction.innerText = isLoggedIn ? "Keluar" : "Masuk";
+        sidebarAuthAction.className = isLoggedIn
+          ? "text-[11px] font-bold text-rose-600 hover:underline shrink-0"
+          : "text-[11px] font-bold text-zinc-900 hover:underline shrink-0";
+      }
+      if (sidebarSyncLabel) {
+        sidebarSyncLabel.innerText = isLoggedIn ? (cloudSyncState === 'syncing' ? "Sync..." : "Sinkron") : "Login";
       }
 
       if (settingsBadge) {
@@ -2315,6 +2574,28 @@ notify pgrst, 'reload schema';`;
       }, 2500);
     }
 
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (!sb || !bd) return;
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function handleSidebarAuthClick() {
+      if (cloudSessionToken && cloudUsername) {
+        logoutCloudAccount();
+      } else {
+        openCloudSyncModal();
+      }
+      toggleMobileSidebar(false);
+    }
+
     function switchTab(tabId) {
       ['today', 'weekly', 'notes', 'calendar', 'habits', 'progress', 'settings'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
@@ -2322,10 +2603,10 @@ notify pgrst, 'reload schema';`;
         if (view && nav) {
           if (t === tabId) {
             view.classList.remove('hidden');
-            nav.className = "shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-zinc-900 shadow-xs border border-zinc-200/70";
+            nav.className = "nb-nav-item nb-nav-active";
           } else {
             view.classList.add('hidden');
-            nav.className = "shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-zinc-600 hover:text-zinc-900 hover:bg-white/60";
+            nav.className = "nb-nav-item";
           }
         }
       });
@@ -2351,13 +2632,20 @@ notify pgrst, 'reload schema';`;
     // THEME SYSTEM & CATEGORY ACCENT HELPERS
     // ========================================================
     const APP_THEMES = {
-      light: { label: 'White', icon: '☀️' },
+      light: { label: 'Terang', icon: '☀️' },
       sand: { label: 'Sand', icon: '🏜️' },
       sage: { label: 'Sage', icon: '🌿' },
-      dark: { label: 'Dark', icon: '🌙' }
+      dark: { label: 'Gelap', icon: '🌙' }
     };
+    const THEME_ORDER = ['light', 'sand', 'sage', 'dark'];
     let currentAppTheme = localStorage.getItem('daily_app_theme') || 'light';
     let showCompletedTasks = true;
+
+    function cycleAppTheme() {
+      const idx = THEME_ORDER.indexOf(currentAppTheme);
+      const nextTheme = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+      setAppTheme(nextTheme);
+    }
 
     function applyThemeImmediate(themeId) {
       const valid = APP_THEMES[themeId] ? themeId : 'light';
@@ -2383,8 +2671,10 @@ notify pgrst, 'reload schema';`;
       const meta = APP_THEMES[currentAppTheme] || APP_THEMES.light;
       const iconEl = document.getElementById('theme-current-icon');
       const labelEl = document.getElementById('theme-current-label');
+      const sidebarLabelEl = document.getElementById('sidebar-theme-label');
       if (iconEl) iconEl.innerText = meta.icon;
       if (labelEl) labelEl.innerText = meta.label;
+      if (sidebarLabelEl) sidebarLabelEl.innerText = meta.label;
 
       ['light', 'sand', 'sage', 'dark'].forEach(id => {
         const btn = document.getElementById(`theme-opt-${id}`);
@@ -2464,6 +2754,16 @@ notify pgrst, 'reload schema';`;
       });
 
       if (todayTasks.length === 0) {
+        const kpiP = document.getElementById('kpi-today-pending');
+        const kpiD = document.getElementById('kpi-today-done');
+        const kpiT = document.getElementById('kpi-today-total');
+        const kpiR = document.getElementById('kpi-today-rate');
+        const subEl = document.getElementById('today-list-subtitle');
+        if (kpiP) kpiP.innerText = '0';
+        if (kpiD) kpiD.innerText = '0';
+        if (kpiT) kpiT.innerText = '0';
+        if (kpiR) kpiR.innerText = '0%';
+        if (subEl) subEl.innerText = '0 tugas';
         emptyState.classList.remove('hidden');
         return;
       } else {
@@ -2472,6 +2772,18 @@ notify pgrst, 'reload schema';`;
 
       const activeTasks = todayTasks.filter(t => t.status !== 'Selesai');
       const completedTasks = todayTasks.filter(t => t.status === 'Selesai');
+      const doneRate = Math.round((completedTasks.length / todayTasks.length) * 100);
+
+      const kpiP = document.getElementById('kpi-today-pending');
+      const kpiD = document.getElementById('kpi-today-done');
+      const kpiT = document.getElementById('kpi-today-total');
+      const kpiR = document.getElementById('kpi-today-rate');
+      const subEl = document.getElementById('today-list-subtitle');
+      if (kpiP) kpiP.innerText = activeTasks.length;
+      if (kpiD) kpiD.innerText = completedTasks.length;
+      if (kpiT) kpiT.innerText = todayTasks.length;
+      if (kpiR) kpiR.innerText = `${doneRate}%`;
+      if (subEl) subEl.innerText = `${activeTasks.length} aktif • ${completedTasks.length} selesai`;
 
       function buildTaskCard(item) {
         const isDone = item.status === 'Selesai';
@@ -2500,8 +2812,8 @@ notify pgrst, 'reload schema';`;
         }
 
         const row = document.createElement('div');
-        row.className = `flex items-start justify-between py-3 px-3.5 bg-white border border-zinc-200/70 hover:border-zinc-300 transition group rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.02)] ${isDone ? 'opacity-65' : ''}`;
-        row.style.borderLeft = `3.5px solid ${accentHex}`;
+        row.className = `flex items-start justify-between py-3 px-3.5 bg-white border-[1.5px] border-zinc-900/20 hover:border-zinc-900 transition group rounded-xl ${isDone ? 'opacity-65' : ''}`;
+        row.style.borderLeft = `4px solid ${accentHex}`;
         row.innerHTML = `
           <!-- Left: Checkbox + Time + Task Name + Notes -->
           <div class="flex items-start gap-3 flex-1 min-w-0 pr-3">
@@ -2702,11 +3014,11 @@ notify pgrst, 'reload schema';`;
     function filterWeeklyMobile(dayKey) {
       activeMobileDayFilter = dayKey;
       document.querySelectorAll('.weekly-mobile-pill').forEach(btn => {
-        btn.className = "weekly-mobile-pill px-3 py-1 rounded-full text-zinc-600 bg-zinc-100 hover:bg-zinc-200 shrink-0";
+        btn.className = "weekly-mobile-pill nb-pill px-3 py-1 shrink-0";
       });
       const activeBtn = document.getElementById(`w-pill-${dayKey}`);
       if (activeBtn) {
-        activeBtn.className = "weekly-mobile-pill px-3 py-1 rounded-full font-semibold bg-zinc-900 text-white shrink-0";
+        activeBtn.className = "weekly-mobile-pill nb-pill nb-pill-active px-3 py-1 shrink-0";
       }
 
       document.querySelectorAll('.weekly-day-col').forEach(col => {
@@ -2770,7 +3082,7 @@ notify pgrst, 'reload schema';`;
 
         const col = document.createElement('div');
         col.dataset.dayNum = def.num.toString();
-        col.className = `weekly-day-col w-[82vw] sm:w-[280px] lg:w-auto shrink-0 snap-start bg-white rounded-2xl border ${isToday ? 'border-zinc-900 shadow-md ring-1 ring-zinc-900/10' : 'border-zinc-200/80 shadow-sm'} p-3.5 flex flex-col justify-between min-h-[380px] transition`;
+        col.className = `weekly-day-col nb-card w-[82vw] sm:w-[280px] lg:w-auto shrink-0 snap-start p-3.5 flex flex-col justify-between min-h-[380px] transition`;
 
         // Render Tasks HTML
         let tasksHtml = '';
@@ -2816,9 +3128,10 @@ notify pgrst, 'reload schema';`;
         }
 
         col.innerHTML = `
+          ${isToday ? '<div class="nb-tab nb-tab-yellow"></div>' : ''}
           <div>
             <!-- Header Hari -->
-            <div class="flex items-center justify-between border-b border-zinc-100 pb-2 mb-2.5">
+            <div class="flex items-center justify-between border-b border-zinc-200 pb-2 mb-2.5">
               <div>
                 <h3 class="text-xs font-bold ${isToday ? 'text-zinc-950' : 'text-zinc-700'}">${def.name}</h3>
                 <span class="text-[11px] font-mono text-zinc-400">${dayDate.getDate()} ${monthsEN[dayDate.getMonth()]}</span>
@@ -3797,17 +4110,20 @@ notify pgrst, 'reload schema';`;
         const catObj = categories.find(c => c.name === r.kategori) || { name: r.kategori || 'Focus', color: 'bg-zinc-100 text-zinc-600' };
 
         const card = document.createElement('div');
-        card.className = "flex items-center justify-between p-3.5 bg-white border border-zinc-200/80 rounded-2xl shadow-sm hover:border-zinc-300 transition";
+        const tabColors = ['nb-tab-yellow', 'nb-tab-mint', 'nb-tab-pink', 'nb-tab-blue'];
+        const tabCls = tabColors[idx % tabColors.length];
+        card.className = "nb-card flex items-center justify-between p-4 transition";
         card.innerHTML = `
+          <div class="nb-tab ${tabCls}"></div>
           <div class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>
             <div>
-              <h4 class="font-semibold text-zinc-900 text-xs sm:text-sm">${r.aktivitas}</h4>
-              <p class="text-[11px] text-zinc-400 font-mono">Waktu ditentukan saat dimuat</p>
+              <h4 class="font-bold text-zinc-900 text-xs sm:text-sm">${r.aktivitas}</h4>
+              <p class="text-[11px] text-zinc-500 font-mono">Waktu ditentukan saat dimuat</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-medium ${catObj.color}">${catObj.name}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold border border-zinc-900/20 ${catObj.color}">${catObj.name}</span>
             <button onclick="deleteRoutineTemplate(${idx})" class="text-zinc-400 hover:text-red-500 font-bold p-1 text-xs">✕</button>
           </div>
         `;
