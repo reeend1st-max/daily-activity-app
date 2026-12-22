@@ -3851,8 +3851,8 @@ notify pgrst, 'reload schema';`;
         listContainer.appendChild(row);
       });
 
-      // Default: centang beberapa rutinitas pertama agar praktis
-      selectAllRoutines(true);
+      // Default: semua centang dikosongkan agar pengguna memilih manual
+      selectAllRoutines(false);
 
       document.getElementById('modal-select-routine').classList.remove('hidden');
     }
