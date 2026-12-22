@@ -1395,10 +1395,21 @@
       </div>
 
       <!-- Add New Item to Template Form -->
-      <div class="pt-3 border-t border-zinc-100 space-y-2 shrink-0">
+      <div class="pt-3 border-t border-zinc-100 space-y-2.5 shrink-0">
         <span class="text-[11px] font-bold text-zinc-700 uppercase tracking-wider block" id="tpl-add-header-label">+ Tambah Tugas ke Template Hari Ini</span>
+
+        <!-- Quick Pick from Saved Rutinitas -->
+        <div class="flex items-center gap-2 bg-zinc-50 p-2 rounded-xl border border-zinc-200/80">
+          <select id="tpl-routine-picker" class="flex-1 p-1.5 text-xs bg-white border border-zinc-200 rounded-lg focus:outline-none">
+            <!-- Rendered via JS -->
+          </select>
+          <button type="button" onclick="addRoutineToTemplateDay()" class="px-3 py-1.5 bg-[#F5E1A4] hover:bg-[#f0d68a] border border-zinc-900 text-zinc-900 rounded-lg text-xs font-bold shrink-0 transition">
+            🔁 + Dari Rutinitas
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <input type="text" id="tpl-new-activity" placeholder="Nama aktivitas (misal: Gym / Podcast)" class="sm:col-span-6 p-2 text-xs bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:bg-white focus:border-zinc-900">
+          <input type="text" id="tpl-new-activity" placeholder="Atau ketik manual (misal: Gym / Podcast)" class="sm:col-span-6 p-2 text-xs bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:bg-white focus:border-zinc-900">
           <input type="time" id="tpl-new-time" class="sm:col-span-3 p-2 text-xs font-mono bg-zinc-50 border border-zinc-200 rounded-xl" title="Jam Mulai (Opsional)">
           <select id="tpl-new-cat" class="sm:col-span-3 p-2 text-xs bg-zinc-50 border border-zinc-200 rounded-xl">
             <!-- Categories -->
@@ -1927,7 +1938,7 @@ notify pgrst, 'reload schema';`;
     let lastCloudUpdatedAt = localStorage.getItem('daily_cloud_last_updated_at') || '';
     let cloudSyncState = cloudSessionToken ? 'idle' : 'disconnected';
     let authMode = 'login'; // 'login' | 'register'
-    let cloudSyncDirty = false;
+    let cloudSyncDirty = localStorage.getItem('daily_cloud_dirty') === '1';
     let cloudPushTimer = null;
     let isCloudSyncing = false;
     let lastBackgroundPullCheck = 0;
@@ -2128,12 +2139,21 @@ notify pgrst, 'reload schema';`;
       localStorage.setItem('daily_note_folders_db', JSON.stringify(noteFolders));
     }
 
-    function saveData() {
+    function saveData(immediate = false) {
       saveLocalOnly();
       localStorage.setItem('daily_has_local_edits', '1');
       if (cloudSessionToken) {
         cloudSyncDirty = true;
-        scheduleCloudPush();
+        localStorage.setItem('daily_cloud_dirty', '1');
+        if (immediate) {
+          if (cloudPushTimer) {
+            clearTimeout(cloudPushTimer);
+            cloudPushTimer = null;
+          }
+          pushToSupabase(true);
+        } else {
+          scheduleCloudPush();
+        }
       }
     }
 
@@ -2176,6 +2196,7 @@ notify pgrst, 'reload schema';`;
       localStorage.setItem('daily_cloud_last_updated_at', lastCloudUpdatedAt);
       localStorage.setItem('daily_has_local_edits', '1');
       cloudSyncDirty = false;
+      localStorage.removeItem('daily_cloud_dirty');
       saveLocalOnly();
       renderAllAppViews();
     }
@@ -2241,6 +2262,7 @@ notify pgrst, 'reload schema';`;
         lastCloudUpdatedAt = data || new Date().toISOString();
         localStorage.setItem('daily_cloud_last_updated_at', lastCloudUpdatedAt);
         cloudSyncDirty = false;
+        localStorage.removeItem('daily_cloud_dirty');
         isCloudSyncing = false;
         updateCloudSyncUI('synced');
 
@@ -3162,10 +3184,15 @@ notify pgrst, 'reload schema';`;
             </div>
           </div>
 
-          <!-- Bottom Action: + Tambah ke hari ini -->
-          <button onclick="openAddModalWithDate('${dateStr}')" class="mt-3 w-full py-1.5 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 rounded-xl text-xs font-medium border border-zinc-200/60 transition flex items-center justify-center gap-1">
-            <span>+</span> Tambah
-          </button>
+          <!-- Bottom Action: + Tambah & Pilih Rutinitas per Hari -->
+          <div class="mt-3 grid grid-cols-2 gap-1.5">
+            <button onclick="openAddModalWithDate('${dateStr}')" class="py-1.5 px-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 rounded-xl text-[11px] font-semibold border border-zinc-900/20 transition flex items-center justify-center gap-1">
+              <span>+</span> Tambah
+            </button>
+            <button onclick="openSelectRoutineModal('${dateStr}')" class="py-1.5 px-2 bg-[#F5E1A4]/70 hover:bg-[#F5E1A4] text-zinc-900 rounded-xl text-[11px] font-bold border border-zinc-900/30 transition flex items-center justify-center gap-1" title="Pilih rutinitas untuk hari ini">
+              <span>🔁</span> Rutinitas
+            </button>
+          </div>
         `;
 
         container.appendChild(col);
@@ -3213,8 +3240,51 @@ notify pgrst, 'reload schema';`;
     // ========================================================
     function openWeeklyTemplateModal() {
       populateCategorySelect('tpl-new-cat');
+      populateTemplateRoutinePicker();
       selectTemplateDay(selectedTemplateDay || 1);
       document.getElementById('modal-weekly-template').classList.remove('hidden');
+    }
+
+    function populateTemplateRoutinePicker() {
+      const sel = document.getElementById('tpl-routine-picker');
+      if (!sel) return;
+      sel.innerHTML = '';
+      if (routines.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.innerText = 'Belum ada rutinitas tersimpan';
+        sel.appendChild(opt);
+        return;
+      }
+      routines.forEach((r, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.innerText = `${r.aktivitas} (${r.kategori || 'Focus'})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function addRoutineToTemplateDay() {
+      const sel = document.getElementById('tpl-routine-picker');
+      if (!sel || sel.value === '') {
+        alert('Belum ada rutinitas yang bisa dipilih. Tambahkan dulu di menu Rutinitas.');
+        return;
+      }
+      const r = routines[parseInt(sel.value)];
+      if (!r) return;
+      if (!weeklyTemplate[selectedTemplateDay]) {
+        weeklyTemplate[selectedTemplateDay] = [];
+      }
+      weeklyTemplate[selectedTemplateDay].push({
+        aktivitas: r.aktivitas,
+        jamMulai: '',
+        jamSelesai: '',
+        kategori: r.kategori || 'Focus',
+        catatan: ''
+      });
+      saveData(true);
+      renderTemplateDayItems(selectedTemplateDay);
+      showToast(`"${r.aktivitas}" ditambahkan ke template!`, '🔁');
     }
 
     function closeWeeklyTemplateModal() {
@@ -3301,7 +3371,7 @@ notify pgrst, 'reload schema';`;
         catatan: ''
       });
 
-      saveData();
+      saveData(true);
       document.getElementById('tpl-new-activity').value = '';
       document.getElementById('tpl-new-time').value = '';
       renderTemplateDayItems(selectedTemplateDay);
@@ -3311,7 +3381,7 @@ notify pgrst, 'reload schema';`;
     function deleteTemplateItem(dayNum, idx) {
       if (weeklyTemplate[dayNum]) {
         weeklyTemplate[dayNum].splice(idx, 1);
-        saveData();
+        saveData(true);
         renderTemplateDayItems(dayNum);
         showToast('Tugas dihapus dari template', '✓');
       }
@@ -3380,11 +3450,11 @@ notify pgrst, 'reload schema';`;
       });
 
       weeklyTemplate = newTemplate;
-      saveData();
+      saveData(true);
       if (!document.getElementById('modal-weekly-template').classList.contains('hidden')) {
         renderTemplateDayItems(selectedTemplateDay);
       }
-      showToast('Jadwal minggu ini berhasil disimpan sebagai template mingguan! 💾', '💾');
+      showToast('Jadwal minggu ini berhasil disimpan permanen sebagai template! 💾', '💾');
     }
 
     // ========================================================
@@ -3821,11 +3891,22 @@ notify pgrst, 'reload schema';`;
     }
 
     // ========================================================
-    // FEATURE: PILIH RUTINITAS UNTUK HARI INI (MODAL SELECT)
+    // FEATURE: PILIH RUTINITAS PER HARI (MODAL SELECT)
     // ========================================================
-    function openSelectRoutineModal() {
+    let routineModalTargetDate = null;
+
+    function openSelectRoutineModal(targetDateOverride = null) {
+      routineModalTargetDate = targetDateOverride || currentViewDate || realTimeDateStr;
       const listContainer = document.getElementById('select-routine-items-list');
       const totalCountEl = document.getElementById('select-routine-total');
+      const modalTitleEl = document.querySelector('#modal-select-routine h3');
+      if (modalTitleEl) {
+        const dObj = new Date(routineModalTargetDate + 'T00:00:00');
+        const label = routineModalTargetDate === realTimeDateStr
+          ? 'Hari Ini'
+          : `${daysID[dObj.getDay()]}, ${dObj.getDate()} ${monthsEN[dObj.getMonth()]}`;
+        modalTitleEl.innerText = `Pilih Rutinitas — ${label}`;
+      }
       listContainer.innerHTML = '';
 
       totalCountEl.innerText = routines.length;
@@ -3886,7 +3967,7 @@ notify pgrst, 'reload schema';`;
         return;
       }
 
-      const targetDate = currentViewDate || realTimeDateStr;
+      const targetDate = routineModalTargetDate || currentViewDate || realTimeDateStr;
       const isPast = targetDate < realTimeDateStr;
 
       let added = 0;
@@ -3915,9 +3996,10 @@ notify pgrst, 'reload schema';`;
       saveData();
       closeSelectRoutineModal();
       renderTodayList();
+      renderWeeklyTab();
       renderCalendarTab();
       renderDashboardTab();
-      showToast(isPast ? `${added} rutinitas ditambahkan (Otomatis Selesai ✓)` : `${added} rutinitas ditambahkan ke hari ini!`, '✓');
+      showToast(isPast ? `${added} rutinitas ditambahkan (Otomatis Selesai ✓)` : `${added} rutinitas ditambahkan ke ${targetDate}!`, '✓');
     }
 
     // ========================================================
@@ -4001,7 +4083,7 @@ notify pgrst, 'reload schema';`;
     function refreshAllCategoryConsumers() {
       populateCategorySelect('modal-kategori');
       populateCategorySelect('new-template-cat');
-      populateCategorySelect('tpl-add-cat');
+      populateCategorySelect('tpl-new-cat');
       renderTodayList();
       renderWeeklyTab();
       renderHabitsTab();
@@ -4667,7 +4749,11 @@ notify pgrst, 'reload schema';`;
       updateThemeSwitcherUI();
       updateCloudSyncUI(cloudSessionToken ? 'idle' : 'disconnected');
       if (cloudSessionToken) {
-        pullFromSupabase(true);
+        if (cloudSyncDirty) {
+          pushToSupabase(true);
+        } else {
+          pullFromSupabase(true);
+        }
       }
     };
   </script>
